@@ -38,7 +38,7 @@ Replace COMx with the actual port. Do not flash the obsolete root build output. 
 ## Operation
 
 1. Read [wiring](docs/WIRING.md) and [bring-up](docs/BRING_UP.md). Keep VMOT disconnected for initial camera/UI checks.
-2. Read UART at 115200 baud. Join `ESP32-CAM-MB` with its newly generated password, printed at each boot. Open `http://192.168.4.1/`.
+2. Join `ESP32-CAM-MB` with the fixed development password **`sorter1234`**. It remains the same after resets. Open `http://192.168.4.1/`. This shared bench password is public in the source; HTTP command tokens are still generated per boot.
 3. The initial state is UNHOMED. Arm, then Confirm zero only when both physical axes are at their reference marks (simulation requires the same workflow).
 4. Select a deterministic mock scenario and Capture and sort. Single accepted objects follow move → open-loop settle → estimated return to zero. Ambiguous results do not move.
 5. Stop disables torque and invalidates position. Clear fault returns to UNHOMED; arm and reference again. No sensor-driven homing is implemented.

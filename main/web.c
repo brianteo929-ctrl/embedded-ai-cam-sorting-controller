@@ -17,7 +17,7 @@
 #include <string.h>
 
 static char token[33];
-static char password[17];
+static const char password[] = "sorter1234";
 static const char *TAG = "WEB";
 static esp_err_t unavailable(httpd_req_t *req, const char *message)
 {
@@ -37,7 +37,6 @@ void web_prepare_credentials(void)
 {
     /* Use the ADC entropy source before the camera/I2S and Wi-Fi start. */
     bootloader_random_enable();
-    random_hex(password, 8);
     random_hex(token, 16);
     bootloader_random_disable();
 }
@@ -195,7 +194,7 @@ esp_err_t web_start(void)
     wifi_config_t config = {.ap = {.ssid = "ESP32-CAM-MB", .ssid_len = 12, .channel = 1,
         .max_connection = 2, .authmode = WIFI_AUTH_WPA2_PSK}};
     if ((err = esp_wifi_set_storage(WIFI_STORAGE_RAM)) != ESP_OK || (err = esp_wifi_set_mode(WIFI_MODE_AP)) != ESP_OK) return err;
-    if (!password[0]) return ESP_ERR_INVALID_STATE;
+    if (!token[0]) return ESP_ERR_INVALID_STATE;
     memcpy(config.ap.password, password, sizeof(password));
     if ((err = esp_wifi_set_config(WIFI_IF_AP, &config)) != ESP_OK || (err = esp_wifi_start()) != ESP_OK) return err;
     ESP_LOGI(TAG, "ssid=ESP32-CAM-MB password=%s url=http://192.168.4.1", config.ap.password);

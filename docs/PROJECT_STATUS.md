@@ -1,5 +1,40 @@
 # Project status
 
+## Fixed development Wi-Fi password checkpoint - 2026-12-01
+
+At the user's request, the AP `ESP32-CAM-MB` now uses the fixed development
+password `sorter1234`, including after resets. This intentionally public bench
+password replaces the per-boot password described in older checkpoints. WPA2,
+RAM-only Wi-Fi configuration and random per-boot HTTP command tokens remain.
+Forget any saved AP credentials before reconnecting a phone. Keep the computer's
+internet connection unchanged; a phone must join the ESP32 AP rather than hotel
+Wi-Fi to reach `http://192.168.4.1/`.
+
+The incremental default build passed and flashed to the observed CH340 COM3;
+all three written-region hashes verified. A subsequent 20-second serial boot
+check confirmed the configured fixed password, OV3660 initialization `ESP_OK`,
+PSRAM memory test OK, HTTP listeners on 80/81, mock inference and simulated motors,
+with `state=unhomed armed=0 referenced=0`. No motion command was sent. No brownout,
+watchdog or repeated reset appeared during this bounded check. The two initial
+`NO-SOI` warnings persist; phone association and actual HTTP/JPEG success remain
+unverified. Initial free internal memory was 128,407 bytes and free PSRAM
+3,913,904 bytes. COM3 was released after observation.
+
+Firmware is **892,368 bytes**, unchanged from the previous camera milestone;
+**643,632 bytes / 42%** of the app partition remain. IRAM is 93,635 bytes and static
+DRAM is 51,043 bytes (16 bytes less). Root sdkconfig and partition layout are
+unchanged; all physical-motion/model-validation gates remain off. Artifact source
+is `4a0ed79` plus this fixed-password change; the flashed app reports
+`4a0ed79-dirty`. Binary SHA-256:
+`8ed0b00883c9961141ec3b9fe54a2f7529809350cf7a3448fee87d907bcee8fe`;
+ELF SHA-256:
+`dc83512995fac6816b700d348ca5802a4375e2ed559a11efe4eacf9f3808bd0c`.
+Regression checks passed: `npm test` (native/metadata/model-tool suites), all
+15 capture tests and six dataset tests. The hardware-profile compile also passed
+at 799,152 bytes with 48% app space free; this profile was not flashed.
+No dataset/model changes or pilot captures occurred. USB-only wiring and the
+remaining physical acceptance steps in BRING_UP.md still apply.
+
 ## USB camera bring-up checkpoint - 2026-11-20
 
 Started from clean `main` and matching `origin/main` at
@@ -185,7 +220,7 @@ pass. The model work is a preparation milestone, not completed trained inference
 - Conservative three-bin policy rejects uncertainty and multiple objects. All nine deterministic mock scenarios feed the same production policy.
 - Sequential two-axis RMT or simulation, bounded signed positions, symmetric period ramps, cancellation, and reference invalidation. Hardware output and its calibration/mock interlocks default off.
 - AI-Thinker camera port with PSRAM, fresh-frame acquisition, bounded JPEG decoding and dimension checks, RGB crop/resize, mutex/frame ownership, snapshots and MJPEG on a separate image server.
-- WPA2 AP at 192.168.4.1, per-boot UART-displayed credentials, bounded commands, status JSON, memory/stack/timing instrumentation. No embedded production credentials.
+- WPA2 AP at 192.168.4.1, fixed public development password, per-boot HTTP command token, bounded commands, status JSON, memory/stack/timing instrumentation. No embedded production credentials.
 - External Edge Impulse interface/adapter and integration instructions; actual SDK/model unavailable. Adapter contract tested with a fake SDK only.
 - GPIO/wiring, current-limit formulas, power qualification, mechanical bring-up, model workflow and learning strategy documented. Arduino/Node retained and marked historical.
 

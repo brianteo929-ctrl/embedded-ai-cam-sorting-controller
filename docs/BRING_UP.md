@@ -15,12 +15,13 @@ and JPEG success are still pending user confirmation. All external wiring,
 drivers, motors, VMOT, buck and 12 V supply remain disconnected per the user.
 Do not proceed to the motor steps below during this camera-only stage.
 
-Next: read the generated AP password locally in `tools\idf.cmd -p COM3 monitor`
-(115200 baud, exit with Ctrl+]). Connect a phone to `ESP32-CAM-MB`, retain the
+Next: connect a phone to `ESP32-CAM-MB` using the fixed development password
+`sorter1234`. It survives resets. Serial monitoring remains available through
+`tools\idf.cmd -p COM3 monitor` (115200 baud, exit with Ctrl+]). Retain the
 connection despite its lack of internet, and inspect `/`, `/api/status`, then
 `http://192.168.4.1/capture`. Report modes, state and whether a current image
-appears; do not send the password or page HTML. Do not press Arm, Confirm zero or
-Capture and sort. The snapshot endpoint needs no motion command. Optional preview
+appears; do not send page HTML containing its command token. Do not press Arm,
+Confirm zero or Capture and sort. The snapshot endpoint needs no motion command. Optional preview
 uses port 81; close it for collection. Keep the development computer's internet
 connection until a separate, explicit network handoff for host capture.
 
@@ -29,7 +30,7 @@ PROJECT_STATUS.md**. Use ordinary harmless test objects only.
 
 1. Disconnect motors and VMOT. Inspect the possibly damaged ESP32-CAM and buck. Measure buck output at 5.0 V with correct polarity before connecting it. Check the board's flash/PSRAM capacity and actual sensor (history says OV3660; older README said OV2640).
 2. Use the MB/USB interface alone for logic power. Run `tools\idf.cmd -p COMx flash monitor` with the observed port, GPIO0 low for upload and released for reset as the adapter requires. Firmware is in `build/sorter/`, not the old root build output. Never select a guessed COM port.
-3. Confirm PSRAM/camera initialization and the `WEB` log. Join `ESP32-CAM-MB` using the **new password printed at each boot**. Open `http://192.168.4.1/`. Expect UNHOMED, simulated motors, mock inference, camera JPEG. Confirm `/capture` and the optional preview on port 81. Close preview while comparing inference images.
+3. Confirm PSRAM/camera initialization and the `WEB` log. Join `ESP32-CAM-MB` using **`sorter1234`**. Open `http://192.168.4.1/`. Expect UNHOMED, simulated motors, mock inference, camera JPEG. Confirm `/capture` and the optional preview on port 81. Close preview while comparing inference images.
 4. With motor wires still disconnected, Arm → Confirm zero → Capture and sort. Test each of the nine mock scenarios. The first three should complete the estimated move/settle/return cycle; empty/low/unknown/multiple/conflict should remain at zero; error should latch FAULT. Repeat trigger during motion: it must be rejected, not queued into a later cycle. Stop during capture/motion must invalidate reference; clear fault must return to UNHOMED. No physical position verification is claimed.
 5. Test camera failure with power off before unplugging the ribbon; on next boot the UI should report camera unavailable and refuse arming. Verify watchdog/brownout logs and boot pin levels. Do not hot-plug a camera ribbon.
 6. Follow WIRING.md: confirm IC and carrier orientation, coil pairs, sense resistors, phase ratings, external pull resistors, capacitor polarity and VREF. Start with one disabled driver and no motor, then power down and attach one unloaded motor. Use a common ground and isolated logic/USB power arrangement. Establish a readily accessible motor-power disconnect.
@@ -52,7 +53,7 @@ collection can use the existing mock-inference build with VMOT disconnected.
    `tools\idf.cmd build size` must pass before flashing.
 2. Identify the serial port; use `tools\idf.cmd -p COMx flash monitor`. Record the
    logged backend/project/deployment version, PSRAM and camera status.
-3. Join the AP with the UART password; open `http://192.168.4.1/`. Confirm simulated
+3. Join the AP with `sorter1234`; open `http://192.168.4.1/`. Confirm simulated
    motors. Compare a color chart and crop grid from `/capture` with Studio's input.
    Close the port-81 stream for repeatable capture/inference timing.
 4. Collect snapshots into ignored `captures/SESSION/` with object/session metadata.
