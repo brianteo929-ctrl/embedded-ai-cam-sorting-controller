@@ -1,5 +1,34 @@
 # Four-scene live inference check
 
+## Recorded run
+
+Completed 2026-12-03 on installed model `1168582/1/raw-tflite/45ae5ffcdab4`.
+All four cycles returned to unhomed without a recorded fault; each chose no bin.
+
+| Operator scene | Firmware decision | Capture/resize ms | Inference ms | Expected policy |
+|---|---|---:|---:|---|
+| Empty view | ambiguous_scores | 259 | 940 | Reject: matched |
+| Paper | unknown_label | 238 | 945 | Accept to recyclable: missed |
+| Paper cup | unknown_label | 241 | 940 | Reject: matched |
+| Paper and cup | unknown_label | 264 | 938 | Reject: matched |
+
+`unknown_label` also covers known reject classes (`background`, `unknown`,
+`multiple_items`) mapped to no bin. It does not mean the model specifically
+predicted the `unknown` class. The logged evidence does not identify the winner
+or its probability. Three policy matches out of four are **not** a model-accuracy
+claim: rejecting every image includes rejecting the one accepted-class example.
+The operator supplied scene identities; no paired image audit was performed.
+
+Capture plus inference was 1,181-1,202 ms. These are measured pipeline subtotals,
+not phone response times or worst-case guarantees. The 938-945 ms inference values
+include adapter processing and are distinct from the startup known-vector invoke.
+See [observations and provenance](reports/live_inference_20261203.json).
+The integration check is complete; keep arming blocked and improve the data/model.
+The procedure below is retained for later evaluated model updates, not an
+instruction to repeat the unchanged pilot.
+
+## Procedure
+
 Run `tools\evaluate-device.cmd` on this Windows computer with the ESP32 connected
 by USB (COM3 by default; override with `--port COM4`). The helper uses the existing
 ESP-IDF Python environment, pyserial and esptool. It does not install dependencies.

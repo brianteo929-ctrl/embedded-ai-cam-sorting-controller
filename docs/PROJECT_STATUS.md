@@ -1,5 +1,35 @@
 # Project status
 
+## Four live inference scenes completed - 2026-12-03
+
+The USB evaluation completed cycles 1-4 for the operator's empty view, paper,
+paper cup and paper-plus-cup scenes. All returned to unhomed without a recorded
+fault, selecting no bin. Empty view rejected as `ambiguous_scores`; the remaining
+three rejected as `unknown_label`. The latter is a policy rejection reason that
+also covers known reject classes mapped to no bin; it does not disclose the
+winning label. Paper failed the expected recyclable acceptance. These results
+verify real camera-to-model execution, not useful paper recognition or 75%
+classification accuracy. Confidence and class probabilities were not logged.
+
+Live inference took **938-945 ms** (mean **940.75 ms**); capture/decode/resize took
+**238-264 ms**. Their paired sums were **1,181-1,202 ms**, excluding queue/control,
+HTTP and phone-display overhead. This is four measurements, not a worst-case
+latency guarantee. The model remains installed v1; the balanced-split candidate
+was not flashed. Motor arming stays prohibited. No firmware, configuration,
+threshold, partition or hardware wiring changed, and no new flash was performed.
+
+[Audited machine-readable evidence](reports/live_inference_20261203.json) preserves
+the parsed observations and source checksum; [the result table](DEVICE_EVALUATION.md#recorded-run)
+explains the limits. The raw report remains ignored under `build/device-evaluation/`.
+This closes the four-scene integration check; repeating it is unnecessary.
+Next model work needs representative, independently grouped training/validation
+images, particularly paper and rejection examples. Do not loosen thresholds or
+enable motors to compensate for failed paper recognition.
+
+The 13 native targets, metadata/artifact checks and all 58 Python tests pass.
+Only documentation and the audited observation record changed; no ESP-IDF rebuild
+is needed. The source report checksum and computed timing summaries were checked.
+
 ## Live evaluation prepared - 2026-12-03
 
 Added `tools\evaluate-device.cmd` and a USB observer for four phone-triggered,

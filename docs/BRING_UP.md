@@ -18,8 +18,11 @@ evidence; the later procedures are not a request to repeat completed checks.
 **Completed 2026-12-03:** the 1,310,800-byte raw-model image was flashed to COM3
 with verified hashes; the startup known-vector test passed in 991 ms. The user
 also confirmed one live paper-image inspection returned ready/no-fault/disarmed
-on the phone. No prediction or live-image timing was supplied. Do not repeat
-flashing or collection merely to reconfirm this milestone. The procedure below
+on the phone. The subsequent [four-scene USB evaluation](DEVICE_EVALUATION.md#recorded-run)
+completed with all scenes rejected to no bin, including paper. Live inference
+took 938-945 ms and each cycle returned to unhomed without a recorded fault.
+This verifies execution, not model suitability. Do not repeat flashing or
+collection merely to reconfirm this milestone. The procedure below
 documents how to bring up subsequent verified versions.
 
 1. Keep USB as the board supply, with external motors/drivers/VMOT disconnected.

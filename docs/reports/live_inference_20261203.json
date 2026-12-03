@@ -1,0 +1,117 @@
+{
+  "recorded_local_date": "2026-12-03",
+  "purpose": "supervised live inference integration evaluation; not sorting approval",
+  "source_report_sha256": "ed3828055798ae93cdb7e29e398f8229fe341dad2dcf812545995a39728881fc",
+  "firmware_sha256": "745b4fb3c4da28cbce67f0653321fc1b3dcb168730648d77fc806b9e277a602d",
+  "firmware_identity_basis": "Previously verified flash; no new flash or readback performed during evaluation.",
+  "raw_observation": {
+    "started_at_utc": "2026-12-03T09:06:08.014299+00:00",
+    "port": "COM3",
+    "status": "complete",
+    "observations": [
+      {
+        "cycle": 1,
+        "decision": "ambiguous_scores",
+        "bin": "none",
+        "capture_ms": 259,
+        "inference_ms": 940,
+        "confidence": null,
+        "predicted_label": null,
+        "source": "USB firmware log",
+        "completion_state": "unhomed",
+        "expected_scene": "background",
+        "observed_at_utc": "2026-12-03T09:17:51.749268+00:00",
+        "decision_matches_scene_policy": true
+      },
+      {
+        "cycle": 2,
+        "decision": "unknown_label",
+        "bin": "none",
+        "capture_ms": 238,
+        "inference_ms": 945,
+        "confidence": null,
+        "predicted_label": null,
+        "source": "USB firmware log",
+        "completion_state": "unhomed",
+        "expected_scene": "paper",
+        "observed_at_utc": "2026-12-03T09:18:07.322313+00:00",
+        "decision_matches_scene_policy": false
+      },
+      {
+        "cycle": 3,
+        "decision": "unknown_label",
+        "bin": "none",
+        "capture_ms": 241,
+        "inference_ms": 940,
+        "confidence": null,
+        "predicted_label": null,
+        "source": "USB firmware log",
+        "completion_state": "unhomed",
+        "expected_scene": "unknown",
+        "observed_at_utc": "2026-12-03T09:18:23.379886+00:00",
+        "decision_matches_scene_policy": true
+      },
+      {
+        "cycle": 4,
+        "decision": "unknown_label",
+        "bin": "none",
+        "capture_ms": 264,
+        "inference_ms": 938,
+        "confidence": null,
+        "predicted_label": null,
+        "source": "USB firmware log",
+        "completion_state": "unhomed",
+        "expected_scene": "multiple_items",
+        "observed_at_utc": "2026-12-03T09:18:43.081055+00:00",
+        "decision_matches_scene_policy": true
+      }
+    ],
+    "accuracy_claim": null,
+    "limitation": "Four operator-labelled pilot scenes; no independent accuracy estimate. Firmware serial logs do not expose confidence or predicted label.",
+    "boot": {
+      "camera_ready": true,
+      "self_test_ms": 991,
+      "backend": "tflite_classification_pilot",
+      "model": "1168582/1/raw-tflite/45ae5ffcdab4",
+      "state": "unhomed",
+      "armed": false,
+      "referenced": false,
+      "motors": "simulated"
+    },
+    "current_scene": null
+  },
+  "summary": {
+    "completed_requests": 4,
+    "accepted_requests": 0,
+    "rejected_requests": 4,
+    "policy_matches": 3,
+    "policy_misses": 1,
+    "paper_accepted": false,
+    "inference_ms": {
+      "min": 938,
+      "max": 945,
+      "mean": 940.75
+    },
+    "capture_ms": {
+      "min": 238,
+      "max": 264
+    },
+    "capture_plus_inference_ms": [
+      1199,
+      1183,
+      1181,
+      1202
+    ],
+    "recorded_runtime_fault": false,
+    "motor_arming_prohibited": true,
+    "deployment_approved": false
+  },
+  "interpretation": [
+    "Four camera-to-model requests completed with recorded rejection and return to unhomed. This verifies execution, not useful classification.",
+    "unknown_label is a firmware rejection reason; it also covers known background/unknown/multiple_items labels mapped to BIN_NONE. It does not reveal the winning label or confidence.",
+    "Empty/cup/multiple scenes rejected; paper also rejected. Do not report three policy matches as 75 percent model accuracy.",
+    "One user-described view per scene; no independent ground-truth image review, confidence calibration, hazardous recall or general unknown evaluation.",
+    "Reported inference_ms includes the inference adapter. Capture includes capture/decode/resize. Their sum excludes queue/control/HTTP and phone display overhead; no worst-case latency guarantee.",
+    "Results concern installed v1 only, not the archived balanced-split candidate. Keep arming prohibited and improve representative independently grouped training data before another deployment decision."
+  ]
+}

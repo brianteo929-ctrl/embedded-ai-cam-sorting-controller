@@ -88,7 +88,9 @@ For camera/model bring-up, the independent `inspect` command runs while disarmed
 and returns to unhomed without motor actions, even for an accepted decision.
 It does not bypass model metadata validation or change sorting thresholds.
 See [inference-only bring-up](BRING_UP.md#inference-only-check) for status fields
-and the current mock-only device verification boundary.
+and [recorded live evaluation](DEVICE_EVALUATION.md#recorded-run) for the real
+pilot's device boundary: four requests completed, all rejected, including paper.
+Arming remains prohibited; real execution has not established useful recognition.
 
 ## Validation and thresholds
 
