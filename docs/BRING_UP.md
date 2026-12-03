@@ -176,6 +176,14 @@ collection can use the existing mock-inference build with VMOT disconnected.
 
 ## Acceptance record to fill on the bench
 
+The installed raw pilot remains disarmed-only. Its four-scene evaluation is
+already recorded in [DEVICE_EVALUATION.md](DEVICE_EVALUATION.md). The separately
+[benchmarked public classifier](PRETRAINED_CLASSIFIER.md) is not installed;
+do not flash its raw file or loosen adapter guards. No additional physical
+action is required: its completed host evaluation exposed inadequate recognition.
+Keep VMOT disconnected and use only **Classify only - no motion** for any
+subsequent approved inference diagnostic; leave Arm and sorting controls untouched.
+
 | Evidence | Actual value |
 |---|---|
 | Board/sensor/flash/PSRAM and firmware commit | pending |

@@ -1,5 +1,68 @@
 # Project status
 
+## RGB classifier training and camera-photo diagnostic complete - 2026-12-03
+
+The single bounded follow-up in public evaluation project **1181541**, impulse
+**3**, training job **57023730**, completed 20 initial and 10 automatic fine-tuning
+epochs. RGB MobileNetV1 0.25 achieved **54.92% int8 validation**, **56.79% Studio
+test**, and **56.41% local reference test** accuracy. All 2,092 test tensors ran
+for both int8 and float32. Float32 reproduces Studio's full confusion matrix;
+int8 parity remains unresolved and is not claimed. The 307,752-byte int8 export
+fits the raw model budget; the standard ESP32 240 MHz profile is 123.4K RAM,
+357.1K flash and 972 ms including DSP. These are estimates, not board measurements.
+
+The 12 already-saved camera photos were checked locally using actual firmware
+center-crop code, without another collection request or public upload. All were
+below the source 0.6 confidence setting; all three paper views missed office
+paper. Missing reject/hazardous coverage and this camera-domain mismatch block
+sorting approval. No threshold was relaxed, new adapter installed or board
+flashed. The installed four-label pilot, sdkconfig, partition table and physical
+arming prohibition remain unchanged. C++ deployment v3 again contains paid
+notices; separately downloaded raw weights use the independent host runtime.
+
+[Evaluation record](PRETRAINED_CLASSIFIER.md#rgb-experiment-result-and-stopping-condition),
+[RGB hashes/contract](../config/classifier_1181541_rgb.json), and
+[all per-class metrics](reports/classifier_1181541_rgb.json) preserve the completed
+work. A representative camera-domain dataset and rejection evaluation are needed
+before another deployment candidate; no repetitive tiny capture/training loop
+or broad tuning sweep is planned.
+
+Verification: all 13 native targets and associated metadata/artifact checks pass;
+all **65 Python tests** pass in a fresh external temporary directory. One full
+run first hit the pre-existing intermittent Windows `WinError 5` during atomic
+replacement of a temporary capture CSV. The isolated test and fresh-directory
+full suite pass; its underlying Windows cause is unresolved, and capture code
+was not changed. Both model variants for both experiments pass pinned host
+output checks. `tools\idf.cmd build size`, `tools\verify-hardware.cmd`, and
+`tools\idf-tflite.cmd build size` / `size-components` pass. Firmware source and
+root sdkconfig are unchanged; these are compile checks, not new hardware tests.
+
+## Selected classifier acquired and benchmarked - 2026-12-03
+
+Following approval, public source EI 676696 was cloned to public evaluation
+project **1181541**. The free account has no private slots; only the already-public
+source data/model were copied. Private project 1168582 and camera photos remain
+separate. Impulse 1 is 96x96 grayscale MobileNetV1 0.1 with 30 labels. Its raw
+int8 model is 88,152 bytes, under the source project's declared BSD-3-Clause
+license. Standard TensorFlow Lite C++ export v2 still contains paid-subscription
+notices in generated headers; it is retained unused with notices intact.
+
+All 2,092 source test tensors ran locally through independent LiteRT reference
+kernels. Float32 top-1 is 34.56% and matches Studio's confusion matrix exactly;
+int8 top-1 is 25.43% versus Studio's 25.48%, so exact int8 parity is not claimed.
+The source threshold 0.6 is a benchmark setting, not an approved actuation
+threshold. There are no empty/unknown/multiple-item classes, and several special
+waste types are absent. This model is not accepted for sorting or installed.
+
+Baseline: 13 native targets and associated checks, all 58 existing Python tests,
+and incremental `tools\idf-tflite.cmd build size` passed. Installed pilot binary
+remains 1,310,800 bytes with 225,200 bytes of application-partition headroom.
+Root sdkconfig, partitions, arming prohibition and board firmware are unchanged.
+One separate optimization experiment (impulse 3, 96 RGB MobileNetV1 0.25) uses
+the existing public data. RGB feature job 57023487 and training job 57023730
+completed; the results and stopping condition are recorded above.
+No fresh image-collection loop, hardware test or flash was performed.
+
 ## Additional pretrained candidates inspected - 2026-12-03
 
 Completed the requested bounded search for additional reusable models. The new

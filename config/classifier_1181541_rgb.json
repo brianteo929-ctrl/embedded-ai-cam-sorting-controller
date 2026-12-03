@@ -1,0 +1,147 @@
+{
+  "purpose": "host-classification-evaluation-only",
+  "deployment_accepted": false,
+  "source_project_id": 676696,
+  "clone_project_id": 1181541,
+  "impulse_id": 3,
+  "learning_block_id": 16,
+  "cpp_deployment_version": 3,
+  "source_url": "https://studio.edgeimpulse.com/public/676696/live",
+  "license": "BSD-3-Clause",
+  "artifact_origin": "Dashboard raw model downloads; no generated SDK source",
+  "resize_mode": "fit-shortest-axis",
+  "color": "RGB normalized to 0..1",
+  "labels": [
+    "aerosol_cans",
+    "aluminum_food_cans",
+    "aluminum_soda_cans",
+    "cardboard_boxes",
+    "cardboard_packaging",
+    "clothing",
+    "coffee_grounds",
+    "disposable_plastic_cutlery",
+    "eggshells",
+    "food_waste",
+    "glass_beverage_bottles",
+    "glass_cosmetic_containers",
+    "glass_food_jars",
+    "magazines",
+    "newspaper",
+    "office_paper",
+    "paper_cups",
+    "plastic_cup_lids",
+    "plastic_detergent_bottles",
+    "plastic_food_containers",
+    "plastic_shopping_bags",
+    "plastic_soda_bottles",
+    "plastic_straws",
+    "plastic_trash_bags",
+    "plastic_water_bottles",
+    "shoes",
+    "steel_food_cans",
+    "styrofoam_cups",
+    "styrofoam_food_containers",
+    "tea_bags"
+  ],
+  "test_vectors": 2092,
+  "source_threshold": 0.6,
+  "files": {
+    "model.tflite": {
+      "bytes": 307752,
+      "sha256": "b7a244c9fa05ccb8dc5daca186d2b5509ec238324519eff4da6cc66818db90ad"
+    },
+    "model_float32.tflite": {
+      "bytes": 885540,
+      "sha256": "f754e352c7cde635fc552ad9862d7594d66fcf457a7b73078e1ba94e982ba627"
+    },
+    "source_metrics.json": {
+      "bytes": 1563617,
+      "sha256": "5a64e65e5c293f672a3f185f91553fa685680df5a3856fdc104daf24e0582de3"
+    },
+    "test_metrics.json": {
+      "bytes": 3132437,
+      "sha256": "6a757fb6ce27813fe89e679b8b9ea75cdb49279218463ea1d74eb47c3e8cfc7b"
+    },
+    "X_testing.npy": {
+      "bytes": 231358592,
+      "sha256": "170ff961ba2c3214d9ebca4440df1f1efa2f402668a3d8320769d3d30bf00924"
+    },
+    "y_testing.npy": {
+      "bytes": 67072,
+      "sha256": "92c656da5d2d5c8bb298acecbf2e7a99cc89cd0da668ef696fce79a0e063a0fb"
+    }
+  },
+  "models": {
+    "int8": {
+      "file": "model.tflite",
+      "operators": {
+        "CONV_2D": 3,
+        "DEPTHWISE_CONV_2D": 3,
+        "MEAN": 2,
+        "FULLY_CONNECTED": 4,
+        "SOFTMAX": 2
+      },
+      "input_quantization": [
+        0.003921568859368563,
+        -128
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128
+      ],
+      "reference_output_sha256": "54149616f3557477dbd7088c9c37874e4df92359a3267aa530eff6473cad3277"
+    },
+    "float32": {
+      "file": "model_float32.tflite",
+      "operators": {
+        "CONV_2D": 1,
+        "DEPTHWISE_CONV_2D": 1,
+        "MEAN": 1,
+        "FULLY_CONNECTED": 1,
+        "SOFTMAX": 1
+      },
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "reference_output_sha256": "80c2dc79ee0b33af18c0265916e9424e00aee58a963b7e75c5d124828ab10e5f"
+    }
+  },
+  "input_shape": [
+    1,
+    96,
+    96,
+    3
+  ],
+  "training_job_id": 57023730,
+  "experiment_url": "https://studio.edgeimpulse.com/studio/1181541/impulse/3/learning/keras-transfer-image/16",
+  "training": {
+    "architecture": "MobileNetV1 0.25",
+    "initial_epochs": 20,
+    "automatic_fine_tuning_epochs": 10,
+    "learning_rate": 0.0005,
+    "batch_size": 32,
+    "augmentation": true,
+    "validation_percent": 20,
+    "processor": "CPU",
+    "head": "direct softmax, 0.1 dropout"
+  },
+  "studio_standard_tflite_int8_estimate": {
+    "target": "ESP32 240 MHz",
+    "ram_display": "123.4K",
+    "flash_display": "357.1K",
+    "inference_ms": 957,
+    "dsp_ms": 15,
+    "total_ms": 972,
+    "measured_on_device": false
+  },
+  "unused_cpp_archive": {
+    "bytes": 6276479,
+    "sha256": "02d397533601158d217a4a232fe12111dbebecb1191c6ef6b293687b6f04f68d",
+    "generated_paid_notice": true
+  }
+}

@@ -1,5 +1,17 @@
 # Model selection and architecture decision
 
+## Selected candidate follow-up - 2026-12-03
+
+After approval, EI 676696 impulse 1 was acquired through public clone 1181541.
+The [artifact and evaluation record](PRETRAINED_CLASSIFIER.md) supersedes the
+pre-download unknowns below: raw int8 weights are 88,152 bytes, local top-1 is
+25.43% on 2,092 source test tensors, and the model is not accepted for sorting.
+The standard C++ export still contains a paid-subscription notice and is unused.
+One RGB MobileNetV1 0.25 experiment completed against the same public dataset:
+54.92% int8 validation and 56.41% local test accuracy, with a 307,752-byte model.
+The saved camera photos still fail paper recognition; missing reject coverage
+also prevents approval. No second dataset or repeated camera collection was requested.
+
 ## Additional pretrained candidates - 2026-12-03
 
 Read-only search after the live pilot missed paper. Three additional candidates

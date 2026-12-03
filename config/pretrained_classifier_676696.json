@@ -1,0 +1,122 @@
+{
+  "purpose": "host-classification-evaluation-only",
+  "deployment_accepted": false,
+  "source_project_id": 676696,
+  "clone_project_id": 1181541,
+  "impulse_id": 1,
+  "learning_block_id": 9,
+  "cpp_deployment_version": 2,
+  "source_url": "https://studio.edgeimpulse.com/public/676696/live",
+  "license": "BSD-3-Clause",
+  "artifact_origin": "Dashboard raw model downloads; no generated SDK source",
+  "resize_mode": "fit-shortest-axis",
+  "color": "BT.601 grayscale normalized to 0..1",
+  "labels": [
+    "aerosol_cans",
+    "aluminum_food_cans",
+    "aluminum_soda_cans",
+    "cardboard_boxes",
+    "cardboard_packaging",
+    "clothing",
+    "coffee_grounds",
+    "disposable_plastic_cutlery",
+    "eggshells",
+    "food_waste",
+    "glass_beverage_bottles",
+    "glass_cosmetic_containers",
+    "glass_food_jars",
+    "magazines",
+    "newspaper",
+    "office_paper",
+    "paper_cups",
+    "plastic_cup_lids",
+    "plastic_detergent_bottles",
+    "plastic_food_containers",
+    "plastic_shopping_bags",
+    "plastic_soda_bottles",
+    "plastic_straws",
+    "plastic_trash_bags",
+    "plastic_water_bottles",
+    "shoes",
+    "steel_food_cans",
+    "styrofoam_cups",
+    "styrofoam_food_containers",
+    "tea_bags"
+  ],
+  "test_vectors": 2092,
+  "source_threshold": 0.6,
+  "files": {
+    "model.tflite": {
+      "bytes": 88152,
+      "sha256": "cf28c820cb2239a1a5539168742b8cfbf4f31deed92134ce923bc532a4117dcb"
+    },
+    "model_float32.tflite": {
+      "bytes": 172272,
+      "sha256": "cf29a760d9a83b60e66891c8c3a162b43b5d98557f904b95f2eead3d0029c3c2"
+    },
+    "source_metrics.json": {
+      "bytes": 38063,
+      "sha256": "36a3292da0570b7765f7cf32f645b3e746c18e6dbbefaade6ac12e4539a6d9f9"
+    },
+    "test_metrics.json": {
+      "bytes": 1626806,
+      "sha256": "860b9917702886a02e575ff30970b7b3b8e746011d32d47cc1934ea6ea5936c0"
+    },
+    "X_testing.npy": {
+      "bytes": 77119616,
+      "sha256": "0af3e0c92cf33136a2e588bc6e4177743405a0f438f65f98ee1f477b6416fee9"
+    },
+    "y_testing.npy": {
+      "bytes": 67072,
+      "sha256": "92c656da5d2d5c8bb298acecbf2e7a99cc89cd0da668ef696fce79a0e063a0fb"
+    }
+  },
+  "models": {
+    "int8": {
+      "file": "model.tflite",
+      "operators": {
+        "CONV_2D": 3,
+        "DEPTHWISE_CONV_2D": 3,
+        "PAD": 2,
+        "MEAN": 2,
+        "FULLY_CONNECTED": 4,
+        "SOFTMAX": 2
+      },
+      "input_quantization": [
+        0.003921568859368563,
+        -128
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128
+      ],
+      "reference_output_sha256": "b874572f1d5d6b8e4cec502d0b40c9c1bf56a05b50c0843446bf8a60f0af5dc2"
+    },
+    "float32": {
+      "file": "model_float32.tflite",
+      "operators": {
+        "CONV_2D": 1,
+        "DEPTHWISE_CONV_2D": 1,
+        "PAD": 1,
+        "MEAN": 1,
+        "FULLY_CONNECTED": 1,
+        "SOFTMAX": 1
+      },
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "reference_output_sha256": "fd39caea934dea4d01a7fe42798706ab81504b9704b4e0f5797a321ae3a800a3"
+    }
+  },
+  "input_shape": [
+    1,
+    96,
+    96,
+    1
+  ]
+}

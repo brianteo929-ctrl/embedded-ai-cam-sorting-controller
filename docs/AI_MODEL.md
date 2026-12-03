@@ -53,6 +53,11 @@ split as an independent held-out test set.
 See [dataset selection](DATASET_SELECTION.md), [audit workflow](DATASET_AUDIT.md)
 and [architecture decision](MODEL_SELECTION.md).
 
+The selected [30-label public classifier](PRETRAINED_CLASSIFIER.md) has now been
+acquired and benchmarked on 2,092 source test tensors. It is separate from the
+installed pilot and is not accepted for sorting. Its standard C++ export still
+contains paid-subscription notices, so the raw models use independent LiteRT only.
+
 ## Taxonomy and rejection
 
 The authoritative real-model mapping is
@@ -148,9 +153,12 @@ validation. No root sdkconfig or partition change was made for this infrastructu
 
 ## Resource accounting
 
-Baseline binary: 890,992 bytes; 645,008 bytes free in a 1,536,000-byte partition.
-See PROJECT_STATUS.md for current link results. Installed model contribution is
-**0 bytes**; future model/runtime flash, tensor arena and latency remain unknown.
+Original baseline binary: 890,992 bytes. The installed raw pilot now occupies
+**1,310,800 bytes**, leaving **225,200 bytes** in the 1,536,000-byte partition.
+Raw weights are **300,848 bytes**; its model component including known vector and
+labels is 310,088 bytes. See [linked and measured resources](TFLITE_INTEGRATION.md#linked-and-measured-resources)
+for static RAM, runtime components, reserved arena and measured pilot timing.
+The public 30-label candidate is not linked into this firmware.
 
 96×96 preprocessing uses 230,400-byte QVGA decode + 27,648-byte RGB input = **258,048
 bytes of PSRAM allocations**. JPEG scratch is 3,100 bytes; concurrent preview can
