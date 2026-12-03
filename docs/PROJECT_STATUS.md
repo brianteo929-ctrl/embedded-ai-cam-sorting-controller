@@ -1,5 +1,36 @@
 # Project status
 
+## Pretrained model acquired and host-tested - 2026-12-02
+
+With explicit approval, cloned public EI 337762 to private **1181130** solely for
+export/testing; project 1168582 remains the main project. Restore completed, and
+Studio tested the unchanged int8 model on 38 source images: 89.47% headline result.
+Its ESP32 240 MHz EON estimate is 1,499 ms / 239.5K RAM / 78.2K flash. The latency
+exceeds the target and the model covers only battery/cotton bud.
+
+C++ v3 downloaded but not compiled: generated files have a separate subscription
+notice. Downloaded the original public Apache-2.0 TFLite model (56,616 bytes) and
+38 source test tensors instead. Independent LiteRT 2.4.1 reference CPU inference
+passes all 38 vectors, with int8 tensor contracts and output checksum verified.
+The reproducible tool/manifest and full evidence are in PRETRAINED_SMOKE.md.
+This is a host execution check, not measured model accuracy or ESP32 inference.
+
+No new training, firmware/model installation, flashing, CPU/config/partition
+change, physical inference or motor action occurred. The existing camera firmware
+and fail-safe gates remain intact. Source-vector/model downloads and the isolated
+runtime environment remain ignored under build/, with original downloads outside
+the repository. Actual plate images and a full application model remain pending.
+
+Verification: native/metadata/model-tool regression passes, all six real-artifact
+integration checks pass, and all 30 dataset/capture/pilot/model-tool tests pass
+using an isolated external TEMP/TMP directory. One initial default-temp run failed
+with Windows error 5 replacing a test CSV; the responsible process is unknown.
+A build-directory temp experiment correctly failed the capture path guard.
+Using `C:\Users\brian\.codex\tmp\sorter-regression-20261202` then passed the focused
+pilot and full Python suite. No retry policy or capture guard was changed, and
+the original OS-level cause is not claimed fixed. No unchanged ESP-IDF rebuild
+was needed for this host-tool/documentation milestone.
+
 ## Camera pilot and training preparation - 2026-12-02
 
 The user confirms fresh phone `/capture` images changing when paper is placed and

@@ -9,7 +9,13 @@ empty, uses one label per item, and its target was independently verified as
 ESP32 240 MHz / AI-Thinker ESP32-CAM, 512 KB model RAM, 512 KB model ROM and 1000 ms.
 Two datasets were downloaded and audited but neither is approved for training:
 upstream rights, independent splits, annotation semantics and real reject examples
-remain unresolved. No model was reused or trained in this work.
+remain unresolved. No full-application model was trained.
+
+A separate [pretrained smoke test](PRETRAINED_SMOKE.md) now runs original public
+FOMO battery/cotton-bud weights on the host. The approved export clone is 1181130;
+it does not replace this project's model or relax its metadata/label guards.
+Its generated C++ export is not installed, and its two labels/latency do not meet
+the full application's requirements.
 
 2026-12-02 Studio check: existing project 1168582 is signed in and still has no
 samples. Enabled **Data acquisition -> Dataset settings -> Advanced settings ->

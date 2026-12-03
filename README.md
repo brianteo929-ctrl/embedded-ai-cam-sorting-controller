@@ -2,7 +2,7 @@
 
 ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Native ESP-IDF 6.0.2 + FreeRTOS; camera/JPEG preview, conservative three-category decisions, explicit state machine, and asynchronous RMT step generation.
 
-**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. The user confirms phone access and fresh `/capture` images changing as paper is placed and removed. Saved-image inspection and pilot collection remain pending. No trained model or physical motor validation is present. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
+**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. The user confirms phone access and fresh `/capture` images changing as paper is placed and removed. Saved-image inspection and pilot collection remain pending. No trained application model is installed; physical motors remain unvalidated. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
 
 ## Build on this Windows machine
 
@@ -82,6 +82,10 @@ For the first four-scene pilot, `tools\capture-pilot.cmd` guides each photo and
 resumes incomplete scenes. It works offline while Windows joins the ESP32 AP;
 reconnect normal Wi-Fi afterward. See [the collection guide](docs/DATA_COLLECTION.md) before starting. All
 pilot images remain unreviewed training samples; this is not a full dataset.
+
+A [pretrained FOMO smoke test](docs/PRETRAINED_SMOKE.md) executes 38 source tensors
+locally using licensed battery/cotton-bud TFLite weights. It is separate from the
+firmware and does not demonstrate the three-category sorter or ESP32 inference.
 
 Real label routing is centralized in `components/fsm/waste_labels.def`; reject classes and ambiguous probabilities never default to a bin. Thresholds remain provisional and real-model physical motion is gated off.
 

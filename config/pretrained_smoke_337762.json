@@ -1,0 +1,36 @@
+{
+  "purpose": "host-inference-smoke-test-only",
+  "source_url": "https://studio.edgeimpulse.com/public/337762/live",
+  "source_license": "Apache-2.0",
+  "clone_project_id": 1181130,
+  "impulse_id": 1,
+  "learning_block_id": 5,
+  "cpp_export_version": 3,
+  "cpp_export_status": "not compiled: separate subscription notice in generated files",
+  "output_type": "fomo-grid",
+  "channel_labels": ["_background", "battery", "cotton bud"],
+  "input_shape": [1, 96, 96, 3],
+  "input_quantization": [0.003921568859368563, -128],
+  "output_shape": [1, 12, 12, 3],
+  "output_quantization": [0.00390625, -128],
+  "test_vectors": 38,
+  "reference_output_sha256": "548669ca1f902e2ba919e27e4ea6a2169f2b21ea7b791f06059b2fbe5294158b",
+  "files": {
+    "model.tflite": {
+      "bytes": 56616,
+      "sha256": "f11e84419c62c6887666201923e233f1f78f61b990ea9b4be6b60ba4e394352c"
+    },
+    "X_testing.npy": {
+      "bytes": 4202624,
+      "sha256": "a7d75c18da6f757674a01632298369a2b4985c595ef31f67c77b14d066cde797"
+    },
+    "y_testing.json": {
+      "bytes": 3126,
+      "sha256": "46f510a2767af9885338f7e2e266e4affaeb16b45d4f1593d30dd8a31489e3b8"
+    },
+    "studio_metrics.json": {
+      "bytes": 10150,
+      "sha256": "55e888a505df09d421467c8a8824496df7553da9ba49f40d9812d8a77a51dffe"
+    }
+  }
+}

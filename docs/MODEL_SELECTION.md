@@ -1,5 +1,20 @@
 # Model selection and architecture decision
 
+## Pretrained export and execution - 2026-12-02
+
+The user subsequently approved a source clone for export/testing. Clone **1181130**
+now exists; main project 1168582 is retained. Acquired original Apache-2.0 TFLite
+weights (56,616 bytes) and executed all 38 source test tensors using independent
+LiteRT reference CPU kernels. Fresh Studio int8 test headline: 89.47%. ESP32
+240 MHz EON estimate: **1,499 ms**, above the 1000 ms target; 239.5K RAM / 78.2K flash.
+No camera-domain performance or MCU execution was demonstrated.
+
+Generated C++ deployment v3 contains a separate active paid-subscription notice;
+it was inspected but not compiled. The host test uses the original public model
+and no generated EI SDK. This is a two-label smoke test, not the application
+model. See [artifact hashes, licensing, metrics and reproduction](PRETRAINED_SMOKE.md).
+The earlier no-clone/no-export notes below describe the preceding investigation.
+
 ## Faster pretrained demo investigation - 2026-12-02
 
 At the user's renewed request to prioritize an already-trained artifact, inspected
