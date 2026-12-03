@@ -165,6 +165,14 @@ network changes were added.
 
 ## Pilot, after HTTP/JPEG verification
 
+Session01 is complete with all 12 photos. The user confirmed handheld/moving
+camera use; integrity checks pass, but visual training acceptance does not.
+See CAMERA_PILOT_REVIEW.md. Keep those originals and first secure the camera
+over the surface before starting session02. In multiple-item scenes put the
+paper beside the cup, with both outlines visible in the central crop. Check one
+snapshot before another batch. A stable setup is required for this fixed-plate
+model; a completed photo count alone does not establish dataset suitability.
+
 ### Guided collection with one Wi-Fi adapter
 
 The user confirmed that `/capture` changes when paper is placed and removed,

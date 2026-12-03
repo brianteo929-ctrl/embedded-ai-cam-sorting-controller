@@ -1,5 +1,40 @@
 # Project status
 
+## Camera pilot complete and reviewed - 2026-12-02
+
+At the user's request, resumed without restarting Windows. Session01 now contains
+all 12 JPEGs: three background, three paper, three unknown paper cup and three
+multiple-item scenes. The collector has exited and released its lock. All images
+decode at 320x240 and match manifest checksums. Exact/decoded duplicate groups
+and dHash <=4 pairs are zero. This successful run does not establish that the
+earlier intermittent host Wi-Fi problem is fixed.
+
+All originals were visually inspected. The user confirmed holding/moving the
+camera: viewpoint/framing changes, clipped objects, dim/soft detail and white
+paper blending with the surface or hidden under the cup block training acceptance.
+Only one paper item and one cup are represented, all in the training split;
+validation/test coverage is absent. No model metric can be inferred from this
+pilot. Review flags remain false and no data was uploaded, split or trained.
+
+Added a reproducible capture-integrity auditor and a machine-readable 12-image
+report. It uses the existing collection lock, validates image/manifest integrity,
+reports decoded duplicates and dHash candidates, and prevents report output from
+overwriting original captures. Focused tests cover duplicate pixels in distinct
+JPEG files, lock release on corruption, and original-metadata protection.
+See CAMERA_PILOT_REVIEW.md and docs/reports/camera_pilot_session01.json.
+
+Next physical step: secure the camera above the surface, improve even lighting,
+place paper and cup side by side fully in the central view, and review one
+diagnostic snapshot. A new mounting arrangement starts session02; session01 stays
+as workflow evidence. No firmware, model, network settings, sdkconfig or partition
+changes are needed for this setup step. Motors remain simulated/disarmed.
+
+Verification: all 40 Python tests and native/metadata/model-tool regression pass.
+The 12-image audit ran against the original files; the capture manifest checksum
+remained `7de3a342b3f152638f99f12566e141e895b1d3607e5cd4b68f468a882a869f96`.
+Root sdkconfig is unchanged. No ESP-IDF rebuild or additional hardware request
+was needed for this audit/documentation milestone.
+
 ## Pilot interrupted by host Wi-Fi disconnects - 2026-12-02
 
 Five original 320x240 JPEGs are saved in ignored `captures/session01/`: three

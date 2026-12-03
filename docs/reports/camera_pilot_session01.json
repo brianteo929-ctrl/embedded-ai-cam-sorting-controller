@@ -1,0 +1,226 @@
+{
+  "class_counts": {
+    "background": 3,
+    "multiple_items": 3,
+    "paper": 3,
+    "unknown": 3
+  },
+  "decoded_duplicate_groups": [],
+  "exact_duplicate_groups": [],
+  "files": [
+    {
+      "bytes": 4258,
+      "dhash": "f0e0a0c0e0f06767",
+      "height": 240,
+      "label": "background",
+      "object_ids": [],
+      "path": "session01/background.7d47b4e819d8d181c69afc79816388b3cd3fec538c3b7cb54bfd77b3e7c3da5a.jpg",
+      "pixel_sha256": "0f97f7197142fed13266d11f11e03db6a3b605c8d270e31ae88d8c6d34cd2fce",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "7d47b4e819d8d181c69afc79816388b3cd3fec538c3b7cb54bfd77b3e7c3da5a",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 3093,
+      "dhash": "e1e4c4e0e0c01040",
+      "height": 240,
+      "label": "background",
+      "object_ids": [],
+      "path": "session01/background.b33c3903231744857648dd70adfc16a7a19ab3df86e941372bb6a570c8a08529.jpg",
+      "pixel_sha256": "144a3bb8ac8512c325d9a551efa99b91fde65c8605c138d5b5af7571cab045b9",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "b33c3903231744857648dd70adfc16a7a19ab3df86e941372bb6a570c8a08529",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4066,
+      "dhash": "f0e0c0c0c0f03333",
+      "height": 240,
+      "label": "background",
+      "object_ids": [],
+      "path": "session01/background.a9e2a90555d171b2858ec6f3824ec86c49e3cd55437c240362fda319d09b9364.jpg",
+      "pixel_sha256": "a695684fae00d7e4f5091325ab7e317422c7d2d5ceda1474ab3a211739cd4ff5",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "a9e2a90555d171b2858ec6f3824ec86c49e3cd55437c240362fda319d09b9364",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4381,
+      "dhash": "e0c0c0c0703333a3",
+      "height": 240,
+      "label": "paper",
+      "object_ids": [
+        "paper01"
+      ],
+      "path": "session01/paper.61ec6cdaff4a539cf883d50f29d7286f0c83e14ff165eeb1efadd6cca00a860f.jpg",
+      "pixel_sha256": "1a0c5f2f4332e6508b051fa6c4e9bf4717ee5b4984cdf3d4cb7d7572aefcfaa4",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "61ec6cdaff4a539cf883d50f29d7286f0c83e14ff165eeb1efadd6cca00a860f",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4988,
+      "dhash": "c0c08080c19b1b19",
+      "height": 240,
+      "label": "paper",
+      "object_ids": [
+        "paper01"
+      ],
+      "path": "session01/paper.a6bc4df220f78a4aadb2ae9af13ab42b7fad8af7853c5e7695a176afc4426a5c.jpg",
+      "pixel_sha256": "93a16a2b414c8d9e735359f214794a52c26e597ab37e39a0b6c7eea97a569af7",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "a6bc4df220f78a4aadb2ae9af13ab42b7fad8af7853c5e7695a176afc4426a5c",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 3675,
+      "dhash": "e0e0e0f0f0f0f0f0",
+      "height": 240,
+      "label": "paper",
+      "object_ids": [
+        "paper01"
+      ],
+      "path": "session01/paper.f5801d4fb12d73fbd6a70b1e4ef6db1b2cca16f725ec025bd0c78b54276fd600.jpg",
+      "pixel_sha256": "0c246047b9b178aeba3924a38454e05cb71ea7b089c1f3566ee13e9701703e6b",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "f5801d4fb12d73fbd6a70b1e4ef6db1b2cca16f725ec025bd0c78b54276fd600",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 5456,
+      "dhash": "e0a0e061736367a7",
+      "height": 240,
+      "label": "unknown",
+      "object_ids": [
+        "unknown01"
+      ],
+      "path": "session01/unknown.44bfebd688e41fb86313de4bdd942ae8d201ef0928368087cb5cc39c08fa78c9.jpg",
+      "pixel_sha256": "bfbcc00d4ab27e106fe21170771b161de6aa4b9c26313650bc1a6094fd9f7f18",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "44bfebd688e41fb86313de4bdd942ae8d201ef0928368087cb5cc39c08fa78c9",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 5514,
+      "dhash": "f0f0e0e0e0d8c0e0",
+      "height": 240,
+      "label": "unknown",
+      "object_ids": [
+        "unknown01"
+      ],
+      "path": "session01/unknown.bf8010e08e391d3658612cb074872da05a842a741671d50abf6df54ac3837361.jpg",
+      "pixel_sha256": "59233e1d6a4f23928f89e861d954734b873920f7b78176bda507cfa4860fd075",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "bf8010e08e391d3658612cb074872da05a842a741671d50abf6df54ac3837361",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4993,
+      "dhash": "e0b0f1737367e4f0",
+      "height": 240,
+      "label": "unknown",
+      "object_ids": [
+        "unknown01"
+      ],
+      "path": "session01/unknown.6a935bc7bde0c93fb5fcdcae3fc7cdd6d9cb5ae8ead568e9c292e39f804d04cb.jpg",
+      "pixel_sha256": "4d0cf721f6b1731654e081929e80f3238b100a3a69f46255bbbd5f77cea07a29",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "6a935bc7bde0c93fb5fcdcae3fc7cdd6d9cb5ae8ead568e9c292e39f804d04cb",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 5247,
+      "dhash": "f0f0d070733333b3",
+      "height": 240,
+      "label": "multiple_items",
+      "object_ids": [
+        "paper01",
+        "unknown01"
+      ],
+      "path": "session01/multiple_items.8faa25bec6d6c79b7d996f707c3c2a79445d7db248a29bca36ec22c42712a1b5.jpg",
+      "pixel_sha256": "1ac22819aa86ac98d08277e946c4bdb3ff2ded20ebcb51eb6393f5b1c65d2a99",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "8faa25bec6d6c79b7d996f707c3c2a79445d7db248a29bca36ec22c42712a1b5",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4571,
+      "dhash": "f8f0e0c0c1c36141",
+      "height": 240,
+      "label": "multiple_items",
+      "object_ids": [
+        "paper01",
+        "unknown01"
+      ],
+      "path": "session01/multiple_items.fc660bc7d244c5c6029b1961ce9f4ccf77eef82a21717683973a46a6f1917561.jpg",
+      "pixel_sha256": "75a0d07e50141ea7054dbc4a3733b8f662fd95d8359100b84edc15aacbe28a02",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "fc660bc7d244c5c6029b1961ce9f4ccf77eef82a21717683973a46a6f1917561",
+      "split": "training",
+      "width": 320
+    },
+    {
+      "bytes": 4894,
+      "dhash": "e0e0e078782ccccd",
+      "height": 240,
+      "label": "multiple_items",
+      "object_ids": [
+        "paper01",
+        "unknown01"
+      ],
+      "path": "session01/multiple_items.20f43916546865be4337754d496c1c348b415f74fc263d5b0303c1a92b70ab2c.jpg",
+      "pixel_sha256": "ab74d040216c4504855c06e4712f2b4fa65a70bcb385c76916b2215108ea8a66",
+      "reviewed": false,
+      "session": "session01",
+      "sha256": "20f43916546865be4337754d496c1c348b415f74fc263d5b0303c1a92b70ab2c",
+      "split": "training",
+      "width": 320
+    }
+  ],
+  "images": 12,
+  "limitations": [
+    "Labels and review flags are operator metadata, not inferred ground truth",
+    "dHash distance <=4 is a review heuristic, not proof of object identity",
+    "This audit does not grant training acceptance, create splits, assign a license or export images"
+  ],
+  "metadata_sha256": "7de3a342b3f152638f99f12566e141e895b1d3607e5cd4b68f468a882a869f96",
+  "near_duplicate_pairs": [],
+  "object_ids": [
+    "paper01",
+    "unknown01"
+  ],
+  "reviewed_images": 0,
+  "schema": 1,
+  "scope": "capture_integrity_only",
+  "session_counts": {
+    "session01": 12
+  },
+  "session_filter": "session01",
+  "size_counts": {
+    "320x240": 12
+  },
+  "split_counts": {
+    "training": 12
+  }
+}

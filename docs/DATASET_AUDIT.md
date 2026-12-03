@@ -10,6 +10,23 @@ Machine-readable aggregates: [garbage v2](reports/garbage_v2.json),
 [battery v12](reports/battery_v12.json), and [visual evidence](reports/visual_review.json).
 Full image/hash/issue indexes remain local under ignored `datasets/`.
 
+## Original camera pilot - 2026-12-02
+
+The first 12-image camera collection is now complete: three each of background,
+paper, unknown paper cup, and multiple items. All images decode at 320x240 and
+match the manifest checksums; exact/decoded duplicates and dHash <=4 pairs are
+zero. All belong to one training session using only two physical objects; there
+is no validation/test set. See the [machine-readable report](reports/camera_pilot_session01.json)
+and [full visual review](CAMERA_PILOT_REVIEW.md).
+
+The user confirmed handheld/moving-camera collection. Changing framing, clipped
+objects, dim/soft images and paper/cup overlap make these workflow evidence, not
+an accepted model dataset. Review flags remain false, and no upload, random split,
+training or public licensing occurred. Secure the camera and inspect one setup
+snapshot before a new session. The public-dataset findings below are unchanged.
+
+## Public dataset audit results
+
 | Check | Garbage Classification 3 v2 | Waste-battery-only v12 |
 |---|---:|---:|
 | Declared license | CC BY 4.0 | CC BY 4.0 |
