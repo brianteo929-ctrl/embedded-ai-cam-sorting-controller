@@ -141,6 +141,21 @@ class CaptureTest(unittest.TestCase):
             capture.download(self.endpoint+"/close", trace=trace.append)
         self.assertFalse(trace[-1]["deadline_exceeded"])
 
+    def test_connect_failure_preserves_os_codes_without_retry(self):
+        error = OSError(101, "network unreachable; private diagnostic text")
+        error.winerror = 10051
+        trace = []
+        with patch.object(capture.http.client.HTTPConnection, "connect", side_effect=error) as connect:
+            with self.assertRaises(capture.CaptureError) as caught:
+                capture.download(self.endpoint+"/capture", trace=trace.append)
+            connect.assert_called_once()
+        self.assertIn("errno=101, winerror=10051", str(caught.exception))
+        self.assertNotIn("private diagnostic text", str(caught.exception))
+        self.assertEqual((trace[-1]["phase"], trace[-1]["errno"], trace[-1]["winerror"]),
+                         ("connect", 101, 10051))
+        self.assertFalse(trace[-1]["deadline_exceeded"])
+        self.assertEqual(self.server.requests, [])
+
     def test_watchdog_socket_shutdown_reports_deadline(self):
         with patch.object(capture.threading, "Timer") as timer:
             def expired_response():

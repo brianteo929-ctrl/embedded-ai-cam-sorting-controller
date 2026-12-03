@@ -158,8 +158,11 @@ def request_bytes(endpoint, timeout, content_type, max_bytes, trace=None):
             return b"".join(chunks)
         except (OSError, http.client.HTTPException, CaptureError) as error:
             timed_out = expired.is_set() or time.monotonic() >= deadline or isinstance(error, TimeoutError)
-            reason = "HTTP deadline exceeded" if timed_out else str(error) if isinstance(error, CaptureError) else f"HTTP transport failed ({type(error).__name__})"
-            record("error", port=port, phase=phase, deadline_exceeded=timed_out, reason=reason)
+            codes = {key: getattr(error, key) for key in ("errno", "winerror")
+                     if isinstance(getattr(error, key, None), int)}
+            detail = ", ".join([type(error).__name__, *(f"{key}={value}" for key, value in codes.items())])
+            reason = "HTTP deadline exceeded" if timed_out else str(error) if isinstance(error, CaptureError) else f"HTTP transport failed ({detail})"
+            record("error", port=port, phase=phase, deadline_exceeded=timed_out, reason=reason, **codes)
             raise CaptureError(f"{reason} on port {port} during {phase}; no image saved") from error
         finally:
             if timer:

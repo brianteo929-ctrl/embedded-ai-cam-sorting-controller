@@ -1,5 +1,52 @@
 # Project status
 
+## Pilot interrupted by host Wi-Fi disconnects - 2026-12-02
+
+Five original 320x240 JPEGs are saved in ignored `captures/session01/`: three
+background and two paper. All decode, match their manifest checksums, and remain
+`reviewed=false` in the training split. No files were deleted or relabeled. The
+third paper request stopped during TCP connect on port 80 with an `OSError`;
+the old message did not retain its OS error number. No cup/multiple-item photo,
+Edge Impulse upload or training has occurred. Seven pilot photos remain.
+
+Windows evidence correlates with the interruption (America/Chicago times):
+
+- 22:03:08: third background JPEG saved.
+- 22:03:10: WLAN disconnect by driver; Intel Netwtw14 event 8000 reports
+  miniport halt/driver disable, and Wcmsvc records adapter removal.
+- 22:03:11-16: driver initialization/enable, adapter arrival and reconnection.
+- 22:04:18: second paper JPEG saved.
+- 22:04:20: WLAN disconnect reason 13, a temporary-disconnect request.
+
+The user confirms no manual Wi-Fi/network/VPN change during that run. The adapter
+is Intel AX201, driver 23.60.1.2; its ESP32 profile already disables AutoSwitch.
+These records establish a host-adapter restart and later disconnection, but do
+not identify the initiating software, driver defect, or radio-interoperability
+cause. No simultaneous serial recording proves or excludes a board reset.
+The prior I2C boot failure is a separate observed fault; do not conflate them.
+Filtered local event evidence remains under `build/camera-diagnostics/`.
+
+Collection is on hold rather than rerunning the same failing setup. Next operator
+step is save work and use Windows Start > Power > Restart, then return to this
+chat before another bounded collection attempt. This is an initial host recovery
+step, not a promised fix; see [Microsoft's Wi-Fi troubleshooting guidance](https://support.microsoft.com/en-gb/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows).
+No adapter setting, driver, network profile, firmware or partition was changed.
+
+All five images were visually inspected: the tabletop/room framing changes
+substantially, exposure is dim and details are soft. Paper is present in the
+paper samples, but this is not yet an accepted fixed-camera training collection.
+Stabilize framing/lighting before scaling up; keep existing originals as workflow
+evidence. A changed camera setup should use a new session, not overwrite these.
+
+The capture error and diagnostic JSON now preserve numeric `errno`/`winerror`
+when available without exposing arbitrary OS exception text. A focused offline
+test verifies a connect failure retains those codes and makes no retry. The
+21-test baseline and expanded 22 capture tests pass. The numeric code of the
+earlier real failure cannot be reconstructed and is not claimed known.
+Full regression passes all 37 Python tests and the native/metadata/model-tool
+suites. Root sdkconfig remains unchanged; no ESP-IDF rebuild or flash was needed
+for this host-tool change.
+
 ## First saved host camera image - 2026-12-02
 
 The post-power-cycle diagnostic passed: HTTP status returned 200 with

@@ -154,6 +154,15 @@ failure. A full USB power cycle restored readiness and one valid host snapshot.
 The initial immediate HTTP disconnect's cause remains unproven; do not conflate
 it with the later camera failure. See PROJECT_STATUS.md for the evidence chain.
 
+The later pilot saved three background and two paper JPEGs before another
+connect-stage failure. Windows logged its AX201 adapter stopping/reinitializing
+and a subsequent temporary disconnect; automatic switching was already disabled.
+Collection is on hold for host recovery. Preserve those originals and do not
+repeat requests while the AP link is down. Errors now include numeric `errno`
+and Windows `winerror` where supplied by the OS; these supplement the request
+stage and port rather than assigning an unproven cause. No automatic retries or
+network changes were added.
+
 ## Pilot, after HTTP/JPEG verification
 
 ### Guided collection with one Wi-Fi adapter
