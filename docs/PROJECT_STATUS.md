@@ -1,5 +1,39 @@
 # Project status
 
+## Camera pilot and training preparation - 2026-12-02
+
+The user confirms fresh phone `/capture` images changing when paper is placed and
+removed. This is user-observed camera success; no original JPEG is saved locally
+yet. They described board warmth as not uncomfortable, not a measured temperature.
+USB-only power and disconnected motors/VMOT remain the initial-test configuration.
+
+Studio project 1168582 is signed in and empty. Explicit validation set was enabled
+and its success notice observed; automatic splitting was cancelled. Image input,
+processing and Save Impulse remain unavailable before data upload. No import,
+training or model export occurred.
+
+The phone uses the ESP32 AP while Windows uses normal Wi-Fi; Windows has no direct
+AP route. Added `tools\capture-pilot.cmd` and `tools/data/pilot.py` for an offline,
+operator-paced four-scene pilot: empty plate, paper, unknown eraser/pen, both items.
+Three original JPEGs per scene remain unreviewed training samples. The wizard uses
+the existing validated writer, resumes incomplete scenes, bounds requests and
+duplicates, and never changes networks or issues motion commands. Six offline
+orchestration tests pass, including interruption/resume and failure without retry;
+the Windows launcher help path passes. No fixture is used as training data.
+
+Renewed pretrained-model investigation found Apache-2.0 public EI 337762, a small
+FOMO battery/cotton-bud detector. It is only a potential integration smoke test,
+with a Cortex-M4F profile and no verified ESP32 export. Studio requires cloning
+for export, conflicting with the user's single-project rule; no clone was made.
+See MODEL_SELECTION.md. Firmware, root sdkconfig, partitions and physical gates
+are unchanged. Pilot images and a full trained sorting model remain pending.
+
+Milestone checks: `npm.cmd test` passes all nine native targets, metadata and
+missing-artifact checks, and three model-tool tests. Python discovery passes all
+30 dataset/capture/pilot/model-tool tests. No firmware source changed, so this
+milestone does not repeat an ESP-IDF build or flash. Root sdkconfig SHA-256 remains
+`c6ea3a17eefc9794ba4335b8ceebe572ba7f0559ab85196bc65626b69760692f`.
+
 ## Pretrained-model search checkpoint - 2026-12-02
 
 The user reported that phone access works after the fixed-password firmware.

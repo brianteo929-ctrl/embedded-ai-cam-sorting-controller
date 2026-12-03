@@ -1,5 +1,44 @@
 # Model selection and architecture decision
 
+## Faster pretrained demo investigation - 2026-12-02
+
+At the user's renewed request to prioritize an already-trained artifact, inspected
+one additional compact candidate directly in signed-in Studio, replacing the
+unusable hosted Roboflow model as the active export lead:
+[GARBAGE, public project 337762](https://studio.edgeimpulse.com/public/337762/live).
+It declares Apache-2.0, FOMO MobileNetV2 0.35, 96x96 **RGB**, fit-shortest-axis,
+and labels **battery** and **cotton bud**. Training settings show 60 cycles,
+learning rate 0.001 and augmentation; there are 184 source samples. No new dataset
+audit or download was performed.
+
+The quantized int8 EON profile reports **78.2K flash**, **239.5K peak RAM**, and
+**957 ms total** (7 ms preprocessing + 950 ms inference) for **Cortex-M4F 80 MHz**.
+These are source-project estimates, not ESP32 measurements or a complete firmware
+link result. Int8 validation F1 is reported as 100%; the visible 89.47% test figure
+belongs to float32. Int8 held-out metrics, class-wise errors and unknown-object
+behavior have not been verified. Full operator/export compatibility and artifact
+checksum remain unknown until an actual export is available.
+
+Disposition: **potential integration-only smoke test**, not the final waste model.
+It lacks recyclable/organic coverage and cannot validate the three destinations.
+Cotton bud is not an existing routing label. Preserve unmapped-label rejection,
+project/model metadata checks and disabled physical actuation; do not relabel
+cotton buds as a supported waste class or fabricate rejection outputs to compile.
+Classification remains the planned full-application baseline unless new evidence
+supports replacing it.
+
+The public [C++ deployment page](https://studio.edgeimpulse.com/public/337762/live/impulse/1/deployment)
+requires cloning the project and exposes no direct export download. No clone was
+created because the user explicitly restricted work to project 1168582. A temporary
+source clone for export requires an explicit exception; any later import/export
+and ESP32 profile must be verified before claiming an integration result.
+
+A separate repository screen of
+[Adarshbijesh/Waste-classification-using-cnn](https://github.com/Adarshbijesh/Waste-classification-using-cnn)
+at `452dfd29a1f956ad23bab3198c4d6192fadba6b1` found no declared license or tracked
+TFLite/Keras/H5 artifact. Its TinyML inference instructions alone are not reusable
+licensed weights, so it was not added to the shortlist.
+
 ## Search refresh - 2026-12-02
 
 Recommendation remains **Edge Impulse's pretrained MobileNetV1 96x96 0.25** as
@@ -42,8 +81,8 @@ reports an approximately 630 KB model running on the STM32, with ESP32 used for
 capture. Neither displaces the three reviewed candidates. No weights were
 downloaded, used, imported or trained in this refresh.
 
-Next executable milestone: confirm a fresh `/capture` image, collect and review
-original plate images including rejection classes, then train the recommended
+Fresh `/capture` images are now user-confirmed. The next training milestone is to
+collect and review original plate images including rejection classes, then train the recommended
 backbone in existing project 1168582. Reusing pretrained features still requires
 our labeled examples and a held-out test set. Adaptation alone does not make an
 oversized network small or demonstrate reliable rejection. Physical actuation

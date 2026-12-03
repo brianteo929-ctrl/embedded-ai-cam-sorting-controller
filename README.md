@@ -2,7 +2,7 @@
 
 ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Native ESP-IDF 6.0.2 + FreeRTOS; camera/JPEG preview, conservative three-category decisions, explicit state machine, and asynchronous RMT step generation.
 
-**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. The user confirms phone access after the fixed-password update. Fresh JPEG verification and pilot collection still require the operator. No trained model or physical motor validation is present. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
+**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. The user confirms phone access and fresh `/capture` images changing as paper is placed and removed. Saved-image inspection and pilot collection remain pending. No trained model or physical motor validation is present. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
 
 ## Build on this Windows machine
 
@@ -78,6 +78,11 @@ Image classification is the selected next baseline for one centered item; FOMO r
 
 Collect full-frame JPEGs with `.venv\Scripts\python tools\data\capture.py`; it validates images, rejects duplicates and protects object/session splits and CSV writes. Run its offline tests with `.venv\Scripts\python tests\test_capture.py`. Read the collection procedure before choosing labels, IDs or splits; the capture computer must have a route to the board's AP.
 
+For the first four-scene pilot, `tools\capture-pilot.cmd` guides each photo and
+resumes incomplete scenes. It works offline while Windows joins the ESP32 AP;
+reconnect normal Wi-Fi afterward. See [the collection guide](docs/DATA_COLLECTION.md) before starting. All
+pilot images remain unreviewed training samples; this is not a full dataset.
+
 Real label routing is centralized in `components/fsm/waste_labels.def`; reject classes and ambiguous probabilities never default to a bin. Thresholds remain provisional and real-model physical motion is gated off.
 
-See [current evidence and blockers](docs/PROJECT_STATUS.md), [AI model/export workflow](docs/AI_MODEL.md), [bounded dataset selection](docs/DATASET_SELECTION.md), [dataset audit tools](docs/DATASET_AUDIT.md), and [architecture](docs/ARCHITECTURE.md). Real inference performance, calibrated positions, supply capacity, camera operation, motor behavior and successful waste delivery remain to be measured on the bench.
+See [current evidence and blockers](docs/PROJECT_STATUS.md), [AI model/export workflow](docs/AI_MODEL.md), [bounded dataset selection](docs/DATASET_SELECTION.md), [dataset audit tools](docs/DATASET_AUDIT.md), and [architecture](docs/ARCHITECTURE.md). Real inference performance, calibrated positions, supply capacity, camera timing, motor behavior and successful waste delivery remain to be measured on the bench.

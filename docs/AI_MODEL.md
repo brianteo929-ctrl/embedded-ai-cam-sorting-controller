@@ -11,6 +11,15 @@ Two datasets were downloaded and audited but neither is approved for training:
 upstream rights, independent splits, annotation semantics and real reject examples
 remain unresolved. No model was reused or trained in this work.
 
+2026-12-02 Studio check: existing project 1168582 is signed in and still has no
+samples. Enabled **Data acquisition -> Dataset settings -> Advanced settings ->
+Explicit validation set** and observed the success notice. Cancelled the offered
+automatic split; no samples were reassigned. Upload each reviewed local split
+into its corresponding Training, Validation or Test category, preserving object
+and session assignments. The [official uploader](https://docs.edgeimpulse.com/studio/projects/data-acquisition/dataset/uploader)
+documents this category control. The image input/processing blocks and Save
+Impulse remain unavailable until data exists. No training job was started.
+
 See [dataset selection](DATASET_SELECTION.md), [audit workflow](DATASET_AUDIT.md)
 and [architecture decision](MODEL_SELECTION.md).
 

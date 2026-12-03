@@ -5,14 +5,15 @@ port, not a universal default). Flash writes verified automatically. The board
 reported ESP32-D0WD-V3 revision 3.1, 4 MB flash, 8 MB PSRAM with 4 MB mapped,
 PSRAM memory test OK, and OV3660 camera initialization `ESP_OK`. A bounded
 25-second boot observation showed no brownout, watchdog or repeated reset.
-Two startup `NO-SOI` JPEG-marker warnings remain recorded; actual `/capture`
-decoding has not yet been verified. Do not change pins or sensor settings solely
+Two startup `NO-SOI` JPEG-marker warnings remain recorded. The user now confirms
+fresh `/capture` images; saved-image decoding/dimension checks await the pilot.
+Do not change pins or sensor settings solely
 because of the earlier OV3640 probe mismatch before OV3660 detection.
 
 Serial confirms mock inference, simulated motors, unhomed/disarmed/unreferenced
-state, AP startup and HTTP listeners on 80/81. The user now reports phone access
-working after the fixed-password update; fresh JPEG success still needs explicit
-confirmation. All external wiring, drivers, motors, VMOT, buck and 12 V supply
+state, AP startup and HTTP listeners on 80/81. The user reports phone access and
+images changing correctly when paper is placed and removed. All external wiring,
+drivers, motors, VMOT, buck and 12 V supply
 remain disconnected per the user.
 Do not proceed to the motor steps below during this camera-only stage.
 
