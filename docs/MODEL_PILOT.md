@@ -123,13 +123,32 @@ The C++ ZIP remains in Downloads as
   **643,632 bytes (41.9%)** of its 1,536,000-byte app partition free; IRAM 93,635
   and static DRAM 51,043 bytes. Model firmware size/static RAM are pending.
 
-The ZIP's `model-parameters/model_metadata.h`, `model_variables.h` and generated
-model source require an active paid Edge Impulse subscription. Eligibility has
-not been confirmed. Changing the export engine to standard TensorFlow Lite did
-not remove that notice. The general SDK license does not override file-specific
-notices. See [Edge Impulse terms](https://www.edgeimpulse.com/legal/terms-of-service).
-Do not strip notices, assume the trained backbone is independently licensed, or
-install/redistribute this export until applicable usage rights are established.
+**Licensing clarification, 2026-12-03:** the user confirms a free account and
+personal, non-commercial use. The current [Developer plan](https://www.edgeimpulse.com/pricing)
+is free and includes development, testing, training, demonstrations and prototyping.
+The [official FAQ](https://www.edgeimpulse.com/faqs) also describes deployment to
+up to 1000 devices. [Developer terms](https://www.edgeimpulse.com/legal/terms-of-service)
+section 3.2 grants use of available offerings, including SDK assets, subject to
+the plan's terms and limits. A paid plan is not generally required for this
+personal prototype; the previous wording overstated the payment requirement.
+
+However, this ZIP's `model-parameters/model_metadata.h`, `model_variables.h` and
+generated model source contain an explicit paid-subscription notice. The header
+also references the older Community/Professional plan names and the current
+terms URL. Standard TensorFlow Lite export retains the same notice. This is a
+documented inconsistency, not proof that the user must upgrade or that the notice
+can be discarded. No authoritative resolution for this exact notice was found.
+Preserve notices and keep the generated export out of Git while seeking vendor
+clarification for local personal use. Do not assume public redistribution rights.
+
+Minimal question for the [Edge Impulse forum](https://forum.edgeimpulse.com/):
+"On the free Developer plan, may I use my generated C++ library locally on one
+ESP32 for a personal prototype? Its model_metadata.h says an active paid
+subscription is required, but your pricing and FAQ permit free prototyping and
+deployment. Which applies, and is there a corrected export?"
+No message has been sent on the user's behalf. Do not purchase an upgrade merely
+to resolve contradictory boilerplate. Firmware integration of this export stays
+pending that clarification, independently of the model's poor validation result.
 No separately declared SDK version was recorded; the archive checksum pins the
 exact generated SDK snapshot. No generated sources are committed.
 
@@ -147,7 +166,7 @@ confidence/margin settings remain provisional; all real-model actuation gates
 stay disabled. Camera movement is expected in this exploratory batch; a final
 mechanism still needs evaluation in its actual mounting and lighting conditions.
 
-The next step is to resolve the export's subscription requirement. With eligible
+The next step is to clarify the export notice against the free Developer plan. With confirmed
 usage rights, run a host known-vector smoke test and an inference-only firmware
 build using this clearly labeled pilot. Its poor validation result remains a
 separate blocker for actual sorting, regardless of subscription status.

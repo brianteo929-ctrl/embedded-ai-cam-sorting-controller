@@ -7,8 +7,12 @@ is installed.** Existing private project
 [pilot report](MODEL_PILOT.md) records configuration, checksums, per-class metrics
 and resource estimates. Twelve original camera photos produced 25% accuracy on
 four correlated internal-validation views; paper had no validation support.
-This is unsuitable for sorting. Applicable usage rights for the export's paid
-subscription notice remain unconfirmed; no generated model is installed.
+This is unsuitable for sorting. The user confirmed a free account for personal
+use on 2026-12-03. The free Developer plan supports prototyping and deployment,
+but this export contains a contradictory paid-subscription notice. The
+[licensing clarification](MODEL_PILOT.md#export-provenance-and-resources) records
+the official sources and exact unresolved question; no upgrade is presumed
+necessary and no generated model is installed.
 
 Studio target remains ESP32 240 MHz / AI-Thinker ESP32-CAM, 512 KB model RAM,
 512 KB model ROM and 1000 ms. The board's unchanged configuration is 160 MHz;

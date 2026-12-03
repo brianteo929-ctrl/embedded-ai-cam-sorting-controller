@@ -1,5 +1,17 @@
 # Project status
 
+## Free Developer plan clarified - 2026-12-03
+
+The user confirms a free Edge Impulse account for personal, non-commercial use.
+Current official pricing/FAQ permit free prototyping and device deployment.
+The earlier conclusion that a paid plan was required was too broad: the actual
+open issue is a conflict between those permissions and this export's generated
+paid-subscription notice. [MODEL_PILOT.md](MODEL_PILOT.md) records sources and a
+short vendor clarification question. No upgrade, vendor message, license-notice
+removal, model execution or firmware change was made. Integration of this exact
+export remains pending clarification; its poor validation remains a separate
+blocker for sorting. Account tier is known and need not be asked again.
+
 ## Classification pilot trained and exported - 2026-12-02
 
 Moved past framing checks at the user's request. Stopped the pending session02

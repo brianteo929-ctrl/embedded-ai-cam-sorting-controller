@@ -311,15 +311,21 @@
   },
   "license": {
     "dataset": "Private user-directed originals; no public redistribution license assigned",
-    "export": "Generated model files require an active paid Edge Impulse subscription",
-    "eligibility": "Unconfirmed; integration blocked",
+    "export": "Generated model files contain an active-paid-subscription notice inconsistent with published free Developer plan permissions",
+    "eligibility": "Free personal-use account confirmed; exact export notice awaits vendor clarification",
     "notice_paths": [
       "model-parameters/model_metadata.h",
       "model-parameters/model_variables.h",
       "tflite-model/tflite_learn_1168582_3.cpp"
     ],
     "terms_url": "https://www.edgeimpulse.com/legal/terms-of-service",
-    "redistributed": false
+    "redistributed": false,
+    "account_plan": "Free Developer plan (user-confirmed)",
+    "intended_use": "Personal, non-commercial prototype on one ESP32",
+    "clarification_date": "2026-12-03",
+    "pricing_url": "https://www.edgeimpulse.com/pricing",
+    "faq_url": "https://www.edgeimpulse.com/faqs",
+    "paid_upgrade_required": "Not established; do not infer from inconsistent header alone"
   },
   "rejection": {
     "validated_threshold": null,
