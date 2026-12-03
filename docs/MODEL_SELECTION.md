@@ -1,5 +1,95 @@
 # Model selection and architecture decision
 
+## Additional pretrained candidates - 2026-12-03
+
+Read-only search after the live pilot missed paper. Three additional candidates
+were inspected; no new dataset was downloaded, project cloned, model installed,
+or firmware flashed. Public Studio training/configuration pages were inspected
+in the signed-in browser; GitHub artifacts were checked against a pinned tree.
+None is a verified drop-in replacement for all three destinations.
+
+| Candidate / declared license | Trained model and evidence | Disposition |
+| --- | --- | --- |
+| [EI 676696, recyclable_waste_classification](https://studio.edgeimpulse.com/public/676696/live), BSD-3-Clause | 10,531 source images, 30 visual labels. Impulse 1: MobileNetV1 0.1, 96x96 grayscale classification, int8 validation **25.9%**, weighted precision/recall/F1 **0.30/0.26/0.24**. EON RAM-optimized estimate **121.8K flash / 60.3K RAM**, **2 ms inference** on **Raspberry Pi 5**. | Compact fine-tuning/benchmark lead only. Poor reported accuracy; Pi latency and EON memory are not raw-TFLM ESP32 results. |
+| [EI 703925, WASTE](https://studio.edgeimpulse.com/public/703925/live), BSD-3-Clause | 64 source images; FOMO MobileNetV2 0.35, grayscale, 9,216 input features; labels `recyclable`, `non-recyclable`. Int8 validation non-background precision/recall/F1 **1.00/1.00/1.00**; test headline unavailable. ESP32 240 MHz EON RAM-optimized estimate **90.9K flash / 119.4K RAM**, **1,218 ms inference / 1,233 ms total**. | Integration-only detector candidate. Tiny source dataset, inadequate taxonomy and latency above 1,000 ms. Does not distinguish organic from hazardous waste. |
+| [kbvinay001/mobilenetv2-waste-classifier](https://github.com/kbvinay001/mobilenetv2-waste-classifier), Apache-2.0 repository | MobileNetV2, 224x224 RGB, seven-way classification. Public Git LFS TFLite artifact **3,084,528 bytes**. Export script quantizes internals but explicitly retains **float32 input/output**. Author reports 93.43% transfer-model test accuracy and approximately 92.9% TFLite accuracy; not independently reproduced. | Downloadable weights exist, but unsuitable for this ESP32 build: about **5.88x** the 512 KiB model budget and larger than the entire 1,536,000-byte application partition. Dataset provenance is incomplete. |
+
+### Label meanings and artifact availability
+
+676696 has: `aerosol_cans`, `aluminum_food_cans`, `aluminum_soda_cans`,
+`cardboard_boxes`, `cardboard_packaging`, `clothing`, `coffee_grounds`,
+`disposable_plastic_cutlery`, `eggshells`, `food_waste`,
+`glass_beverage_bottles`, `glass_cosmetic_containers`, `glass_food_jars`,
+`magazines`, `newspaper`, `office_paper`, `paper_cups`, `plastic_cup_lids`,
+`plastic_detergent_bottles`, `plastic_food_containers`, `plastic_shopping_bags`,
+`plastic_soda_bottles`, `plastic_straws`, `plastic_trash_bags`,
+`plastic_water_bottles`, `shoes`, `steel_food_cans`, `styrofoam_cups`,
+`styrofoam_food_containers`, `tea_bags`. These are visual object/material labels,
+not disposal guarantees. There are no explicit empty/unknown/multiple-item
+classes, batteries, electronics or light bulbs. In particular, `paper_cups` is
+not permission to route a coated paper cup to paper recycling.
+
+Its existing impulse 2 uses MobileNetV2 0.35, 96x96 RGB, an eight-neuron head
+and dropout 0.1. Int8 validation is **34.7%** (weighted F1 **0.34**), with
+**589.4K flash / 232.9K RAM**, 5 ms inference on Pi 5. Int8 class precision/recall/F1
+includes office paper **0.23/0.14/0.18**, paper cups **0.15/0.14/0.14**, food waste
+**0.47/0.70/0.56**, aerosol cans **0.15/0.35/0.21**. It exceeds the flash budget
+and does not establish safe paper/hazardous recognition. Source details:
+[impulse 1](https://studio.edgeimpulse.com/public/676696/live/impulse/1/learning/keras-transfer-image/9),
+[impulse 2](https://studio.edgeimpulse.com/public/676696/live/impulse/2/learning/keras-transfer-image/13).
+
+703925's [learning page](https://studio.edgeimpulse.com/public/703925/live/impulse/1/learning/keras-object-detection/3)
+shows 60 cycles, learning rate 0.01 and augmentation. Adjacent source sample
+names contain close timestamps; independence of its splits has not been audited.
+Its perfect validation figure must not be treated as field accuracy.
+
+Both public EI projects advertise cloning for deployment; the inspected public
+pages expose no raw weight download. Export bytes, hashes, operator versions,
+tensor arenas, raw-TFLM latency, resize metadata and target compatibility remain
+unverified. Project BSD licenses do not override separate generated SDK notices.
+No new clone was created: the user's existing exception permits only 337762's
+clone 1181130. A source clone for either new candidate needs that scope extended.
+
+The GitHub candidate is pinned to
+`6501296f1a08ef3edd3be1ca3c4581640ec1c2c3`.
+Its [artifact pointer](https://github.com/kbvinay001/mobilenetv2-waste-classifier/blob/6501296f1a08ef3edd3be1ca3c4581640ec1c2c3/models/garbagesort_int8.tflite)
+declares SHA-256 `fad3e36324423242a0221f980b5efbcdaa188bcb05ded6a316806ffb5c87ee04`;
+this is the publisher's LFS digest, **not a locally verified binary checksum**.
+Labels are Battery, Cardboard, Clothes, Glass, Metal, Paper, Plastic; there is no
+organic or explicit rejection class. The
+[license](https://github.com/kbvinay001/mobilenetv2-waste-classifier/blob/6501296f1a08ef3edd3be1ca3c4581640ec1c2c3/LICENSE)
+is Apache-2.0, but the README only describes its dataset as collected from public
+repositories, without enough source/license provenance to approve reuse for this
+project. MCU operators, arena and ESP32 latency remain unknown; no binary was
+downloaded because its size already rules out direct integration. Raw TFLite
+conversion/import is plausible but not tested; float I/O also fails our current
+int8 pilot adapter's contract.
+
+### Decision after this bounded search
+
+The newly found 676696 impulse 1 is the smallest relevant classification lead,
+but its 25.9% validation result does not justify replacing the installed pilot.
+The previously reviewed ten-class 676802 has stronger reported accuracy but
+exceeds the model flash budget; it remains a possible optimization starting
+point, not a verified ready-to-flash artifact. The already acquired 337762 model
+remains the only compact pretrained waste artifact executed locally, limited
+to battery/cotton-bud detection. None proves the complete sorter is ready.
+
+Prioritize artifact acquisition, license/metadata checks and a host benchmark
+before any further firmware change. Reusing a compact classifier can avoid
+starting from random weights, but weak source metrics still require adaptation
+and independent evaluation. Do not restart the same 12-image training loop,
+loosen rejection thresholds, silently expand partitions or enable motors.
+
+Additional quick screens were excluded before shortlisting:
+[YOLO-TrashDet-Pruned](https://huggingface.co/alexNova/YOLO-TrashDet-Pruned/tree/main/TFLite%20Format)
+declares AGPL-3.0 and its smallest listed int8 TFLite is 2.8 MB;
+[SSHAOCC/GarbageClassifier](https://github.com/SSHAOCC/GarbageClassifier) has
+9,518,668-byte TFLite artifacts and no verified license file;
+[LinardFernandes' recycling system](https://github.com/LinardFernandes/Computer-Vision-Guided-Robotic-Recycling-System)
+provides Arduino sketches but no tracked trained weights or formal license.
+These were not downloaded, executed or adopted.
+
 ## Pretrained export and execution - 2026-12-02
 
 The user subsequently approved a source clone for export/testing. Clone **1181130**

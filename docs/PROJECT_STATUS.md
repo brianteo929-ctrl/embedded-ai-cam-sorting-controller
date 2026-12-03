@@ -1,5 +1,32 @@
 # Project status
 
+## Additional pretrained candidates inspected - 2026-12-03
+
+Completed the requested bounded search for additional reusable models. The new
+shortlist is EI 676696 (30-label compact classifier, BSD-3-Clause), EI 703925
+(two-label FOMO detector, BSD-3-Clause), and kbvinay001's seven-label MobileNetV2
+(Apache-2.0 repository with a downloadable TFLite artifact). The first reports
+only 25.9% int8 validation accuracy; the second has inadequate category coverage
+and a 1,233 ms ESP32 estimate; the third's verified LFS metadata says 3,084,528
+bytes, exceeding the whole application partition. Dataset provenance for the
+GitHub model is incomplete. None is approved as the final sorting model.
+
+[Model selection](MODEL_SELECTION.md#additional-pretrained-candidates---2026-12-03)
+records sources, labels, metrics, profile targets, licenses and artifact limits.
+No new source clone was created under the existing project restriction. The
+next useful operation is a licensed raw-artifact export and host benchmark of
+a selected compact candidate, not another handheld capture/training loop.
+The installed pilot, SDK notices, arming prohibition, sdkconfig and partitions
+remain unchanged. This documentation-only milestone requires no ESP-IDF rebuild
+or flash. Baseline native checks and all 58 Python tests passed.
+
+Post-edit native checks passed. One Python regression run encountered WinError 5
+while replacing a temporary `metadata.csv`; the underlying Windows denial was
+not identified. The six affected pilot tests pass serially with a fresh external
+temporary directory. A trial under `build/` correctly failed the existing capture
+location guard, so it is not a valid test-temporary location. No collection code
+was changed or filesystem repair claimed; logs remain ignored under `build/`.
+
 ## Four live inference scenes completed - 2026-12-03
 
 The USB evaluation completed cycles 1-4 for the operator's empty view, paper,
