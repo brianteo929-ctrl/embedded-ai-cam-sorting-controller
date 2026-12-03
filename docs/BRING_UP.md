@@ -15,6 +15,11 @@ regression builds pass. The default image was flashed to the identified CH340
 on COM3 with hash verification; hardware-regression output was not flashed.
 Keep motors, drivers, VMOT and external power disconnected for this stage.
 
+**Completed on the phone on 2026-12-03:** cycle 1 returned a ready mock result in
+the disarmed/unhomed state, with 308 ms capture/preprocessing and no fault.
+See [the observation](reports/inspection_phone_20261203.json). No repeat of this
+mock check is needed; the steps below document the workflow for future builds.
+
 After a normal boot:
 
 1. Join the board's AP and open `http://192.168.4.1/`. Check `inference=mock`,

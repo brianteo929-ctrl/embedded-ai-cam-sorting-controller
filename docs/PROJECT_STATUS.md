@@ -1,5 +1,23 @@
 # Project status
 
+## Phone inspection verified - 2026-12-03
+
+The user's phone screenshot confirms the flashed no-motion path completed cycle 1:
+`inference_only=true`, `result_ready=true`, `vision_busy=false`, `state=unhomed`,
+`fault=none`, and both armed/referenced false. It reports mock inference,
+simulation-no-model, simulated motors and camera ready. Capture/decode/resize took
+308 ms; the mock call reports 0 ms and its fixed recyclable/0.95 output. This is
+successful camera-to-mock pipeline evidence, not AI accuracy or real-model timing.
+The queued-message text is an acknowledgement; the completed status is authoritative.
+
+The [observation record](reports/inspection_phone_20261203.json) preserves the
+displayed board fields and screenshot checksum without committing the image.
+Heap/stack values are one post-operation snapshot, not peak inference-memory
+measurements. No repeat camera framing or mock inspection is needed. Next is a
+licensed real-model smoke test/build through the same disarmed path; the existing
+export notice still needs clarification and the small pilot remains unsuitable
+for sorting. No new hardware command or firmware change accompanied this record.
+
 ## Disarmed inference command implemented and flashed - 2026-12-03
 
 Added **Classify only - no motion** (`inspect`) to the authenticated control
@@ -47,10 +65,10 @@ Flashed application SHA-256:
 `b7dda1480d93dcc61d0760efad947d674dcf625b92570c27969c129aa8003898`.
 Logs are retained locally under ignored `build/inspection-*.log`.
 
-Phone verification of the new button is pending; the agent did not send an HTTP
-command or any motor command to the device. Follow
-[inference-only check](BRING_UP.md#inference-only-check), with no object-placement
-or framing loop. The real-model export-license conflict remains unresolved and
+Phone verification subsequently passed as recorded above; the agent did not send
+an HTTP command or any motor command to the device. The
+[inference-only check](BRING_UP.md#inference-only-check) remains a reference
+procedure, not a request to repeat the test. The export-license conflict remains unresolved and
 the 12-image pilot is still unsuitable for sorting; no additional legal search,
 model training or generated-source installation is needed merely to test this
 new firmware command.

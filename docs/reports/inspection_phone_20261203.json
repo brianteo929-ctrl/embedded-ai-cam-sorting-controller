@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "observed_local_date": "2026-12-03",
+  "evidence_type": "User-provided phone screenshot; displayed fields transcribed",
+  "screenshot_sha256": "93730ed61a5da1ec25f5a473408c7389a54cc3463b3562e25deb3aba83717962",
+  "source_commit": "b84c5f34b2a65aba781eb2072b9f0352404cbff7",
+  "flashed_application_sha256": "b7dda1480d93dcc61d0760efad947d674dcf625b92570c27969c129aa8003898",
+  "purpose": "On-device camera-to-mock inspection verification",
+  "status": {
+    "state": "unhomed",
+    "fault": "none",
+    "armed": false,
+    "referenced": false,
+    "healthy": true,
+    "inference": "mock",
+    "model_version": "simulation-no-model",
+    "motors": "simulated",
+    "camera": "jpeg",
+    "camera_ready": true,
+    "cycle": 1,
+    "decision": "accept",
+    "bin": "recyclable",
+    "confidence": 0.95,
+    "position_estimate": [
+      0,
+      0
+    ],
+    "vision_busy": false,
+    "inference_only": true,
+    "result_ready": true,
+    "command_count": 1,
+    "command_result": "accepted",
+    "capture_ms": 308,
+    "inference_ms": 0,
+    "internal_free": 131575,
+    "internal_largest": 47104,
+    "psram_free": 3914040,
+    "control_stack_free": 5052,
+    "vision_stack_free": 11320
+  },
+  "limitations": [
+    "Fixed mock output is not a trained-model prediction or accuracy metric",
+    "capture_ms includes acquisition, JPEG decode and resize",
+    "inference_ms is mock timing, not real model latency",
+    "Memory fields are one post-operation snapshot, not peak model memory",
+    "Position is a software estimate; no physical motor behavior is established",
+    "Cancellation and timeout evidence remains host-test evidence, not newly tested on device"
+  ]
+}
