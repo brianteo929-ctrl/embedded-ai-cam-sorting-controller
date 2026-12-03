@@ -1,5 +1,43 @@
 # Project status
 
+## First saved host camera image - 2026-12-02
+
+The post-power-cycle diagnostic passed: HTTP status returned 200 with
+`camera_ready=true`, mock inference, simulated motors, unhomed/disarmed state,
+and `command_count=0`. Capture followed the expected 307 redirect from port 80
+to 81, returned HTTP 200, and saved a decoded 320x240 JPEG (3,201 bytes).
+The full host snapshot operation took 250 ms; this is not model inference latency.
+Free memory reported before capture was 132,315 internal bytes and 3,914,040
+PSRAM bytes, not a peak-memory measurement.
+
+Local ignored evidence is `build/camera-diagnostics/20261203T034158293169Z/`
+(UTC filename; December 2 in America/Chicago). Image SHA-256:
+`5f329253920a1900426a1755f51337378bf5cdcebbfc6bcc2767adebf33b6732`.
+Visual inspection shows a tabletop, with dim/soft image quality. This diagnostic
+image is not a labeled or accepted training sample. The 12-photo paper/paper-cup
+pilot still has zero saved samples; improve lighting and keep the camera fixed.
+
+Evidence before recovery: the first trace connected from 192.168.4.2 but received
+no status headers before a peer-close at 94 ms, well before the five-second
+deadline. A later serial-observed boot detected OV3660, then failed camera
+register write `0x583a` with an I2C bus timeout. Paired Python/curl status checks
+both subsequently returned HTTP 200 and `camera_ready=false`. Those results
+establish the camera initialization failure on that boot, not the cause of the
+earlier HTTP disconnect. Opening COM3 had coincided with a restart; the successful
+check followed the user's full USB power cycle with no serial reader attached.
+Do not claim the electrical cause or recurrence risk is resolved.
+
+No firmware/model/config/partition change, flash, training or motion command was
+needed for this recovery. USB/HTTP diagnostic logs and temporary paired-check
+helpers remain ignored in build/. Next: collect and visually review the four-scene
+pilot before any Edge Impulse upload. If I2C initialization fails again, stop
+collection and investigate power/connection integrity rather than retrying it.
+
+Verification for this documentation milestone: native/metadata/model-tool
+regression and all 36 Python tests pass; JPEG and root-sdkconfig checksums were
+rechecked. The root configuration hash is unchanged. No unchanged ESP-IDF build
+or additional hardware request was needed.
+
 ## Camera transport diagnostic checkpoint - 2026-12-02
 
 Pilot collection remains blocked: the first background photo timed out, then a

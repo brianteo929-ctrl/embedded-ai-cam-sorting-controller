@@ -148,16 +148,22 @@ local deadline expiry separately, with the port and stage. A status success on
 80 followed by no headers from 81 narrows the problem to the image-server path;
 it does not by itself prove a sensor failure. An active MJPEG stream occupies
 the synchronous image server, but the latest user-reported failure persisted
-after previews were closed. Request-time serial evidence may still be needed.
+after previews were closed. Subsequent paired Python/curl checks both returned
+HTTP 200 with `camera_ready=false`, matching a serial-observed I2C initialization
+failure. A full USB power cycle restored readiness and one valid host snapshot.
+The initial immediate HTTP disconnect's cause remains unproven; do not conflate
+it with the later camera failure. See PROJECT_STATUS.md for the evidence chain.
 
 ## Pilot, after HTTP/JPEG verification
 
 ### Guided collection with one Wi-Fi adapter
 
-The user confirmed that `/capture` changes when paper is placed and removed.
-The phone is on the ESP32 AP while Windows is on normal Wi-Fi; Windows still has
-no route to the camera. A short offline collection avoids requiring a second
-adapter. All required Python packages are already local.
+The user confirmed that `/capture` changes when paper is placed and removed,
+and a host diagnostic has now saved and validated a JPEG. Windows can reach the
+camera while joined to the ESP32 AP; it must return to normal Wi-Fi for internet
+access. A short offline collection avoids requiring a second adapter. All
+required Python packages are already local. The diagnostic image looked dim and
+soft: improve even lighting and review actual object detail before accepting data.
 
 1. Keep USB logic power only and VMOT disconnected. Fix the camera above the
    plate. Prepare one flat piece of paper and a paper cup. Close the

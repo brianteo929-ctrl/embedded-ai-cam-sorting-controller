@@ -5,8 +5,10 @@ port, not a universal default). Flash writes verified automatically. The board
 reported ESP32-D0WD-V3 revision 3.1, 4 MB flash, 8 MB PSRAM with 4 MB mapped,
 PSRAM memory test OK, and OV3660 camera initialization `ESP_OK`. A bounded
 25-second boot observation showed no brownout, watchdog or repeated reset.
-Two startup `NO-SOI` JPEG-marker warnings remain recorded. The user now confirms
-fresh `/capture` images; saved-image decoding/dimension checks await the pilot.
+Two startup `NO-SOI` JPEG-marker warnings remain recorded. The user confirmed
+fresh `/capture` images, and a 2026-12-02 host check subsequently saved and decoded
+one 320x240 JPEG. Its contents were inspected; lighting/sharpness need improvement
+before accepting a training collection. See PROJECT_STATUS.md for the checksum.
 Do not change pins or sensor settings solely
 because of the earlier OV3640 probe mismatch before OV3660 detection.
 
@@ -16,6 +18,15 @@ images changing correctly when paper is placed and removed. All external wiring,
 drivers, motors, VMOT, buck and 12 V supply
 remain disconnected per the user.
 Do not proceed to the motor steps below during this camera-only stage.
+
+On 2026-12-02 a serial-observed boot detected OV3660 but failed a camera register
+write after an I2C bus timeout; HTTP status correctly reported `camera_ready=false`.
+A full USB power cycle without a serial reader then restored `camera_ready=true`
+and a 250 ms host snapshot operation. This is one successful recovery, not an
+identified electrical root cause or proof of sustained reliability. Opening a
+serial port can reset this adapter/board; record that intervention when comparing
+results. If initialization fails again, retain evidence and inspect the USB power
+path and camera connection with power removed before proposing driver changes.
 
 Next: connect a phone to `ESP32-CAM-MB` using the fixed development password
 `sorter1234`. It survives resets. Serial monitoring remains available through
