@@ -1,0 +1,7 @@
+# Inference-only pilot; this backend refuses arming in all motor modes.
+CONFIG_SORTER_INFERENCE_TFLITE=y
+# CONFIG_SORTER_INFERENCE_MOCK is not set
+# CONFIG_SORTER_MOTOR_HARDWARE is not set
+# CONFIG_SORTER_MODEL_VALIDATED is not set
+# CONFIG_SORTER_MOTION_CALIBRATED is not set
+# CONFIG_SORTER_ALLOW_MOCK_MOTION is not set

@@ -1,7 +1,14 @@
 # AI model status and operating contract
 
-**2026-12-02: a workflow pilot is trained/exported; no trained application model
-is installed.** Existing private project
+**2026-12-03: raw pilot integration is available; no model is approved for sorting.**
+The [independent TFLite Micro path](TFLITE_INTEGRATION.md) uses the separately
+downloaded raw model under Developer Plan personal-prototype terms, preserves
+third-party notices, and prohibits arming. It does not compile the restricted
+generated Edge Impulse SDK. Host known-vector and preprocessing checks pass;
+the real-model ESP32 firmware fits the unchanged application partition. See
+[current status](PROJECT_STATUS.md) for exact build/device evidence.
+
+Existing private project
 [1168582](https://studio.edgeimpulse.com/studio/1168582), impulse 1, deployment v1:
 96x96 grayscale MobileNetV1 0.25 classification, int8, four labels. The
 [pilot report](MODEL_PILOT.md) records configuration, checksums, per-class metrics
@@ -12,7 +19,8 @@ use on 2026-12-03. The free Developer plan supports prototyping and deployment,
 but this export contains a contradictory paid-subscription notice. The
 [licensing clarification](MODEL_PILOT.md#export-provenance-and-resources) records
 the official sources and exact unresolved question; no upgrade is presumed
-necessary and no generated model is installed.
+necessary. This inconsistency remains specific to the unused generated SDK;
+it no longer blocks the independent raw-model integration path.
 
 Studio target remains ESP32 240 MHz / AI-Thinker ESP32-CAM, 512 KB model RAM,
 512 KB model ROM and 1000 ms. The board's unchanged configuration is 160 MHz;
@@ -27,9 +35,11 @@ it does not replace this project's model or relax its metadata/label guards.
 Its generated C++ export is not installed, and its two labels/latency do not meet
 the full application's requirements.
 
-For the pilot only, the empty explicit-validation category was disabled and a
-33% internal split used. Restore **Data acquisition -> Dataset settings ->
-Advanced settings -> Explicit validation set** for deployment evaluation.
+The v1 pilot used a 33% internal split. Explicit validation is now restored:
+8 training and 4 validation samples (two/one per class), zero test samples.
+The [predeclared split](reports/model_pilot_1168582_v2_split.json) fixes absent
+paper coverage, but continuation job 57015220 failed in Studio infrastructure
+before training. Thus the installed model remains v1, not a new trained version.
 Upload reviewed, independently grouped local splits into their corresponding
 Training, Validation or Test category, preserving object/session assignments.
 The [official uploader](https://docs.edgeimpulse.com/studio/projects/data-acquisition/dataset/uploader)

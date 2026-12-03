@@ -1,5 +1,12 @@
 # Camera classification workflow experiment - 2026-12-02
 
+**2026-12-03 continuation:** [raw TensorFlow Lite integration](TFLITE_INTEGRATION.md)
+uses the separately downloaded v1 model with an independent Apache-2.0 runtime.
+The generated SDK below stays unused. Host vectors and preprocessing comparison
+now pass; the ESP32 model build fits. A deterministic balanced split was prepared,
+but new Studio job 57015220 failed in the service's worker authentication before
+training. No v2 model exists. The remaining sections preserve the v1 experiment.
+
 This experiment completed import, preprocessing, training and C++ export using
 the existing camera photos. It is not the completed three-destination waste
 classifier and cannot establish deployment thresholds or enable physical motion.
@@ -166,10 +173,10 @@ confidence/margin settings remain provisional; all real-model actuation gates
 stay disabled. Camera movement is expected in this exploratory batch; a final
 mechanism still needs evaluation in its actual mounting and lighting conditions.
 
-The next step is to clarify the export notice against the free Developer plan. With confirmed
-usage rights, run a host known-vector smoke test and an inference-only firmware
-build using this clearly labeled pilot. Its poor validation result remains a
-separate blocker for actual sorting, regardless of subscription status.
+The generated SDK notice still needs clarification if that SDK is ever needed.
+The independent raw-model path now completes host verification and firmware
+integration without using it. Poor validation remains a separate blocker for
+sorting, regardless of subscription status. See the continuation link above.
 
 The next device step requires a licensed, metadata-compatible exported model,
 host known-vector verification, and a successful ESP-IDF model build/resource

@@ -1,5 +1,69 @@
 # Project status
 
+## Real TensorFlow Lite inference verified - 2026-12-03
+
+Reestablished baseline: `npm test`, incremental build/size/component analysis and
+hardware-profile compile passed. Mock firmware remains 893,312 bytes; root
+sdkconfig checksum is unchanged. The existing standard-TensorFlow-Lite C++ ZIP
+was inspected again: all three generated model/metadata sources retain the paid
+subscription notice. No part of that SDK is installed or stripped of notices.
+
+An independent backend now targets the separately downloaded raw pilot through
+Espressif's Apache-2.0 TFLite Micro runtime, with local personal-prototype use under
+the Developer Plan terms. Model rights and runtime rights remain separate; no
+model redistribution grant is asserted. The backend prohibits arming even with
+simulated motors and rejects hardware-enabled compilation. Native pixel/arming
+and missing-artifact checks pass. All 12 pinned raw model input vectors execute
+successfully in LiteRT reference kernels. The real-model ESP32 build was flashed
+to CH340 COM3 with all write hashes verified. A bounded 30-second USB observation
+confirmed camera initialization, model identity, and the known-vector self-test
+passing in **991 ms**, with **98,636 bytes** of arena used (**196,608 reserved in
+PSRAM**). Startup remained unhomed, unarmed, unreferenced and motors simulated.
+The first monitor had asserted DTR and selected download mode; releasing DTR
+before reset restored normal flash boot. No firmware repair was needed for that.
+
+The user then confirmed the phone displayed the real backend and **Classify only
+- no motion** completed a paper-camera request with `result_ready=true`,
+`fault=none`, and `armed=false`. This is user-observed camera-to-model completion;
+the decision, bin and live-image timing were not supplied. No classification
+accuracy or successful paper recognition is inferred from the confirmation.
+
+Firmware is **1,310,800 bytes**, up **417,488** from mock, leaving **225,200 bytes
+(14.66%)** of the unchanged app partition. IRAM is **93,651**, static DRAM
+**51,443** bytes. Linked model/test-vector storage is **310,088** bytes; raw
+weights alone are **300,848**. Runtime flash contributions: TFLM **57,025** and
+ESP-NN **17,758** bytes. Camera preprocessing reserves **258,048** bytes in PSRAM;
+arena plus preprocessing reservation is **454,656** bytes, excluding other
+camera/RTOS/runtime allocations. Boot free internal RAM was **127,995** and free
+PSRAM **3,717,292**. These are snapshots, not a total peak-memory measurement.
+The 991 ms measurement excludes capture/resize/quantization and is not a latency
+guarantee. [Device/build evidence](reports/tflite_device_20261203.json),
+[host vectors](reports/tflite_pilot_host_v1.json), and
+[preprocessing comparison](reports/tflite_pilot_preprocessing_v1.json) are recorded.
+
+One bounded continuation run was configured with a deterministic balanced split
+(8 training, 4 validation, 0 test), fixing the baseline's absent paper validation
+class. The [split manifest](reports/model_pilot_1168582_v2_split.json) was recorded
+before assignment. Studio job **57015220** failed before training with an internal
+worker password-authentication error, exit 1. The signed-in browser remains
+functional. No local credential change or unchanged retry is justified. Version 1
+remains the only trained main-project model; version 2 is not claimed. The split
+is still correlated pilot data and cannot validate deployment thresholds.
+
+Local milestone checks: **13 native targets**, metadata/missing-artifact checks,
+**50 Python tests**, real-model build/size/component analysis, default mock and
+hardware-profile regression passed. Switching back to the real-model profile
+also passed with the identical firmware checksum. Git diff, text-file syntax,
+artifact exclusion and credential-pattern checks passed. No model/dataset binary,
+SDK source, credential, root sdkconfig or
+partition change is included. The only model is still the low-accuracy v1 pilot;
+all physical motion remains prohibited.
+
+Intentionally retained ignored local artifacts: original captures, raw model and
+test tensors, host virtual environment, generated `build/tflite-model/sorter_model`
+and its pre-self-test backup, firmware/build logs, and managed runtime dependencies.
+The original restricted ZIP remains unchanged in Downloads. None is staged.
+
 ## Phone inspection verified - 2026-12-03
 
 The user's phone screenshot confirms the flashed no-motion path completed cycle 1:

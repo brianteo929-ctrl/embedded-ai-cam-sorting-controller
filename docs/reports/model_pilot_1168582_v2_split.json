@@ -1,0 +1,38 @@
+{
+  "project": 1168582,
+  "impulse": 1,
+  "purpose": "pipeline_pilot_only",
+  "selection_rule": "lexicographically smallest SHA-256 filename per label, fixed before training",
+  "validation_samples": {
+    "background": "background.7d47b4e819d8d181c69afc79816388b3cd3fec538c3b7cb54bfd77b3e7c3da5a.jpg",
+    "multiple_items": "multiple_items.20f43916546865be4337754d496c1c348b415f74fc263d5b0303c1a92b70ab2c.jpg",
+    "paper": "paper.61ec6cdaff4a539cf883d50f29d7286f0c83e14ff165eeb1efadd6cca00a860f.jpg",
+    "unknown": "unknown.44bfebd688e41fb86313de4bdd942ae8d201ef0928368087cb5cc39c08fa78c9.jpg"
+  },
+  "training_per_class": 2,
+  "validation_per_class": 1,
+  "test_count": 0,
+  "independent_validation": false,
+  "deployment_accepted": false,
+  "reason": "Baseline internal split omitted paper; explicit balanced split restores per-class workflow coverage. Same objects/session; no generalization claim.",
+  "training": {
+    "architecture": "MobileNetV1 0.25",
+    "input": [
+      96,
+      96,
+      1
+    ],
+    "epochs": 20,
+    "learning_rate": 0.0005,
+    "augmentation": false,
+    "quantization": "int8",
+    "additional_run": 1
+  },
+  "job": {
+    "id": 57015220,
+    "status": "failed before training",
+    "error": "Studio worker password authentication failed; application exit code 1",
+    "new_model_created": false,
+    "unchanged_retry": false
+  }
+}

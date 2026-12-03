@@ -1,0 +1,104 @@
+{
+  "purpose": "preprocessing comparison, not accuracy validation",
+  "source_images": 12,
+  "c_grayscale_quantization_matches_reference": true,
+  "samples": [
+    {
+      "sample_id": 3257600854,
+      "source_sha256": "a6bc4df220f78a4aadb2ae9af13ab42b7fad8af7853c5e7695a176afc4426a5c",
+      "normalized_mean_absolute_error_vs_studio": 0.0021661343052983284,
+      "normalized_max_absolute_error_vs_studio": 0.05098038911819458,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3753255208333333,
+      "upper_saturation_fraction": 0.0018446180555555555
+    },
+    {
+      "sample_id": 3257600853,
+      "source_sha256": "44bfebd688e41fb86313de4bdd942ae8d201ef0928368087cb5cc39c08fa78c9",
+      "normalized_mean_absolute_error_vs_studio": 0.0025898010935634375,
+      "normalized_max_absolute_error_vs_studio": 0.05882349610328674,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.4338107638888889,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600840,
+      "source_sha256": "bf8010e08e391d3658612cb074872da05a842a741671d50abf6df54ac3837361",
+      "normalized_mean_absolute_error_vs_studio": 0.0015401088166981936,
+      "normalized_max_absolute_error_vs_studio": 0.023529410362243652,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3377821180555556,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600835,
+      "source_sha256": "b33c3903231744857648dd70adfc16a7a19ab3df86e941372bb6a570c8a08529",
+      "normalized_mean_absolute_error_vs_studio": 0.0009442999144084752,
+      "normalized_max_absolute_error_vs_studio": 0.020780399441719055,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.234375,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600832,
+      "source_sha256": "7d47b4e819d8d181c69afc79816388b3cd3fec538c3b7cb54bfd77b3e7c3da5a",
+      "normalized_mean_absolute_error_vs_studio": 0.00191820552572608,
+      "normalized_max_absolute_error_vs_studio": 0.04313725233078003,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3400607638888889,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600831,
+      "source_sha256": "8faa25bec6d6c79b7d996f707c3c2a79445d7db248a29bca36ec22c42712a1b5",
+      "normalized_mean_absolute_error_vs_studio": 0.0025104237720370293,
+      "normalized_max_absolute_error_vs_studio": 0.05445490777492523,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.4292534722222222,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600828,
+      "source_sha256": "f5801d4fb12d73fbd6a70b1e4ef6db1b2cca16f725ec025bd0c78b54276fd600",
+      "normalized_mean_absolute_error_vs_studio": 0.0012594953877851367,
+      "normalized_max_absolute_error_vs_studio": 0.019607871770858765,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.2939453125,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600827,
+      "source_sha256": "61ec6cdaff4a539cf883d50f29d7286f0c83e14ff165eeb1efadd6cca00a860f",
+      "normalized_mean_absolute_error_vs_studio": 0.002174858469516039,
+      "normalized_max_absolute_error_vs_studio": 0.05276861786842346,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3498263888888889,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600826,
+      "source_sha256": "fc660bc7d244c5c6029b1961ce9f4ccf77eef82a21717683973a46a6f1917561",
+      "normalized_mean_absolute_error_vs_studio": 0.0020847634878009558,
+      "normalized_max_absolute_error_vs_studio": 0.054901957511901855,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3718532986111111,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600809,
+      "source_sha256": "6a935bc7bde0c93fb5fcdcae3fc7cdd6d9cb5ae8ead568e9c292e39f804d04cb",
+      "normalized_mean_absolute_error_vs_studio": 0.0021002627909183502,
+      "normalized_max_absolute_error_vs_studio": 0.050980404019355774,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3435329861111111,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600806,
+      "source_sha256": "20f43916546865be4337754d496c1c348b415f74fc263d5b0303c1a92b70ab2c",
+      "normalized_mean_absolute_error_vs_studio": 0.001861573662608862,
+      "normalized_max_absolute_error_vs_studio": 0.04313725233078003,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3874782986111111,
+      "upper_saturation_fraction": 0.0
+    },
+    {
+      "sample_id": 3257600805,
+      "source_sha256": "a9e2a90555d171b2858ec6f3824ec86c49e3cd55437c240362fda319d09b9364",
+      "normalized_mean_absolute_error_vs_studio": 0.0019516194006428123,
+      "normalized_max_absolute_error_vs_studio": 0.05053333938121796,
+      "quantized_pixel_mismatch_fraction_vs_studio": 0.3708767361111111,
+      "upper_saturation_fraction": 0.0
+    }
+  ],
+  "limitations": "Pillow decodes JPEG on host; firmware uses esp_jpeg. Existing bilinear center-crop is not claimed bit-identical to Studio resizing/decoding. Motion remains disabled."
+}

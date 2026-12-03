@@ -17,6 +17,8 @@ controller_sources = [
     "components/vision/inference_mock.c", "components/vision/inference_decision.c",
 ]
 groups = {
+    "tflite_pixels": (["tests/test_tflite_pixels.c", "components/vision/tflite_pixels.c"], []),
+    "controller_tflite_gate": (controller_sources, ["-DCONFIG_SORTER_INFERENCE_TFLITE=1", "-DCONFIG_SORTER_MOTOR_HARDWARE=0"]),
     "controller": (controller_sources, []),
     "controller_simulation": (controller_sources, ["-DCONFIG_SORTER_MOTOR_HARDWARE=0"]),
     "vision_guard": (["tests/test_vision_guard.c", "components/fsm/fsm.c"], []),

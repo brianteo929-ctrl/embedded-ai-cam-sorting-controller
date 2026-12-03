@@ -2,7 +2,7 @@
 
 ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Native ESP-IDF 6.0.2 + FreeRTOS; camera/JPEG preview, conservative three-category decisions, explicit state machine, and asynchronous RMT step generation.
 
-**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. A [classification pilot](docs/MODEL_PILOT.md) trained and exported in Edge Impulse using 12 original camera photos. Its 25% internal validation result, from four correlated views, is unsuitable for sorting; the export also contains a licensing notice that conflicts with the published free Developer plan permissions. Camera framing checks are complete for this stage. No trained application model is installed; camera initialization reliability and physical motors remain unvalidated. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; repository evidence is authoritative.
+**Current status:** Camera capture and the disarmed inspection command are verified. A [raw TensorFlow Lite pilot](docs/TFLITE_INTEGRATION.md) now runs the separately downloaded model through Espressif's Apache-2.0 runtime, with arming prohibited. Its ESP32 build fits the existing partition. The restricted Edge Impulse C++ SDK remains unused. The [classification pilot](docs/MODEL_PILOT.md) trained on 12 original photos; its 25% correlated validation result is unsuitable for sorting. A second training job is blocked by a Studio worker authentication failure. Mock inference remains the default build. See [current evidence](docs/PROJECT_STATUS.md) for physical verification and remaining checks. This is a supervised open-loop prototype; the [portfolio concept](https://www.brianteo.dev/) describes the intended product.
 
 ## Build on this Windows machine
 
@@ -75,11 +75,11 @@ Native tests compile the actual C/C++ modules with GCC/G++ (or CC/CXX overrides)
 | `main/` | Control/vision tasks, HTTP/AP, Kconfig |
 | `components/fsm/` | Portable FSM, classification, motion planning, preprocessing |
 | `components/motor/` | Sequential non-blocking RMT or simulated driver |
-| `components/vision/` | Camera ownership, mock inference, external EI adapter |
+| `components/vision/` | Camera ownership, mock, separate EI adapters and raw TFLite pilot |
 | `tests/`, `tools/` | Native regression and Windows IDF helpers |
 | `PlatformIOfolder/`, `server/` | Historical Arduino and Node references; not production dependencies |
 
-Image classification is the selected next baseline for one centered item; FOMO remains a separate supported adapter. Neither has installed trained weights. Browser access to the existing Edge Impulse project works. Two Roboflow candidates were downloaded and audited; neither passed training acceptance. The battery boxes describe chemistry text, repeated objects cross splits, and the garbage source includes stock-watermarked images with unresolved upstream rights. Real empty-plate and unfamiliar-object examples are still needed. See the [audit](docs/DATASET_AUDIT.md) and [capture procedure](docs/DATA_COLLECTION.md).
+Image classification is selected for one centered item; FOMO remains a separate supported adapter. Raw pilot weights are locally installed under ignored `build/`; no model binary or SDK is committed. Browser access to the existing Edge Impulse project works. Two Roboflow candidates were audited; neither passed training acceptance. Battery boxes describe chemistry text, repeated objects cross splits, and the garbage source includes stock-watermarked images with unresolved upstream rights. Representative independent data is still needed. See the [audit](docs/DATASET_AUDIT.md), [capture procedure](docs/DATA_COLLECTION.md) and [raw-model build instructions](docs/TFLITE_INTEGRATION.md).
 
 Collect full-frame JPEGs with `.venv\Scripts\python tools\data\capture.py`; it validates images, rejects duplicates and protects object/session splits and CSV writes. Run its offline tests with `.venv\Scripts\python tests\test_capture.py`. Read the collection procedure before choosing labels, IDs or splits; the capture computer must have a route to the board's AP.
 

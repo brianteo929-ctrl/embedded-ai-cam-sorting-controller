@@ -2,11 +2,41 @@
 
 Current stage: camera capture has been demonstrated and the 12 saved pilot photos
 have completed a [classification workflow experiment](MODEL_PILOT.md) in Edge Impulse.
-The exported pilot is unsuitable for sorting and its usage rights remain pending.
-Further framing checks are not required for this stage. Keep the existing mock
-firmware and simulated motors until a verified model artifact is available;
-the later device procedures below are reference instructions, not a request to
-repeat completed camera checks.
+The pilot remains unsuitable for sorting. An independent
+[raw TFLite integration](TFLITE_INTEGRATION.md) avoids the unused restricted SDK
+and has a verified build with motor simulation and an unconditional arming block.
+Further framing checks are not required for this stage. Check
+[current status](PROJECT_STATUS.md) for the installed firmware and actual device
+evidence; the later procedures are not a request to repeat completed checks.
+
+## Real-model inference-only procedure
+
+**Completed 2026-12-03:** the 1,310,800-byte raw-model image was flashed to COM3
+with verified hashes; the startup known-vector test passed in 991 ms. The user
+also confirmed one live paper-image inspection returned ready/no-fault/disarmed
+on the phone. No prediction or live-image timing was supplied. Do not repeat
+flashing or collection merely to reconfirm this milestone. The procedure below
+documents how to bring up subsequent verified versions.
+
+1. Keep USB as the board supply, with external motors/drivers/VMOT disconnected.
+2. Prepare the pinned artifact and run `tools\idf-tflite.cmd build size` as
+   described in the integration guide. Check all physical-motion gates are off.
+3. Identify the CH340 port, then flash only `build/tflite` using
+   `tools\idf-tflite.cmd -p COMx flash monitor`. Preserve the default mock image
+   in `build/sorter` for rollback. Never flash the hardware-regression profile.
+4. Before any camera inference, require the serial `Known-vector self-test PASS`
+   message, model `1168582/1/raw-tflite/45ae5ffcdab4`, backend
+   `tflite_classification_pilot`, camera initialization OK, simulated motors and
+   disarmed/unhomed state. Self-test failure prevents controller startup.
+5. On the phone connected to ESP32-CAM-MB, reopen `http://192.168.4.1/` to refresh
+   the page/token. Close preview, then use **Classify only - no motion** once.
+   Confirm `result_ready=true`, `vision_busy=false`, no fault, and both
+   armed/referenced false. Record capture/inference time and memory fields.
+   A rejected/incorrect pilot prediction is expected to remain non-actuating.
+6. Check empty, paper, cup and paper-plus-cup without enabling Arm or sorting.
+   Record actual results rather than assigning accuracy from a few observations.
+   Stop/cancellation and stale-result behavior have native tests; device checks
+   remain separate. A known-vector pass does not validate camera-domain accuracy.
 
 ## Inference-only check
 

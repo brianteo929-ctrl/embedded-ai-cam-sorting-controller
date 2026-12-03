@@ -1,0 +1,28 @@
+{
+  "purpose": "inference-only-classification-pilot",
+  "project_id": 1168582,
+  "deployment_version": 1,
+  "source_url": "https://studio.edgeimpulse.com/studio/1168582",
+  "model_license": "Edge Impulse Developer Plan personal local prototype; no redistribution grant asserted",
+  "license_basis": "https://www.edgeimpulse.com/legal/terms-of-service",
+  "artifact_origin": "Dashboard raw int8 TensorFlow Lite download; not extracted from C++ SDK",
+  "runtime": "espressif/esp-tflite-micro",
+  "runtime_version": "1.4.2",
+  "runtime_license": "Apache-2.0 with bundled third-party notices",
+  "model_sha256": "45ae5ffcdab4321eb740c917bd1256adf53bcdab55dce95c25b18e0517e051ed",
+  "model_bytes": 300848,
+  "input_shape": [1, 96, 96, 1],
+  "input_quantization": [0.0026060438249260187, -128],
+  "output_shape": [1, 4],
+  "output_quantization": [0.00390625, -128],
+  "labels": ["background", "multiple_items", "paper", "unknown"],
+  "resize_mode": "fit-shortest-axis",
+  "grayscale": "BT.601 luma normalized to 0..1",
+  "arena_bytes": 196608,
+  "deployment_accepted": false,
+  "reference_output_sha256": "ead086d6c5a6656b0ae644dc132d5a9e47da98f6caec6f1113065b534c4d6dbd",
+  "vectors": {
+    "X_training.npy": "3535ef18d67f02292548de50c187c6ebadab370cb386749403e1c5178944737c",
+    "y_training.npy": "2c33dbf00b0484fd4b66ce1ade851c33b967a9ef0e9f32c16554ffc7bb4b8326"
+  }
+}

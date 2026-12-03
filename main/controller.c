@@ -127,6 +127,9 @@ static void dispatch(sort_event_t event, mock_case_t scenario)
 
 static bool can_arm(void)
 {
+#if CONFIG_SORTER_INFERENCE_TFLITE
+    return false;
+#endif
     if (!status.healthy || !motor_ready || !camera_service_ready()) return false;
 #if CONFIG_SORTER_MOTOR_HARDWARE
 #if !CONFIG_SORTER_MOTION_CALIBRATED

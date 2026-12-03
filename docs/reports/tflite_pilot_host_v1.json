@@ -1,0 +1,221 @@
+{
+  "purpose": "inference-only-classification-pilot",
+  "model_sha256": "45ae5ffcdab4321eb740c917bd1256adf53bcdab55dce95c25b18e0517e051ed",
+  "operators": {
+    "CONV_2D": 3,
+    "DEPTHWISE_CONV_2D": 3,
+    "MEAN": 2,
+    "FULLY_CONNECTED": 4,
+    "SOFTMAX": 2
+  },
+  "runtime": "ai-edge-litert 2.4.1 reference kernels",
+  "vectors_executed": 12,
+  "output_sha256": "ead086d6c5a6656b0ae644dc132d5a9e47da98f6caec6f1113065b534c4d6dbd",
+  "vectors": [
+    {
+      "index": 0,
+      "sample_id": 3257600854,
+      "label": "paper",
+      "int8_output": [
+        -89,
+        -23,
+        -117,
+        -27
+      ],
+      "probabilities": [
+        0.15234375,
+        0.41015625,
+        0.04296875,
+        0.39453125
+      ]
+    },
+    {
+      "index": 1,
+      "sample_id": 3257600853,
+      "label": "unknown",
+      "int8_output": [
+        -104,
+        -19,
+        -112,
+        -21
+      ],
+      "probabilities": [
+        0.09375,
+        0.42578125,
+        0.0625,
+        0.41796875
+      ]
+    },
+    {
+      "index": 2,
+      "sample_id": 3257600840,
+      "label": "unknown",
+      "int8_output": [
+        -106,
+        24,
+        -120,
+        -54
+      ],
+      "probabilities": [
+        0.0859375,
+        0.59375,
+        0.03125,
+        0.2890625
+      ]
+    },
+    {
+      "index": 3,
+      "sample_id": 3257600835,
+      "label": "background",
+      "int8_output": [
+        -98,
+        37,
+        -114,
+        -82
+      ],
+      "probabilities": [
+        0.1171875,
+        0.64453125,
+        0.0546875,
+        0.1796875
+      ]
+    },
+    {
+      "index": 4,
+      "sample_id": 3257600832,
+      "label": "background",
+      "int8_output": [
+        -73,
+        22,
+        -123,
+        -83
+      ],
+      "probabilities": [
+        0.21484375,
+        0.5859375,
+        0.01953125,
+        0.17578125
+      ]
+    },
+    {
+      "index": 5,
+      "sample_id": 3257600831,
+      "label": "multiple_items",
+      "int8_output": [
+        -73,
+        -16,
+        -117,
+        -50
+      ],
+      "probabilities": [
+        0.21484375,
+        0.4375,
+        0.04296875,
+        0.3046875
+      ]
+    },
+    {
+      "index": 6,
+      "sample_id": 3257600828,
+      "label": "paper",
+      "int8_output": [
+        -104,
+        54,
+        -113,
+        -94
+      ],
+      "probabilities": [
+        0.09375,
+        0.7109375,
+        0.05859375,
+        0.1328125
+      ]
+    },
+    {
+      "index": 7,
+      "sample_id": 3257600827,
+      "label": "paper",
+      "int8_output": [
+        -55,
+        15,
+        -118,
+        -98
+      ],
+      "probabilities": [
+        0.28515625,
+        0.55859375,
+        0.0390625,
+        0.1171875
+      ]
+    },
+    {
+      "index": 8,
+      "sample_id": 3257600826,
+      "label": "multiple_items",
+      "int8_output": [
+        -92,
+        -32,
+        -115,
+        -16
+      ],
+      "probabilities": [
+        0.140625,
+        0.375,
+        0.05078125,
+        0.4375
+      ]
+    },
+    {
+      "index": 9,
+      "sample_id": 3257600809,
+      "label": "unknown",
+      "int8_output": [
+        -116,
+        -52,
+        -126,
+        39
+      ],
+      "probabilities": [
+        0.046875,
+        0.296875,
+        0.0078125,
+        0.65234375
+      ]
+    },
+    {
+      "index": 10,
+      "sample_id": 3257600806,
+      "label": "multiple_items",
+      "int8_output": [
+        -65,
+        -21,
+        -122,
+        -48
+      ],
+      "probabilities": [
+        0.24609375,
+        0.41796875,
+        0.0234375,
+        0.3125
+      ]
+    },
+    {
+      "index": 11,
+      "sample_id": 3257600805,
+      "label": "background",
+      "int8_output": [
+        -98,
+        34,
+        -108,
+        -84
+      ],
+      "probabilities": [
+        0.1171875,
+        0.6328125,
+        0.078125,
+        0.171875
+      ]
+    }
+  ],
+  "limitations": "Correlated source training tensors; not independent accuracy, JPEG preprocessing parity or ESP32 execution."
+}

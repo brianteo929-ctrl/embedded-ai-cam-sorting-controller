@@ -27,7 +27,7 @@ print("PASS metadata rejection: wrong output type, non-FOMO layer, resize mismat
 cmake = shutil.which("cmake")
 if not cmake:
     raise SystemExit("CMake is required to verify missing-model and simulation configuration")
-for backend in ("MOCK", "EI", "EI_CLASSIFICATION"):
+for backend in ("MOCK", "EI", "EI_CLASSIFICATION", "TFLITE"):
     script = out / f"cmake-{backend}.cmake"
     script.write_text(f'set(PROJECT_DIR "{out.as_posix()}/absent-model")\n'
                       f'set(CONFIG_SORTER_INFERENCE_{backend} ON)\n'
@@ -36,6 +36,8 @@ for backend in ("MOCK", "EI", "EI_CLASSIFICATION"):
     result = subprocess.run([cmake, "-P", str(script)], capture_output=True, text=True)
     if backend == "MOCK":
         assert result.returncode == 0, result.stderr
+    elif backend == "TFLITE":
+        assert result.returncode != 0 and "Raw TensorFlow Lite model missing" in result.stderr, result.stderr
     else:
         assert result.returncode != 0 and "Edge Impulse export missing" in result.stderr, result.stderr
 print("PASS component configuration: simulation without artifacts, missing FOMO/classification export fails closed")

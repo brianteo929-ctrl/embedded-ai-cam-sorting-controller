@@ -156,6 +156,11 @@ int main(void)
     assert(status.fsm.state == SORT_UNHOMED && !strcmp(status.command_result, "blocked_configuration_or_hardware"));
     camera_ready = true; busy_motor = true; command_step(CMD_INSPECT);
     assert(!status.vision_busy); busy_motor = false; no_motion(); assert(stops == 5);
+#if CONFIG_SORTER_INFERENCE_TFLITE
+    command_step(CMD_ARM); command_step(CMD_HOME); command_step(CMD_TRIGGER);
+    assert(status.fsm.state == SORT_UNHOMED && !status.vision_busy);
+    no_motion();
+#else
     command_step(CMD_ARM); assert(arms == 1);
     command_step(CMD_INSPECT); assert(!status.vision_busy);
     command_step(CMD_HOME); assert(references == 1);
@@ -163,6 +168,7 @@ int main(void)
     command_step(CMD_TRIGGER); assert(!status.inference_only && !status.result_ready);
     vision_step(status.cycle, true, false, ESP_OK); vision_step(status.cycle, false, true, ESP_OK);
     assert(moves == 1 && status.fsm.state == SORT_ACTUATE);
+#endif
     QueueHandle_t queues[] = {commands, vision_requests, vision_events};
     for (unsigned i = 0; i < 3; ++i) { fake_queue_t *q = queues[i]; free(q->data); free(q); }
     puts("PASS controller queues: disarmed inspection never arms/moves, stop/timeout/error/late results, normal sorting preserved");
