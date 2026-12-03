@@ -1,5 +1,43 @@
 # Project status
 
+## Classification pilot trained and exported - 2026-12-02
+
+Moved past framing checks at the user's request. Stopped the pending session02
+collector without new images; preserved all 12 session01 originals and review
+flags. Added a checksum-validating training-only packager and imported those
+12 JPEGs plus `info.labels` into the existing private project 1168582. Labels
+and counts were verified: three each background, paper, unknown cup and multiple
+items. Originals and generated exports remain outside Git.
+
+Impulse 1 now uses 96x96 grayscale, fit-shortest-axis preprocessing and
+MobileNetV1 0.25 transfer-learning classification. Corrected one failed job's
+empty explicit-validation setting, then completed training, int8 quantization
+and TensorFlow Lite C++ export **deployment v1**. The 33% internal split contains
+four correlated views and no paper examples: **25% accuracy**, all predictions
+multiple_items. This demonstrates the workflow, not a deployable waste model.
+Do not repeat framing checks or tune thresholds against these four views.
+
+Standard TensorFlow Lite estimates: **350.3K flash, 101.8K RAM, 984 ms model**
+plus about 15 ms Image processing at the configured 240 MHz target. The current
+board remains at 160 MHz. Raw int8 model is 300,848 bytes; generated arena
+estimate is 103,897 bytes. Full results/checksums are in
+[MODEL_PILOT.md](MODEL_PILOT.md) and
+[the evidence report](reports/model_pilot_1168582_v1.json).
+
+**Current blocker:** generated model files explicitly require an active paid
+Edge Impulse subscription; eligibility is not confirmed. No generated C++ was
+installed, no pilot host forward inference or firmware model build was run,
+and no board was flashed or actuated during this milestone. Clarify applicable
+usage rights before host known-vector verification and inference-only builds.
+Poor validation remains a separate blocker for actual sorting.
+
+Verification: three focused packager tests, all 47 Python tests and the complete
+native/metadata/model-tool regression pass. Firmware, root sdkconfig, partition,
+capture manifest and simulation defaults remain unchanged. No ESP-IDF rebuild
+is needed for host tooling/docs only; the last verified mock firmware remains
+892,368 bytes with 643,632 bytes (41.9%) free. Older entries below are historical
+checkpoints; their pending camera/import instructions are superseded here.
+
 ## Offline framing preview - 2026-12-02
 
 Two subsequent setup snapshots passed HTTP/JPEG validation, but visual acceptance

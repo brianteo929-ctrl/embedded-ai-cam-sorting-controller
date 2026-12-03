@@ -1,4 +1,10 @@
-# Camera-domain dataset needed before training
+# Camera-domain dataset for deployment validation
+
+The 12-image camera pilot is now being used for a limited
+[training-workflow experiment](MODEL_PILOT.md). Repeated framing checks are not
+required to proceed with that experiment. The independent-data requirements below
+apply to model validation and deployment; handheld pilot images do not satisfy
+them merely by passing an upload or training job.
 
 The next external input is a local folder of original, authorized photographs of
 the sorting plate. The two audited public sources do not supply a defensible

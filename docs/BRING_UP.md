@@ -1,5 +1,13 @@
 # Hardware bring-up and acceptance
 
+Current stage: camera capture has been demonstrated and the 12 saved pilot photos
+have completed a [classification workflow experiment](MODEL_PILOT.md) in Edge Impulse.
+The exported pilot is unsuitable for sorting and its usage rights remain pending.
+Further framing checks are not required for this stage. Keep the existing mock
+firmware and simulated motors until a verified model artifact is available;
+the later device procedures below are reference instructions, not a request to
+repeat completed camera checks.
+
 USB-only bring-up was observed on 2026-11-20 using CH340 on COM3 (this session's
 port, not a universal default). Flash writes verified automatically. The board
 reported ESP32-D0WD-V3 revision 3.1, 4 MB flash, 8 MB PSRAM with 4 MB mapped,
