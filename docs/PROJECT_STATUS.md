@@ -1,5 +1,35 @@
 # Project status
 
+## Offline framing preview - 2026-12-02
+
+Two subsequent setup snapshots passed HTTP/JPEG validation, but visual acceptance
+remains pending. The latest local run `20261203T044942101999Z` saved a 5,635-byte
+JPEG in 234 ms; camera ready, mock inference, simulated motors and disarmed state
+were reported. Its cup fits inside the central view, but the folded paper still
+extends beyond the right crop boundary. No image was promoted to training.
+
+Added `tools\framing-preview.cmd` / `tools/data/framing_preview.py`, an offline
+Tk/Pillow window showing original snapshots with a display-only yellow center-
+crop guide. It starts without a hardware request; an optional reference is
+explicitly labeled as saved. Each operator click invokes the existing guarded
+status/JPEG diagnostic in a worker thread, with one request in flight and no
+automatic retry. Failed captures label any retained image as stale. Finish/close
+waits for a running bounded request; the existing collection lock excludes other
+collectors while the window is open. Evidence stays in ignored build/ and the
+12-image training manifest remains unchanged. No new package was installed.
+
+Four offline GUI tests pass: no startup request and matching crop coordinates,
+single in-flight request/close guard, stale-image labeling without retry, and
+collection-lock release on normal window exit.
+The real window was visually inspected against the saved frame: guide, captions
+and controls are visible. No board request was made by the agent during UI
+inspection. No firmware/build configuration change or
+ESP-IDF rebuild is needed for this host preview.
+
+Verification: all 44 Python tests and native/metadata/model-tool regression pass.
+The capture CSV and root sdkconfig remain unchanged; model artifacts, original
+images, generated dependencies and temporary screenshots are not part of Git.
+
 ## Camera pilot complete and reviewed - 2026-12-02
 
 At the user's request, resumed without restarting Windows. Session01 now contains

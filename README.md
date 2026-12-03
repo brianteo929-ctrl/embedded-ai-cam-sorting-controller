@@ -86,6 +86,9 @@ The first pilot is complete: 12 saved images, three per scene. All pass integrit
 checks, but handheld framing, clipping and low contrast prevent training
 acceptance. See [the pilot review](docs/CAMERA_PILOT_REVIEW.md). A fixed camera
 setup and one framing-check snapshot are next; originals are preserved.
+Use `tools\framing-preview.cmd` for an offline snapshot window with a yellow
+model-crop guide. Each **Take snapshot** click makes one guarded diagnostic;
+**Finish** closes it before collection. No stream or motion controls are exposed.
 If capture fails, use `tools\diagnose-camera.cmd` once to save a bounded status and
 snapshot trace under ignored `build/camera-diagnostics/`. See the collection guide
 before retrying; a closed connection alone does not identify the camera fault.

@@ -48,6 +48,12 @@ arrangement uses a new session ID (`session02`); preserve this pilot as workflow
 evidence. A complete training collection still needs separate physical examples
 and held-out sessions. Model training remains pending those inputs.
 
+For direct visual feedback while offline, use `tools\framing-preview.cmd` instead
+of returning to chat after every adjustment. Its yellow box shows the central
+square used by the current input pipeline; each button click saves one original
+diagnostic JPEG. Click Finish before any collector is started. See
+DATA_COLLECTION.md for limits and the saved-reference label.
+
 ## Reproduce the integrity audit
 
 ```bat

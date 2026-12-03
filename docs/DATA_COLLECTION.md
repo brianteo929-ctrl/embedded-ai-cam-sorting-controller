@@ -165,6 +165,38 @@ network changes were added.
 
 ## Pilot, after HTTP/JPEG verification
 
+### Offline framing preview
+
+Run `tools\framing-preview.cmd` while preparing the fixed camera setup. Connect
+the laptop to ESP32-CAM-MB and close browser streams. The window makes no request
+until **Take snapshot** is clicked; each click performs the existing bounded
+status check and one JPEG operation. It stays responsive during the request and
+prevents overlapping requests. Each result is saved under ignored
+`build/camera-diagnostics/UTC_TIMESTAMP-framing/`, outside the training manifest.
+If a request fails, any remaining image is explicitly labeled as an earlier
+snapshot. No automatic retry, stream, serial reset, network change or motion
+command is performed.
+
+The yellow square shows the current square-input center crop of the 320x240
+camera frame: x=40..279, y=0..239. The gray side strips are excluded from model
+input. Keep whole objects inside the yellow box with some margin, and keep the
+camera fixed. This guide matches the current 96x96 mock input and square model
+plan; update it if a future export uses a different input aspect ratio. The
+overlay is display-only and is never written into original JPEGs.
+
+Optional saved reference (clearly labeled and never treated as a fresh capture):
+
+```bat
+tools\framing-preview.cmd --reference build\camera-diagnostics\EXISTING_RUN\snapshot.jpg
+```
+
+Click **Finish** when framing is satisfactory, reconnect normal Wi-Fi and report
+completion so the latest saved frame can be reviewed. Closing is deferred only
+while a bounded request is running. The window holds the existing collection
+lock throughout its lifetime; other collectors/audits must wait until it closes.
+Native GUI tests use fake diagnostics, not a board or private credentials; they
+skip with an explicit reason on systems with no GUI display.
+
 Session01 is complete with all 12 photos. The user confirmed handheld/moving
 camera use; integrity checks pass, but visual training acceptance does not.
 See CAMERA_PILOT_REVIEW.md. Keep those originals and first secure the camera
