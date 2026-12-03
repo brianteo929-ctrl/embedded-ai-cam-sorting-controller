@@ -122,6 +122,34 @@ CSV records, checksum changes and unindexed images and stops rather than silentl
 relabeling or deleting them. Filesystem/power-loss guarantees still depend on the
 underlying disk; retain backups of accepted data.
 
+## Diagnose a failed host capture
+
+Run `tools\diagnose-camera.cmd` once while the laptop itself is on ESP32-CAM-MB.
+Close all ESP32 preview/stream tabs on both laptop and phone. Keep motors/VMOT
+disconnected and leave the board running; do not reset or reflash it for this test.
+Press Enter in the diagnostic window. No browser page needs to be opened.
+
+The tool requests only `/api/status` and, if the current mock/simulated,
+disarmed/unhomed JPEG-camera status matches, one `/capture` operation. Each
+operation has a five-second deadline; the capture deadline includes its redirect
+from port 80 to 81. There are no automatic retries or network-setting changes.
+It records connect/headers/body stages, HTTP status, port, local connection
+address and elapsed time, with an allowlist of status fields. It never requests
+the control-page HTML or stores command tokens. A validated 320x240 JPEG, if
+received, is diagnostic evidence only and is not added to the training manifest.
+
+Results remain in ignored `build/camera-diagnostics/UTC_TIMESTAMP/report.json`
+and optionally `snapshot.jpg`. Reconnect normal Wi-Fi after the tool finishes so
+the saved evidence can be reviewed. Do not repeat a failed run unchanged.
+
+`RemoteDisconnected` alone is inconclusive: the old downloader could report that
+exception after its own timer shut down the socket. The downloader now reports
+local deadline expiry separately, with the port and stage. A status success on
+80 followed by no headers from 81 narrows the problem to the image-server path;
+it does not by itself prove a sensor failure. An active MJPEG stream occupies
+the synchronous image server, but the latest user-reported failure persisted
+after previews were closed. Request-time serial evidence may still be needed.
+
 ## Pilot, after HTTP/JPEG verification
 
 ### Guided collection with one Wi-Fi adapter

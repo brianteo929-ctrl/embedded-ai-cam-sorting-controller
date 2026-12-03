@@ -82,6 +82,9 @@ For the first four-scene pilot, `tools\capture-pilot.cmd` guides each photo and
 resumes incomplete scenes. It works offline while Windows joins the ESP32 AP;
 reconnect normal Wi-Fi afterward. See [the collection guide](docs/DATA_COLLECTION.md) before starting. All
 pilot images remain unreviewed training samples; this is not a full dataset.
+If capture fails, use `tools\diagnose-camera.cmd` once to save a bounded status and
+snapshot trace under ignored `build/camera-diagnostics/`. See the collection guide
+before retrying; a closed connection alone does not identify the camera fault.
 
 A [pretrained FOMO smoke test](docs/PRETRAINED_SMOKE.md) executes 38 source tensors
 locally using licensed battery/cotton-bud TFLite weights. It is separate from the

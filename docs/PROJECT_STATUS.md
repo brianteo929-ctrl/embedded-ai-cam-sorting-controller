@@ -1,5 +1,31 @@
 # Project status
 
+## Camera transport diagnostic checkpoint - 2026-12-02
+
+Pilot collection remains blocked: the first background photo timed out, then a
+later attempt reported `RemoteDisconnected`. The user corrected that previews
+were open during the first attempt, then confirmed all tabs were closed for the
+later failure. No pilot JPEG or metadata row was saved. Do not treat this as a
+confirmed network, sensor, or preview-contention diagnosis.
+
+Inspection found that the downloader's own five-second socket-shutdown timer
+could surface as `RemoteDisconnected`. Added explicit deadline/stage/port
+reporting and an offline `tools\diagnose-camera.cmd` launcher. It performs one
+read-only status check and at most one JPEG operation, retaining a bounded JSON
+trace and optional validated diagnostic image under ignored build/. Status
+fields are allowlisted; control-page HTML/tokens are never collected. It does
+not change Wi-Fi, reset the board, retry, train, flash, or command motors.
+
+Baseline: all 15 existing capture tests passed before modification. The expanded
+21 capture tests pass, including HTTP/1.1 cross-port redirects, true peer close,
+local watchdog expiry, status/size guards and diagnostic evidence without retry.
+The full Python suite passes 36 tests and npm native/metadata/model-tool
+regression passes. Tests used the previously documented isolated TEMP/TMP.
+Firmware, sdkconfig and partitions are unchanged; no ESP-IDF rebuild was needed.
+The next step is one operator-started AP diagnostic, then review its saved report
+before another collection attempt. No on-device fix or successful capture is
+claimed by this host-tool milestone.
+
 ## Pretrained model acquired and host-tested - 2026-12-02
 
 With explicit approval, cloned public EI 337762 to private **1181130** solely for

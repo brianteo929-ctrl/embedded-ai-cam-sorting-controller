@@ -67,11 +67,21 @@ def endpoint_parts(endpoint):
     return parts
 
 
-def download(endpoint, timeout=5.0):
+def download(endpoint, timeout=5.0, trace=None):
+    return request_bytes(endpoint, timeout, "image/jpeg", MAX_BYTES, trace)
+
+
+def request_bytes(endpoint, timeout, content_type, max_bytes, trace=None):
     if not math.isfinite(timeout) or not 0 < timeout <= 30:
         raise CaptureError("Timeout must be greater than zero and at most 30 seconds")
     original = endpoint_parts(endpoint)
-    deadline = time.monotonic() + timeout
+    started = time.monotonic()
+    deadline = started + timeout
+
+    def record(event, **details):
+        if trace is not None:
+            trace(dict(event=event, elapsed_ms=round((time.monotonic()-started)*1000), **details))
+
     for _ in range(3):
         parts = endpoint_parts(endpoint)
         if (parts.scheme, parts.hostname) != (original.scheme, original.hostname):
@@ -82,11 +92,18 @@ def download(endpoint, timeout=5.0):
         connection_type = http.client.HTTPSConnection if parts.scheme == "https" else http.client.HTTPConnection
         connection = connection_type(parts.hostname, parts.port, timeout=remaining)
         timer = None
+        expired = threading.Event()
+        port = parts.port or (443 if parts.scheme == "https" else 80)
+        phase = "connect"
+        record("connect", host=parts.hostname, port=port)
         try:
             connection.connect()
+            if time.monotonic() >= deadline:
+                raise CaptureError("HTTP deadline exceeded")
             transport = connection.sock
 
-            def abort():
+            def abort(transport=transport, expired=expired):
+                expired.set()
                 try:
                     transport.shutdown(socket.SHUT_RDWR)
                 except OSError:
@@ -95,8 +112,17 @@ def download(endpoint, timeout=5.0):
             timer = threading.Timer(max(0, deadline-time.monotonic()), abort)
             timer.daemon = True
             timer.start()
-            connection.request("GET", parts.path or "/", headers={"Accept": "image/jpeg", "Cache-Control": "no-cache"})
+            phase = "send request"
+            record("connected", port=port, local_address=transport.getsockname()[0])
+            connection.request("GET", parts.path or "/", headers={"Accept": content_type, "Cache-Control": "no-cache"})
+            if expired.is_set() or time.monotonic() >= deadline:
+                raise CaptureError("HTTP deadline exceeded")
+            phase = "response headers"
+            record("waiting_headers", port=port)
             response = connection.getresponse()
+            if expired.is_set() or time.monotonic() >= deadline:
+                raise CaptureError("HTTP deadline exceeded")
+            record("response", port=port, status=response.status)
             if response.status in {301, 302, 303, 307, 308}:
                 location = response.getheader("Location")
                 if not location:
@@ -104,32 +130,37 @@ def download(endpoint, timeout=5.0):
                 endpoint = urljoin(endpoint, location)
                 continue
             if response.status != 200:
-                raise CaptureError(f"HTTP status {response.status}; no image saved")
-            if response.getheader("Content-Type", "").split(";", 1)[0].strip().lower() != "image/jpeg":
-                raise CaptureError("Response is not image/jpeg")
+                raise CaptureError(f"HTTP status {response.status}")
+            if response.getheader("Content-Type", "").split(";", 1)[0].strip().lower() != content_type:
+                raise CaptureError(f"Response is not {content_type}")
             if response.getheader("Content-Encoding", "identity").lower() != "identity":
                 raise CaptureError("Encoded HTTP response is not supported")
             length = response.getheader("Content-Length")
-            if length is not None and (not length.isdigit() or not 0 < int(length) <= MAX_BYTES):
+            if length is not None and (not length.isdigit() or not 0 < int(length) <= max_bytes):
                 raise CaptureError("Invalid or oversized Content-Length")
             chunks, size = [], 0
+            phase = "response body"
             while True:
                 if time.monotonic() >= deadline:
                     raise CaptureError("HTTP deadline exceeded")
-                chunk = response.read1(min(16384, MAX_BYTES+1-size))
+                chunk = response.read1(min(16384, max_bytes+1-size))
                 if not chunk:
                     break
                 chunks.append(chunk)
                 size += len(chunk)
-                if size > MAX_BYTES:
-                    raise CaptureError("JPEG exceeds the camera's 128 KiB response limit")
+                if size > max_bytes:
+                    raise CaptureError(f"Response exceeds the {max_bytes}-byte limit")
+            if expired.is_set() or time.monotonic() >= deadline:
+                raise CaptureError("HTTP deadline exceeded")
             if length is not None and size != int(length):
                 raise CaptureError("Incomplete HTTP body")
-            if time.monotonic() >= deadline:
-                raise CaptureError("HTTP deadline exceeded")
+            record("complete", port=port, bytes=size)
             return b"".join(chunks)
-        except (OSError, http.client.HTTPException) as error:
-            raise CaptureError(f"HTTP transport failed ({type(error).__name__}); no image saved") from error
+        except (OSError, http.client.HTTPException, CaptureError) as error:
+            timed_out = expired.is_set() or time.monotonic() >= deadline or isinstance(error, TimeoutError)
+            reason = "HTTP deadline exceeded" if timed_out else str(error) if isinstance(error, CaptureError) else f"HTTP transport failed ({type(error).__name__})"
+            record("error", port=port, phase=phase, deadline_exceeded=timed_out, reason=reason)
+            raise CaptureError(f"{reason} on port {port} during {phase}; no image saved") from error
         finally:
             if timer:
                 timer.cancel()

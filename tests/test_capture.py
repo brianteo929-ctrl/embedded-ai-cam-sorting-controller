@@ -4,6 +4,7 @@ import csv
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -16,6 +17,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/data"))
 import capture
+import diagnose_camera
 
 
 def jpeg(color):
@@ -33,10 +35,30 @@ class CaptureTest(unittest.TestCase):
         payload = self.payload
 
         class Handler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
             def log_message(self, *_):
                 pass
 
+            def handle(self):
+                try:
+                    super().handle()
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    pass
+
             def do_GET(self):
+                self.server.requests.append(self.path)
+                if self.path == "/close":
+                    self.close_connection = True
+                    return
+                if self.path == "/api/status":
+                    body = json.dumps(self.server.test_status).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if self.path == "/slow":
                     time.sleep(.15)
                 if self.path.startswith("/redirect"):
@@ -45,6 +67,7 @@ class CaptureTest(unittest.TestCase):
                     if self.path == "/redirect-port":
                         target = f"http://127.0.0.1:{self.server.other_port}/capture"
                     self.send_header("Location", target)
+                    self.send_header("Content-Length", "0")
                     self.end_headers()
                     return
                 status = 503 if self.path == "/status" else 200
@@ -54,6 +77,8 @@ class CaptureTest(unittest.TestCase):
                 self.send_header("Content-Type", "text/html" if self.path == "/type" else "image/jpeg")
                 self.send_header("Content-Length", str(len(body)+(20 if self.path == "/partial" else 0)))
                 self.end_headers()
+                if self.path == "/partial":
+                    self.close_connection = True
                 try:
                     if self.path == "/drip":
                         for value in body:
@@ -66,6 +91,8 @@ class CaptureTest(unittest.TestCase):
                     pass
 
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server.requests = []
+        self.server.test_status = dict(diagnose_camera.EXPECTED, command_token="must-not-be-recorded")
         thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)
         thread.start()
         self.addCleanup(self.server.server_close)
@@ -101,17 +128,82 @@ class CaptureTest(unittest.TestCase):
     def test_timeout(self):
         for route in ("/slow", "/drip"):
             start = time.monotonic()
-            with self.subTest(route=route), self.assertRaises(capture.CaptureError):
-                capture.download(self.endpoint+route, timeout=.03)
+            trace = []
+            with self.subTest(route=route), self.assertRaisesRegex(capture.CaptureError, "HTTP deadline exceeded"):
+                capture.download(self.endpoint+route, timeout=.03, trace=trace.append)
             self.assertLess(time.monotonic()-start, .5)
+            self.assertTrue(trace[-1]["deadline_exceeded"])
+            self.assertIn(trace[-1]["phase"], {"connect", "send request", "response headers", "response body"})
+
+    def test_peer_disconnect_is_distinct_from_local_deadline(self):
+        trace = []
+        with self.assertRaisesRegex(capture.CaptureError, "RemoteDisconnected.*during response headers"):
+            capture.download(self.endpoint+"/close", trace=trace.append)
+        self.assertFalse(trace[-1]["deadline_exceeded"])
+
+    def test_watchdog_socket_shutdown_reports_deadline(self):
+        with patch.object(capture.threading, "Timer") as timer:
+            def expired_response():
+                timer.call_args.args[1]()
+                raise capture.http.client.RemoteDisconnected()
+
+            with patch.object(capture.http.client.HTTPConnection, "getresponse", side_effect=expired_response):
+                with self.assertRaisesRegex(capture.CaptureError, "HTTP deadline exceeded.*response headers"):
+                    capture.download(self.endpoint+"/capture")
 
     def test_same_host_cross_port_redirect(self):
         target = ThreadingHTTPServer(("127.0.0.1", 0), self.server.RequestHandlerClass)
+        target.requests = []
         threading.Thread(target=target.serve_forever, kwargs={"poll_interval": .01}, daemon=True).start()
         self.addCleanup(target.server_close)
         self.addCleanup(target.shutdown)
         self.server.other_port = target.server_port
-        self.assertEqual(capture.download(self.endpoint+"/redirect-port"), self.payload)
+        trace = []
+        self.assertEqual(capture.download(self.endpoint+"/redirect-port", trace=trace.append), self.payload)
+        self.assertEqual([event["port"] for event in trace if event["event"] == "connect"],
+                         [self.server.server_port, target.server_port])
+        self.assertEqual([event["status"] for event in trace if event["event"] == "response"], [307, 200])
+        self.assertEqual(trace[-1]["bytes"], len(self.payload))
+
+    def test_diagnostic_success_is_read_only_and_separate_from_training(self):
+        output = self.root / "diagnostic"
+        result = diagnose_camera.run(output, self.endpoint, emit=lambda _: None)
+        report = json.loads((output / "report.json").read_text())
+        self.assertEqual(result, 0)
+        self.assertEqual(self.server.requests, ["/api/status", "/capture"])
+        self.assertEqual((output / "snapshot.jpg").read_bytes(), self.payload)
+        self.assertNotIn("must-not-be-recorded", (output / "report.json").read_text())
+        self.assertEqual(report["result"], "passed")
+        self.assertFalse((output / "metadata.csv").exists())
+
+    def test_diagnostic_rejects_unexpected_or_invalid_status_without_snapshot(self):
+        for index, status in enumerate((dict(diagnose_camera.EXPECTED, armed=True),
+                                        dict(diagnose_camera.EXPECTED, camera_ready=1), [], {})):
+            with self.subTest(status=status):
+                self.server.test_status = status
+                self.server.requests.clear()
+                output = self.root / str(index)
+                self.assertEqual(diagnose_camera.run(output, self.endpoint, emit=lambda _: None), 1)
+                self.assertEqual(self.server.requests, ["/api/status"])
+                self.assertFalse((output / "snapshot.jpg").exists())
+                self.assertEqual(json.loads((output / "report.json").read_text())["result"], "failed")
+
+    def test_diagnostic_failure_keeps_evidence_without_retry(self):
+        output = self.root / "diagnostic"
+        with patch.object(capture, "download", side_effect=capture.CaptureError("test failure")) as request:
+            self.assertEqual(diagnose_camera.run(output, self.endpoint, emit=lambda _: None), 1)
+            request.assert_called_once()
+        report = json.loads((output / "report.json").read_text())
+        self.assertEqual(report["operation"], "snapshot")
+        self.assertEqual(report["error"], "test failure")
+        self.assertFalse((output / "snapshot.jpg").exists())
+
+    def test_diagnostic_status_size_limit_stops_before_snapshot(self):
+        self.server.test_status = dict(diagnose_camera.EXPECTED, unexpected="x"*9000)
+        output = self.root / "diagnostic"
+        self.assertEqual(diagnose_camera.run(output, self.endpoint, emit=lambda _: None), 1)
+        self.assertEqual(self.server.requests, ["/api/status"])
+        self.assertIn("oversized", json.loads((output / "report.json").read_text())["error"])
 
     def test_duplicate_batch_reports_incomplete_count(self):
         with redirect_stdout(io.StringIO()):

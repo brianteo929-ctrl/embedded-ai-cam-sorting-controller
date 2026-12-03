@@ -27,6 +27,11 @@ Confirm zero or Capture and sort. The snapshot endpoint needs no motion command.
 uses port 81; close it for collection. Keep the development computer's internet
 connection until a separate, explicit network handoff for host capture.
 
+For a failed host capture, run `tools\diagnose-camera.cmd` with Windows on the AP
+and preview tabs closed. It checks status and one JPEG without motion or reset,
+then saves evidence under `build/camera-diagnostics/`. Follow DATA_COLLECTION.md;
+do not repeatedly restart collection or change camera settings without evidence.
+
 The remaining acceptance steps are **pending unless recorded above or in
 PROJECT_STATUS.md**. Use ordinary harmless test objects only.
 
