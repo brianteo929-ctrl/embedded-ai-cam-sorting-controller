@@ -9,9 +9,9 @@ import capture
 
 SCENES = (
     ("background", "Empty the plate completely; keep the camera and plate fixed."),
-    ("paper", "Place ONE piece of paper on the plate. Keep it inside the central square."),
-    ("unknown", "Remove the paper. Place ONE ordinary eraser or pen on the plate."),
-    ("multiple_items", "Place that SAME paper and eraser/pen on the plate together."),
+    ("paper", "Place ONE flat piece of paper on the plate. Keep it inside the central square."),
+    ("unknown", "Remove the flat paper. Place ONE paper cup on the plate."),
+    ("multiple_items", "Place that SAME flat paper and paper cup on the plate together."),
 )
 PER_SCENE = 3
 
@@ -32,6 +32,7 @@ def run(root, session, paper_id, unknown_id, endpoint, prompt=None):
     print("Close phone camera preview/stream. This wizard only requests JPEG snapshots.")
     print("Connect THIS COMPUTER's Wi-Fi to ESP32-CAM-MB (password: sorter1234).")
     print("No internet is needed during collection. Network settings are never changed here.")
+    print("Use this window: each Enter automatically downloads and saves one camera photo.")
     print("Press Enter only when each scene is ready; type q to stop safely.")
 
     with capture.collection_lock(root) as root:
@@ -48,7 +49,7 @@ def run(root, session, paper_id, unknown_id, endpoint, prompt=None):
         if any(count > PER_SCENE for count in counts.values()):
             raise capture.CaptureError("Existing session exceeds the pilot size; inspect it before continuing")
         print(f"Images and metadata will stay in: {root}")
-        print(f"Session: {session}; paper ID: {paper_id}; eraser/pen ID: {unknown_id}")
+        print(f"Session: {session}; flat paper ID: {paper_id}; paper cup ID: {unknown_id}")
         if existing:
             print("Resuming: use the SAME physical objects and camera setup as before.")
         for label, instruction in SCENES:
@@ -66,7 +67,7 @@ def run(root, session, paper_id, unknown_id, endpoint, prompt=None):
                 payload = capture.download(endpoint, timeout=5)
                 row = capture.save_capture(root, rows, payload, label=label,
                     object_ids=assignments[label], session_id=session, split="training",
-                    notes="Operator-guided camera pilot; visual review and source permission record pending")
+                    notes="Operator-guided camera pilot; unknown object: paper cup; visual review and source permission record pending")
                 if row:
                     counts[label] += 1
                     print(f"Saved {row['path']} ({row['width']}x{row['height']}); review pending")

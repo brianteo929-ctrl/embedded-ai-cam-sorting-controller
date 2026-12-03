@@ -132,16 +132,18 @@ no route to the camera. A short offline collection avoids requiring a second
 adapter. All required Python packages are already local.
 
 1. Keep USB logic power only and VMOT disconnected. Fix the camera above the
-   plate. Prepare one piece of paper and an ordinary eraser or pen. Close the
+   plate. Prepare one flat piece of paper and a paper cup. Close the
    phone preview/stream so the image server is available for snapshots.
 2. On Windows, join `ESP32-CAM-MB` with `sorter1234`. Keep the connection despite
    the no-internet notice. If a VPN blocks local access, pause it for collection.
    This chat and Studio may be unavailable until normal Wi-Fi is restored.
 3. Double-click `tools\capture-pilot.cmd`, or run it from this repository. Follow
-   prompts for empty plate, paper, eraser/pen, and both objects together. Press
+   prompts for empty plate, flat paper, paper cup, and both objects together. Press
    Enter for each photo once the scene settles. There are three photos per scene;
    slightly vary placement or normal lighting without moving the camera. Keep
    objects in the central 240x240 square (horizontal pixels 40-279 of 320x240).
+   The console fetches `/capture` and saves each photo automatically; no browser
+   controls are needed. The paper cup is `unknown`, while the flat paper is `paper`.
 4. Images go to ignored `captures/session01/`, with `captures/metadata.csv`.
    They are all `training`, `reviewed=false`; IDs are `paper01` and `unknown01`.
    The wizard does not upload, train, send motion commands, change networks or
@@ -173,8 +175,8 @@ Run only the command for the scene currently placed on the plate:
 |---|---|---|---|
 | Empty actual plate | background | none | session01 / training |
 | One clean sheet or scrap of paper | paper | paper01 | session01 / training |
-| One ordinary eraser or pen | unknown | unknown01 | session01 / training |
-| That paper and eraser/pen together | multiple_items | paper01;unknown01 | session01 / training |
+| One paper cup | unknown | unknown01 | session01 / training |
+| That flat paper and paper cup together | multiple_items | paper01;unknown01 | session01 / training |
 
 ```bat
 .venv\Scripts\python tools\data\capture.py --label background --session session01 --split training --count 3 --interval 3

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Waste sorter - camera pilot
+title Waste sorter - paper cup pilot
 pushd "%~dp0.."
 if errorlevel 1 exit /b 1
 if not exist ".venv\Scripts\python.exe" (
