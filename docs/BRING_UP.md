@@ -1,5 +1,9 @@
 # Hardware bring-up and acceptance
 
+For guided live decisions and timing, use the [USB evaluation helper](DEVICE_EVALUATION.md).
+It keeps the laptop online, reads the current real pilot over COM3 and guides
+phone-triggered checks while arming remains prohibited.
+
 Current stage: camera capture has been demonstrated and the 12 saved pilot photos
 have completed a [classification workflow experiment](MODEL_PILOT.md) in Edge Impulse.
 The pilot remains unsuitable for sorting. An independent

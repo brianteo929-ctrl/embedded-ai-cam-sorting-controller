@@ -128,10 +128,16 @@ lifetime and only the vision task invokes the model after initialization.
 The second run kept the same architecture and hyperparameters while correcting
 the empty-paper validation coverage with a predeclared balanced 8/4/0 split.
 Studio job **57015220** failed before any epochs with an internal worker
-authentication error (exit 1). Browser authentication still works. No second
-model/version, improved accuracy, or successful retraining is claimed. Retry
-only after Studio service recovery or vendor guidance. Do not retrain repeatedly
-against these 12 correlated images or invent a held-out test set.
+authentication error (exit 1). After successful feature regeneration, continuation
+job **57017254** completed with the same settings. The int8 candidate reached
+50% on four correlated validation samples but missed paper (recall 0/1), so it
+was archived without installing or flashing it. Host inference on the four
+downloaded validation vectors reproduces Studio's confusion matrix. Its weights
+have SHA-256 `0010c37438d2376fa2bf51ad70140cbce263491d0a0120ecd1f76977c3528dd8`;
+the installed artifact remains the separately pinned v1. This local experiment
+2 has no new Studio deployment version. See [metrics and hashes](reports/model_pilot_1168582_balanced.json).
+Do not retrain repeatedly against these 12 correlated images or invent a held-out
+test set. Further model improvement needs representative, independently grouped data.
 
 The v1 model still has only 25% internal validation accuracy and no organic or
 hazardous training examples. Known-vector success verifies execution; it cannot

@@ -1,5 +1,47 @@
 # Project status
 
+## Live evaluation prepared - 2026-12-03
+
+Added `tools\evaluate-device.cmd` and a USB observer for four phone-triggered,
+disarmed inference scenes: background, paper, paper cup (unknown), and paper plus
+cup. No new photos, network switching, firmware edits or flashing are required.
+The logger verifies the exact pilot and startup self-test, matches controller
+cycle transitions, records decision/bin/timing only after completion, and stops
+on resets, faults, unmatched results or timeouts. Confidence and predicted label
+remain null because current serial telemetry does not contain them. Raw serial
+output and credential-bearing lines are not saved.
+
+The interactive terminal was opened on COM3. Its deliberate normal-boot reset
+confirmed camera ready, the real pilot, a 991 ms known-vector test and unhomed,
+unarmed, unreferenced startup with simulated motors. It is awaiting operator
+scenes; successful startup is not a completed live evaluation. Reports remain
+ignored under `build/device-evaluation/`. See [the short procedure](DEVICE_EVALUATION.md).
+
+Baseline native and Python suites passed. Eight added observer tests cover
+identity/arming guards, log ordering, stale/duplicate/cancelled cycles, numeric
+timing, runtime failure, credential filtering, partial lines and bounded waits;
+all 58 Python tests pass. Replaying the previously recorded real boot also passes.
+Firmware and root sdkconfig checksums remain unchanged, so no ESP-IDF rebuild or
+reflash is needed for this host-only change.
+
+Studio successfully regenerated image features for the existing balanced 8/4/0
+split, with all four training classes. One continuation was started afterwards,
+retaining MobileNetV1 0.25, 96x96 grayscale, 20 epochs, learning rate 0.0005 and
+CPU training. This replaces neither the installed model nor its known limitations.
+
+Training job **57017254** then completed successfully. Int8 validation is **50%**
+on four correlated samples, with paper recall **0/1**; float32 is **25%**. Four
+downloaded validation feature vectors run through host LiteRT reference kernels
+and reproduce Studio's int8 confusion matrix exactly. The raw 300,848-byte
+candidate, metrics and vectors are archived under ignored
+`build/model-artifacts/ei1168582-pilot2-job57017254`, with checksums and per-class
+metrics in [the continuation report](reports/model_pilot_1168582_balanced.json).
+This is local experiment 2, not a new Studio deployment version. No generated
+SDK was used and the candidate was not installed or flashed. The previous cloud
+worker blocker is resolved; insufficient representative data and paper recall
+remain the model limitations. The displayed resource estimates were unchanged
+and no fresh profiling job was verified, so they are not new device measurements.
+
 ## Real TensorFlow Lite inference verified - 2026-12-03
 
 Reestablished baseline: `npm test`, incremental build/size/component analysis and

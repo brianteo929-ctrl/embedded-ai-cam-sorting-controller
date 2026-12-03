@@ -3,9 +3,44 @@
 **2026-12-03 continuation:** [raw TensorFlow Lite integration](TFLITE_INTEGRATION.md)
 uses the separately downloaded v1 model with an independent Apache-2.0 runtime.
 The generated SDK below stays unused. Host vectors and preprocessing comparison
-now pass; the ESP32 model build fits. A deterministic balanced split was prepared,
-but new Studio job 57015220 failed in the service's worker authentication before
-training. No v2 model exists. The remaining sections preserve the v1 experiment.
+now pass; the ESP32 model build fits. After worker failure 57015220, feature
+regeneration succeeded and continuation job **57017254** completed on the balanced
+8-training/4-validation split. This local experiment 2 is archived, not installed
+or assigned a new Studio deployment version. The board remains on v1.
+
+The continuation used the same 96x96 grayscale MobileNetV1 0.25 configuration,
+20 configured epochs, learning rate 0.0005, CPU, batch 32, dropout 0.1 and no
+augmentation. Int8 accuracy is **50%**, loss **1.1908144**; float32 accuracy is
+**25%**. These are four correlated views of the same objects, with no test set.
+
+| Int8 class | Precision | Recall | F1 | Validation support |
+|---|---:|---:|---:|---:|
+| background | 0 | 0 | 0 | 1 |
+| multiple_items | 0.3333 | 1 | 0.5 | 1 |
+| paper | 0 | 0 | 0 | 1 |
+| unknown | 1 | 1 | 1 | 1 |
+
+Background and paper were classified as multiple_items; the other two samples
+matched their labels. This result cannot establish reliable paper recognition,
+general unknown rejection or hazardous recall. Thresholds remain provisional.
+Four downloaded validation vectors run in host LiteRT reference kernels and
+reproduce the int8 confusion matrix. The raw model is 300,848 bytes; input
+quantization scale is 0.0022527643013745546, zero point -128. Its limited bright
+range remains a consequence of the small, dim calibration dataset. The Studio
+display still reports 350.3K flash, 101.8K RAM and 984 ms at 240 MHz; no fresh
+profiling job or actual-device execution of this candidate was verified.
+
+[The machine-readable continuation report](reports/model_pilot_1168582_balanced.json)
+pins source, split, configuration, raw model/metrics/vector checksums and results.
+Artifacts stay in ignored `build/model-artifacts/ei1168582-pilot2-job57017254`.
+Use Dashboard's raw int8 and validation-vector downloads to reproduce this
+candidate; do not overwrite the installed v1 manifest or component. No restricted
+SDK is used and no public redistribution license for the private model is asserted.
+Further training needs representative, independently grouped images; another
+hyperparameter run on these same 12 photos is not justified.
+
+The remaining sections preserve the original v1 experiment and its historical
+verification boundary; current device evidence is in [project status](PROJECT_STATUS.md).
 
 This experiment completed import, preprocessing, training and C++ export using
 the existing camera photos. It is not the completed three-destination waste

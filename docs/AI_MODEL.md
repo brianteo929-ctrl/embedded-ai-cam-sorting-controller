@@ -38,8 +38,12 @@ the full application's requirements.
 The v1 pilot used a 33% internal split. Explicit validation is now restored:
 8 training and 4 validation samples (two/one per class), zero test samples.
 The [predeclared split](reports/model_pilot_1168582_v2_split.json) fixes absent
-paper coverage, but continuation job 57015220 failed in Studio infrastructure
-before training. Thus the installed model remains v1, not a new trained version.
+paper coverage. Initial continuation job 57015220 failed in Studio infrastructure.
+After successful feature regeneration, job **57017254** completed: int8 accuracy
+50% on the four correlated validation views, with paper recall 0/1. The raw
+candidate and four validation vectors were archived and host-checked; its
+confusion matrix matches Studio. It is not approved or installed, and the board
+remains on v1. See [the continuation report](reports/model_pilot_1168582_balanced.json).
 Upload reviewed, independently grouped local splits into their corresponding
 Training, Validation or Test category, preserving object/session assignments.
 The [official uploader](https://docs.edgeimpulse.com/studio/projects/data-acquisition/dataset/uploader)

@@ -2,9 +2,13 @@
 
 ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Native ESP-IDF 6.0.2 + FreeRTOS; camera/JPEG preview, conservative three-category decisions, explicit state machine, and asynchronous RMT step generation.
 
-**Current status:** Camera capture and the disarmed inspection command are verified. A [raw TensorFlow Lite pilot](docs/TFLITE_INTEGRATION.md) now runs the separately downloaded model through Espressif's Apache-2.0 runtime, with arming prohibited. Its ESP32 build fits the existing partition. The restricted Edge Impulse C++ SDK remains unused. The [classification pilot](docs/MODEL_PILOT.md) trained on 12 original photos; its 25% correlated validation result is unsuitable for sorting. A second training job is blocked by a Studio worker authentication failure. Mock inference remains the default build. See [current evidence](docs/PROJECT_STATUS.md) for physical verification and remaining checks. This is a supervised open-loop prototype; the [portfolio concept](https://www.brianteo.dev/) describes the intended product.
+**Current status:** Camera capture and the disarmed inspection command are verified. A [raw TensorFlow Lite pilot](docs/TFLITE_INTEGRATION.md) now runs the separately downloaded model through Espressif's Apache-2.0 runtime, with arming prohibited. Its ESP32 build fits the existing partition. The restricted Edge Impulse C++ SDK remains unused. The [classification pilot](docs/MODEL_PILOT.md) trained on 12 original photos. The installed v1 has 25% correlated validation accuracy; a completed balanced-split continuation reached 50% on four views but missed paper and was not installed. Neither is suitable for sorting. Mock inference remains the default build. See [current evidence](docs/PROJECT_STATUS.md) for physical verification and remaining checks. This is a supervised open-loop prototype; the [portfolio concept](https://www.brianteo.dev/) describes the intended product.
 
 ## Build on this Windows machine
+
+For the next live model check, run `tools\evaluate-device.cmd` and follow the
+[four-scene USB evaluation](docs/DEVICE_EVALUATION.md). The laptop stays online;
+the phone requests disarmed classification and USB records each result.
 
 From Command Prompt in this repository:
 

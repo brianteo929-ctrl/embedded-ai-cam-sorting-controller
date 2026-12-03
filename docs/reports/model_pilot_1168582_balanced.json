@@ -1,0 +1,345 @@
+{
+  "project": 1168582,
+  "impulse": 1,
+  "training_job": 57017254,
+  "local_experiment": "balanced-pilot-2",
+  "deployment_version": null,
+  "installed": false,
+  "deployment_accepted": false,
+  "completed_date": "2026-12-03",
+  "dataset": {
+    "training": 8,
+    "validation": 4,
+    "test": 0,
+    "independent": false
+  },
+  "architecture": "MobileNetV1 0.25",
+  "input_shape": [
+    1,
+    96,
+    96,
+    1
+  ],
+  "input_quantization": [
+    0.0022527643013745546,
+    -128
+  ],
+  "output_shape": [
+    1,
+    4
+  ],
+  "output_quantization": [
+    0.00390625,
+    -128
+  ],
+  "labels": [
+    "background",
+    "multiple_items",
+    "paper",
+    "unknown"
+  ],
+  "operators": {
+    "CONV_2D": 3,
+    "DEPTHWISE_CONV_2D": 3,
+    "MEAN": 2,
+    "FULLY_CONNECTED": 4,
+    "SOFTMAX": 2
+  },
+  "configuration": {
+    "epochs": 20,
+    "learning_rate": 0.0005,
+    "batch_size": 32,
+    "dropout": 0.1,
+    "augmentation": false,
+    "processor": "CPU"
+  },
+  "source_url": "https://studio.edgeimpulse.com/studio/1168582/impulse/1/learning/keras-transfer-image/3",
+  "source": "Dashboard raw model; not extracted from restricted SDK",
+  "license_basis": "Personal prototype under active Developer Plan terms; no public model redistribution grant asserted.",
+  "artifacts": {
+    "model.tflite": {
+      "bytes": 300848,
+      "sha256": "0010c37438d2376fa2bf51ad70140cbce263491d0a0120ecd1f76977c3528dd8"
+    },
+    "studio_metrics.json": {
+      "bytes": 62509,
+      "sha256": "ff69cae5f63f761ed6cb57837adf7bbe5fb085731d8d036dba10d39a3c6cb0e6"
+    },
+    "X_validation.npy": {
+      "bytes": 147584,
+      "sha256": "6378097f453354ac1c58b522f53ca36d9b9a104ff6ee87492eefa2df8286b8e1"
+    },
+    "y_validation.npy": {
+      "bytes": 256,
+      "sha256": "dd9ba9573b0138cda41f3ea8f5870a87ab63b6f755b28fd387f81a7f87890394"
+    }
+  },
+  "metrics": {
+    "int8": {
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 1
+        },
+        "1": {
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "f1-score": 0.5,
+          "support": 1
+        },
+        "2": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 1
+        },
+        "3": {
+          "precision": 1,
+          "recall": 1,
+          "f1-score": 1,
+          "support": 1
+        },
+        "accuracy": 0.5,
+        "macro avg": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.375,
+          "support": 4
+        },
+        "weighted avg": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.375,
+          "support": 4
+        }
+      },
+      "roc_auc": 0.75,
+      "loss": 1.1908144227454671,
+      "support": 4,
+      "weighted_average": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.375
+      },
+      "class_names": [
+        "background",
+        "multiple_items",
+        "paper",
+        "unknown"
+      ]
+    },
+    "float32": {
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.5,
+          "recall": 1,
+          "f1-score": 0.6666666666666666,
+          "support": 1
+        },
+        "1": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 1
+        },
+        "2": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 1
+        },
+        "3": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 1
+        },
+        "accuracy": 0.25,
+        "macro avg": {
+          "precision": 0.125,
+          "recall": 0.25,
+          "f1-score": 0.16666666666666666,
+          "support": 4
+        },
+        "weighted avg": {
+          "precision": 0.125,
+          "recall": 0.25,
+          "f1-score": 0.16666666666666666,
+          "support": 4
+        }
+      },
+      "roc_auc": 0.4166666666666667,
+      "loss": 1.4053565693643892,
+      "support": 4,
+      "weighted_average": {
+        "precision": 0.125,
+        "recall": 0.25,
+        "f1-score": 0.16666666666666666
+      },
+      "class_names": [
+        "background",
+        "multiple_items",
+        "paper",
+        "unknown"
+      ]
+    }
+  },
+  "host_validation": {
+    "runtime": "ai-edge-litert 2.4.1 reference kernels",
+    "vectors": [
+      {
+        "expected": "unknown",
+        "int8_output": [
+          -105,
+          -47,
+          -66,
+          -38
+        ],
+        "probabilities": [
+          0.08984375,
+          0.31640625,
+          0.2421875,
+          0.3515625
+        ]
+      },
+      {
+        "expected": "background",
+        "int8_output": [
+          -52,
+          -27,
+          -99,
+          -77
+        ],
+        "probabilities": [
+          0.296875,
+          0.39453125,
+          0.11328125,
+          0.19921875
+        ]
+      },
+      {
+        "expected": "paper",
+        "int8_output": [
+          -63,
+          -23,
+          -69,
+          -101
+        ],
+        "probabilities": [
+          0.25390625,
+          0.41015625,
+          0.23046875,
+          0.10546875
+        ]
+      },
+      {
+        "expected": "multiple_items",
+        "int8_output": [
+          -74,
+          -37,
+          -94,
+          -51
+        ],
+        "probabilities": [
+          0.2109375,
+          0.35546875,
+          0.1328125,
+          0.30078125
+        ]
+      }
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "matches_studio": true
+  },
+  "resource_estimates": {
+    "raw_model_bytes": 300848,
+    "studio_display": {
+      "flash": "350.3K",
+      "ram": "101.8K",
+      "latency_ms": 984,
+      "target_mhz": 240
+    },
+    "fresh_profile_verified": false,
+    "device_measurement": null
+  },
+  "decision": "Retain installed v1 for integration evaluation. Candidate misses paper; four correlated validation images cannot validate sorting or thresholds."
+}
