@@ -10,9 +10,10 @@ decoding has not yet been verified. Do not change pins or sensor settings solely
 because of the earlier OV3640 probe mismatch before OV3660 detection.
 
 Serial confirms mock inference, simulated motors, unhomed/disarmed/unreferenced
-state, AP startup and HTTP listeners on 80/81. Network association, client HTTP
-and JPEG success are still pending user confirmation. All external wiring,
-drivers, motors, VMOT, buck and 12 V supply remain disconnected per the user.
+state, AP startup and HTTP listeners on 80/81. The user now reports phone access
+working after the fixed-password update; fresh JPEG success still needs explicit
+confirmation. All external wiring, drivers, motors, VMOT, buck and 12 V supply
+remain disconnected per the user.
 Do not proceed to the motor steps below during this camera-only stage.
 
 Next: connect a phone to `ESP32-CAM-MB` using the fixed development password

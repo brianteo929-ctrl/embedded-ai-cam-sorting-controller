@@ -1,5 +1,24 @@
 # Project status
 
+## Pretrained-model search checkpoint - 2026-12-02
+
+The user reported that phone access works after the fixed-password firmware.
+This is user-observed network/interface success; a fresh decoded `/capture`
+image has not yet been explicitly confirmed. No new hardware test was performed.
+
+Refreshed the existing three-model shortlist and the official pretrained catalog
+(MODEL_SELECTION.md). No reviewed waste-model artifact meets all deployment
+requirements. MobileNetV1 96x96 0.25 remains the recommended transfer-learning
+baseline, with exact export licensing and ESP32 resource measurements pending.
+WasteNet's pinned Git metadata confirms a 20,675,188-byte model; the public EI
+candidate reports a Raspberry Pi profile, and the Roboflow candidate does not
+establish downloadable MCU weights. No new dataset audit, weight download,
+second EI project, import or training occurred. Original labeled plate images
+and rejection examples remain the next required input; firmware stays on mock
+inference and simulated motors. This checkpoint changes documentation only.
+Native/metadata/model-tool regression, six dataset tests, 15 capture tests and
+documentation link checks pass. No ESP-IDF rebuild or flashing was needed.
+
 ## Fixed development Wi-Fi password checkpoint - 2026-12-01
 
 At the user's request, the AP `ESP32-CAM-MB` now uses the fixed development

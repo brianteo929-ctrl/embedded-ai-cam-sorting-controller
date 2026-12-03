@@ -2,7 +2,7 @@
 
 ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Native ESP-IDF 6.0.2 + FreeRTOS; camera/JPEG preview, conservative three-category decisions, explicit state machine, and asynchronous RMT step generation.
 
-**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. AP and HTTP server startup are reported by serial logs; client HTTP/JPEG verification and pilot collection still require the operator. No trained model or physical motor validation is present. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
+**Current status:** USB-only ESP32-CAM bring-up has verified flashing, PSRAM memory test, OV3660 initialization, mock inference, simulated motors and disarmed/unhomed startup. The user confirms phone access after the fixed-password update. Fresh JPEG verification and pilot collection still require the operator. No trained model or physical motor validation is present. This is a supervised open-loop prototype. The [portfolio concept](https://www.brianteo.dev/) describes the intended product; this repository's status and evidence are authoritative.
 
 ## Build on this Windows machine
 

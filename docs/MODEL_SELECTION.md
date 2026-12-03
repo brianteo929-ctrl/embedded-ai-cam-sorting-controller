@@ -1,5 +1,56 @@
 # Model selection and architecture decision
 
+## Search refresh - 2026-12-02
+
+Recommendation remains **Edge Impulse's pretrained MobileNetV1 96x96 0.25** as
+the transfer-learning starting point, not an already validated waste classifier.
+The [current official catalog](https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/transfer-learning-images)
+lists ImageNet pretraining, grayscale/RGB support, approximately 105.9K RAM and
+301.6K ROM. These are catalog estimates; the classification head, generated
+runtime, camera buffers and actual ESP32 build must be profiled together. The
+board currently runs at 160 MHz, unlike Studio's earlier 240 MHz target.
+The 0.1 variant (53.2K RAM / 101K ROM in the catalog) is the one smaller fallback
+if the baseline demonstrates a resource limitation; it is not another planned
+experiment without evidence. Verify the exact supplied weight/export license
+before adopting an artifact; the catalog does not establish its license or hash.
+
+The existing three waste-model candidates below were rechecked without adding
+another dataset audit or cloning a second EI project:
+
+- WasteNet's public Git tree at `8d793623ee43af5d4fd98b057163921e7060b693`
+  confirms `tflite/model.tflite` is **20,675,188 bytes** (19.72 MiB), over 39 times
+  the 512 KiB model limit. The pinned [license](https://github.com/KrisnaSantosa15/wastenet-garbage-classifier/blob/8d793623ee43af5d4fd98b057163921e7060b693/LICENSE)
+  is MIT; its [training script](https://github.com/KrisnaSantosa15/wastenet-garbage-classifier/blob/8d793623ee43af5d4fd98b057163921e7060b693/garbage-classification.py)
+  and [labels](https://github.com/KrisnaSantosa15/wastenet-garbage-classifier/blob/8d793623ee43af5d4fd98b057163921e7060b693/tflite/labels.txt)
+  are available. The broad biological/plastic/metal/trash meanings and absent
+  reject labels do not satisfy our visual taxonomy. No binary download is needed
+  to establish this size failure; microcontroller operators remain unverified.
+- EI 676802's public dashboard still reports BSD-3-Clause, ten classes, 82.5%
+  float32 validation / 75.9% float32 test accuracy, and **Raspberry Pi 5** as target.
+  The earlier detailed int8 profile below was observed on 2026-11-19; its
+  deployment/learning subpages could not be refreshed through the web reader.
+  Do not relabel those figures as current ESP32 measurements or an acquired export.
+- The Roboflow page still identifies a 52-label, multi-label classifier and
+  advertises a serverless prediction API. CC-BY-4.0 is stated for the dataset;
+  separately licensed downloadable MCU weights remain unverified. Hosted access
+  is not an ESP32 model artifact.
+
+A bounded search also screened out obvious mismatches before shortlisting:
+[1akin1/waste-classifier](https://github.com/1akin1/waste-classifier) explicitly
+reserves all rights, and [ESP32-CAM + STM32 waste classification](https://github.com/Dhouhaga/Edge-Waste-Classifier_ESP32-CAM_STM32_X-CUBE-AI)
+reports an approximately 630 KB model running on the STM32, with ESP32 used for
+capture. Neither displaces the three reviewed candidates. No weights were
+downloaded, used, imported or trained in this refresh.
+
+Next executable milestone: confirm a fresh `/capture` image, collect and review
+original plate images including rejection classes, then train the recommended
+backbone in existing project 1168582. Reusing pretrained features still requires
+our labeled examples and a held-out test set. Adaptation alone does not make an
+oversized network small or demonstrate reliable rejection. Physical actuation
+remains disabled until model and mechanism validation.
+
+## Original bounded review - 2026-11-19
+
 2026-11-19: bounded review of three reusable candidates. **None selected for
 deployment or used as a smoke-test model.** Public model descriptions and
 repository files are evidence of availability, not independently reproduced scores.
