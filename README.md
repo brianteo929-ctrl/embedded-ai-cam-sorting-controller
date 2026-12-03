@@ -37,6 +37,11 @@ Replace COMx with the actual port. Do not flash the obsolete root build output. 
 
 ## Operation
 
+For inference bring-up, use **Classify only - no motion** while unhomed/disarmed.
+It captures and evaluates one frame without arming or issuing a motor move.
+The current default backend still returns **mock** results. See
+[inference-only bring-up](docs/BRING_UP.md#inference-only-check).
+
 1. Read [wiring](docs/WIRING.md) and [bring-up](docs/BRING_UP.md). Keep VMOT disconnected for initial camera/UI checks.
 2. Join `ESP32-CAM-MB` with the fixed development password **`sorter1234`**. It remains the same after resets. Open `http://192.168.4.1/`. This shared bench password is public in the source; HTTP command tokens are still generated per boot.
 3. The initial state is UNHOMED. Arm, then Confirm zero only when both physical axes are at their reference marks (simulation requires the same workflow).

@@ -1,5 +1,60 @@
 # Project status
 
+## Disarmed inference command implemented and flashed - 2026-12-03
+
+Added **Classify only - no motion** (`inspect`) to the authenticated control
+route. It is admitted only while healthy, camera-ready, unhomed, unarmed,
+unreferenced and with no vision/motor work outstanding. Separate capture and
+inference states share the existing vision worker and deadlines, then return to
+unhomed for both accepted and rejected decisions. They never emit arm,
+reference, sort or return actions. Stop/fault invalidates the result; cycle guards
+discard late completions and recovery waits for outstanding vision work.
+Normal armed sorting remains available through its existing separate command.
+
+Status adds `inference_only` (last request mode) and `result_ready` (current result
+completed, not model acceptance). New requests, Stop and faults clear readiness;
+faults clear the selected bin. Startup now reports an empty decision instead of
+an uninitialized accept. The page closes its preview before inspection, disables
+the button for invalid/busy/offline states, and distinguishes mock inference.
+
+Baseline reestablished before edits: native suite, `tools\idf.cmd build size`
+and `tools\verify-hardware.cmd` passed; default firmware was **892,368 bytes**.
+After changes: all **11 native targets**, metadata/model-tool checks, **47 Python
+tests**, incremental ESP-IDF build/size/component analysis and hardware-profile
+compile pass. Actual control-loop tests use fake queues/motors in both compile
+modes and cover accepted/rejected inspection, guarded commands, Stop, capture and
+inference deadlines, errors, recovery, stale/duplicate completions and unchanged
+normal sorting. A local JavaScript harness verified the page's command body,
+token retention, preview closure, state gating and offline behavior. No browser
+or fake-SDK test is described as physical inference.
+
+New default firmware: **893,312 bytes** (+944), with **642,688 bytes / 41.84%**
+application space free. IRAM **93,635**, static DRAM **51,043** bytes, unchanged.
+No model sources, partition, root sdkconfig, motor settings or camera buffers
+changed. Root sdkconfig SHA-256 remains
+`c6ea3a17eefc9794ba4335b8ceebe572ba7f0559ab85196bc65626b69760692f`.
+
+The Windows CIM serial query returned no device, but pyserial identified
+**USB-SERIAL CH340 COM3, VID:PID 1a86:7523**. The default mock/simulated firmware
+was flashed successfully with all esptool hashes verified, identifying
+ESP32-D0WD-V3 rev 3.1. A single deliberate RTS reset and bounded 20-second serial
+observation confirmed 8 MB PSRAM (4 MB mapped), SRAM test OK, OV3660 initialization
+`ESP_OK`, mock inference, simulated motors, unhomed/unarmed/unreferenced startup,
+and HTTP listeners on 80/81. Two startup NO-SOI warnings remain; no brownout,
+watchdog or repeating boot was observed in that interval. Boot version metadata
+reports parent `251bde9` because the image was built before this source commit.
+Flashed application SHA-256:
+`b7dda1480d93dcc61d0760efad947d674dcf625b92570c27969c129aa8003898`.
+Logs are retained locally under ignored `build/inspection-*.log`.
+
+Phone verification of the new button is pending; the agent did not send an HTTP
+command or any motor command to the device. Follow
+[inference-only check](BRING_UP.md#inference-only-check), with no object-placement
+or framing loop. The real-model export-license conflict remains unresolved and
+the 12-image pilot is still unsuitable for sorting; no additional legal search,
+model training or generated-source installation is needed merely to test this
+new firmware command.
+
 ## Free Developer plan clarified - 2026-12-03
 
 The user confirms a free Edge Impulse account for personal, non-commercial use.

@@ -8,6 +8,43 @@ firmware and simulated motors until a verified model artifact is available;
 the later device procedures below are reference instructions, not a request to
 repeat completed camera checks.
 
+## Inference-only check
+
+The 2026-12-03 firmware adds **Classify only - no motion**. Default and hardware
+regression builds pass. The default image was flashed to the identified CH340
+on COM3 with hash verification; hardware-regression output was not flashed.
+Keep motors, drivers, VMOT and external power disconnected for this stage.
+
+After a normal boot:
+
+1. Join the board's AP and open `http://192.168.4.1/`. Check `inference=mock`,
+   `motors=simulated`, `camera_ready=true`, `state=unhomed`, `armed=false` and
+   `referenced=false`. Do not press Arm, Confirm zero or Capture and sort.
+2. Close other preview clients. Click **Classify only - no motion** once.
+   This button also closes its own preview. No object-placement or framing
+   approval loop is needed to test this command.
+3. The successful request returns to `unhomed` with `inference_only=true`,
+   `result_ready=true`, `vision_busy=false`, both arm/reference flags false,
+   and a new `cycle`. `capture_ms`, `inference_ms`, `decision`, `bin` and
+   `confidence` describe that result. Even `decision=accept` does not move.
+4. Mock mode uses the selected mock scenario, regardless of image contents.
+   This verifies the command/capture workflow, not recognition or accuracy.
+   A future licensed real-model build uses the same button and reports its
+   actual backend/model identity; do not describe a mock result as real inference.
+5. Stop, capture/inference timeout or model failure invalidates `result_ready`,
+   clears the selected bin and enters fault. Late results cannot overwrite it.
+   Clear fault is blocked until outstanding vision work returns. Diagnose a
+   reported failure before retrying; do not arm to bypass a disabled button.
+
+The command is `inspect` on the existing authenticated `/api/command` POST route;
+the page supplies its per-boot token. Mock builds also accept `inspect-SCENARIO`.
+`inference_only` describes the most recent request mode, and `result_ready`
+identifies a completed current result, not deployment approval. The same camera
+ownership, vision task, thresholds and cancellation guards serve both modes.
+The inspection states cannot emit arm, reference, sort or return actions.
+
+## Earlier board observations
+
 USB-only bring-up was observed on 2026-11-20 using CH340 on COM3 (this session's
 port, not a universal default). Flash writes verified automatically. The board
 reported ESP32-D0WD-V3 revision 3.1, 4 MB flash, 8 MB PSRAM with 4 MB mapped,

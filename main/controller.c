@@ -95,6 +95,8 @@ static void dispatch(sort_event_t event, mock_case_t scenario)
     esp_err_t err = ESP_OK;
     if (action & ACT_DISABLE) {
         ++status.cycle;
+        status.result_ready = false;
+        status.decision = (decision_t){.reason = DECISION_MODEL_ERROR};
         err = motor_stop();
         if (err != ESP_OK) status.healthy = false;
     }
@@ -102,6 +104,8 @@ static void dispatch(sort_event_t event, mock_case_t scenario)
     if (action & ACT_REFERENCE) err = motor_reference();
     if (action & ACT_CAPTURE) {
         vision_request_t request = {.cycle = ++status.cycle, .scenario = scenario};
+        status.inference_only = event == EV_INSPECT;
+        status.result_ready = false;
         status.decision = (decision_t){.reason = DECISION_EMPTY};
         status.capture_ms = status.inference_ms = 0;
         if (xQueueSend(vision_requests, &request, 0) == pdTRUE) {
@@ -153,6 +157,13 @@ static void process_command(control_command_t cmd)
     case CMD_TRIGGER:
         if (status.fsm.state != SORT_IDLE || status.vision_busy) return;
         event = EV_TRIGGER; break;
+    case CMD_INSPECT:
+        if (status.fsm.state != SORT_UNHOMED || status.fsm.armed || status.fsm.referenced ||
+            status.vision_busy || motor_busy()) return;
+        if (!status.healthy || !camera_service_ready()) {
+            status.command_result = "blocked_configuration_or_hardware"; return;
+        }
+        event = EV_INSPECT; break;
     case CMD_RECOVER:
         if (status.fsm.state != SORT_FAULT || status.vision_busy || motor_busy() || !status.healthy) return;
         event = EV_RECOVER; break;
@@ -161,41 +172,46 @@ static void process_command(control_command_t cmd)
     dispatch(event, cmd.scenario);
     status.command_result = status.fsm.state == SORT_FAULT ? "failed" : "accepted";
 }
+static void control_step(void)
+{
+    uint32_t notification = 0;
+    if (xTaskNotifyWait(0, UINT32_MAX, &notification, 0) == pdTRUE && notification) {
+        xQueueReset(commands);
+        dispatch(EV_STOP, MOCK_EMPTY);
+        ++status.command_count; status.command_result = "stopped";
+    }
+    dispatch(EV_TICK, MOCK_EMPTY);
+    vision_event_t event;
+    while (xQueueReceive(vision_events, &event, 0) == pdTRUE) {
+        if (!vision_event_current(event.cycle, status.cycle, outstanding_vision_cycle,
+                                  !event.captured, &status.vision_busy)) continue;
+        status.capture_ms = event.capture_ms;
+        if (event.captured) dispatch(EV_CAPTURED, MOCK_EMPTY);
+        else {
+            status.inference_ms = event.inference_ms; status.decision = event.decision;
+            status.result_ready = event.error == ESP_OK;
+            ESP_LOGI(TAG, "backend=%s reason=%s bin=%s capture_ms=%lu inference_ms=%lu", inference_backend(),
+                decision_name(event.decision.reason), bin_name(event.decision.bin),
+                (unsigned long)event.capture_ms, (unsigned long)event.inference_ms);
+            dispatch(event.error != ESP_OK ? EV_ERROR : event.decision.reason == DECISION_ACCEPT ? EV_ACCEPT : EV_REJECT, MOCK_EMPTY);
+        }
+    }
+    bool done = false;
+    esp_err_t err = motor_poll(now_ms(), &done);
+    if (err != ESP_OK) dispatch(EV_ERROR, MOCK_EMPTY);
+    else if (done) dispatch(EV_MOTION_DONE, MOCK_EMPTY);
+    control_command_t command;
+    if (xQueueReceive(commands, &command, 0) == pdTRUE) process_command(command);
+    motor_position(status.position);
+    status.control_stack = uxTaskGetStackHighWaterMark(NULL);
+    status.vision_stack = uxTaskGetStackHighWaterMark(vision_handle);
+    xSemaphoreTake(status_lock, portMAX_DELAY); published = status; xSemaphoreGive(status_lock);
+}
 static void control_task(void *arg)
 {
     (void)arg;
     for (;;) {
-        uint32_t notification = 0;
-        if (xTaskNotifyWait(0, UINT32_MAX, &notification, 0) == pdTRUE && notification) {
-            xQueueReset(commands);
-            dispatch(EV_STOP, MOCK_EMPTY);
-            ++status.command_count; status.command_result = "stopped";
-        }
-        dispatch(EV_TICK, MOCK_EMPTY);
-        vision_event_t event;
-        while (xQueueReceive(vision_events, &event, 0) == pdTRUE) {
-            if (!vision_event_current(event.cycle, status.cycle, outstanding_vision_cycle,
-                                      !event.captured, &status.vision_busy)) continue;
-            status.capture_ms = event.capture_ms;
-            if (event.captured) dispatch(EV_CAPTURED, MOCK_EMPTY);
-            else {
-                status.inference_ms = event.inference_ms; status.decision = event.decision;
-                ESP_LOGI(TAG, "backend=%s reason=%s bin=%s capture_ms=%lu inference_ms=%lu", inference_backend(),
-                    decision_name(event.decision.reason), bin_name(event.decision.bin),
-                    (unsigned long)event.capture_ms, (unsigned long)event.inference_ms);
-                dispatch(event.error != ESP_OK ? EV_ERROR : event.decision.reason == DECISION_ACCEPT ? EV_ACCEPT : EV_REJECT, MOCK_EMPTY);
-            }
-        }
-        bool done = false;
-        esp_err_t err = motor_poll(now_ms(), &done);
-        if (err != ESP_OK) dispatch(EV_ERROR, MOCK_EMPTY);
-        else if (done) dispatch(EV_MOTION_DONE, MOCK_EMPTY);
-        control_command_t command;
-        if (xQueueReceive(commands, &command, 0) == pdTRUE) process_command(command);
-        motor_position(status.position);
-        status.control_stack = uxTaskGetStackHighWaterMark(NULL);
-        status.vision_stack = uxTaskGetStackHighWaterMark(vision_handle);
-        xSemaphoreTake(status_lock, portMAX_DELAY); published = status; xSemaphoreGive(status_lock);
+        control_step();
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 }
@@ -218,6 +234,7 @@ esp_err_t controller_init(void)
         return ESP_ERR_INVALID_ARG;
     ESP_LOGI(TAG, "backend=%s model=%s", inference_backend(), inference_model_version());
     status.command_result = "none";
+    status.decision = (decision_t){.reason = DECISION_EMPTY};
     motor_ready = motor_init(&motion) == ESP_OK;
     status.healthy = motor_ready;
     commands = xQueueCreate(4, sizeof(control_command_t));
@@ -232,7 +249,7 @@ esp_err_t controller_init(void)
 }
 esp_err_t controller_submit(control_command_t command)
 {
-    if (!control_handle || (unsigned)command.kind > CMD_RECOVER || (unsigned)command.scenario >= MOCK_COUNT) return ESP_ERR_INVALID_ARG;
+    if (!control_handle || (unsigned)command.kind > CMD_INSPECT || (unsigned)command.scenario >= MOCK_COUNT) return ESP_ERR_INVALID_ARG;
     if (command.kind == CMD_STOP) return xTaskNotify(control_handle, 1, eSetBits) == pdPASS ? ESP_OK : ESP_FAIL;
     return xQueueSend(commands, &command, 0) == pdTRUE ? ESP_OK : ESP_ERR_TIMEOUT;
 }

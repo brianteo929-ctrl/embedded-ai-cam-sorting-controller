@@ -70,6 +70,12 @@ real-model physical arming. Missing/incompatible models fail configuration,
 compilation or initialization. SDK errors, invalid output, timeout, cancellation
 and stale results never choose a fallback bin. Simulation remains default.
 
+For camera/model bring-up, the independent `inspect` command runs while disarmed
+and returns to unhomed without motor actions, even for an accepted decision.
+It does not bypass model metadata validation or change sorting thresholds.
+See [inference-only bring-up](BRING_UP.md#inference-only-check) for status fields
+and the current mock-only device verification boundary.
+
 ## Validation and thresholds
 
 Use object/session-separated training, explicit validation and held-out test sets
@@ -92,7 +98,8 @@ count must be verified. Studio accuracy alone cannot authorize physical control.
 
 1. After dataset acceptance, train the baseline in MODEL_SELECTION.md in project
    1168582, preserving explicit validation/test splits. Visually reconcile labels
-   and counts after import. No upload bundle exists yet.
+   and counts after import. The existing 12-image pilot bundle exercises the
+   workflow only; it is not the deployment dataset.
 2. Profile on ESP32 and export the quantized **C++ library**, with EON optimization
    if its measured profile fits. Save under ignored `build/model-artifacts/`.
 3. Copy `config/model_manifest.example.json` to a release-specific manifest.

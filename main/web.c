@@ -53,15 +53,21 @@ static esp_err_t root(httpd_req_t *req)
         "<select id='scenario'><option>recyclable</option><option>organic</option><option>hazardous</option><option>empty</option>"
         "<option>low</option><option>unknown</option><option>multiple</option><option>conflict</option><option>error</option></select>"
         "<button onclick=trigger()>Capture and sort</button><button id='stop' onclick=cmd('stop')>STOP</button>"
-        "<button onclick=cmd('recover')>Clear fault</button><p id='reply'></p><pre id='status'>Loading...</pre>"
+        "<button onclick=cmd('recover')>Clear fault</button>"
+        "<p><button id='inspect' onclick=inspect() disabled>Classify only - no motion</button>Runs while disarmed. Mock mode reports simulated results.</p>"
+        "<p id='reply'></p><pre id='status'>Loading...</pre>"
         "<button onclick=preview()>Camera preview on/off</button><br><img id='camera' alt='Camera preview'>"
         "<script>let state;async function cmd(c){try{let r=await fetch('/api/command',{method:'POST',headers:{'X-Sorter-Token':'%s'},body:c});"
         "document.getElementById('reply').textContent=await r.text()}catch(e){document.getElementById('reply').textContent=String(e)}}"
         "function trigger(){cmd(state&&state.inference==='mock'?'trigger-'+document.getElementById('scenario').value:'trigger')}"
+        "function inspect(){document.getElementById('inspect').disabled=true;document.getElementById('camera').removeAttribute('src');"
+        "cmd(state&&state.inference==='mock'?'inspect-'+document.getElementById('scenario').value:'inspect')}"
         "function preview(){let i=document.getElementById('camera');if(i.hasAttribute('src'))i.removeAttribute('src');else i.src='http://'+location.hostname+':81/stream'}"
         "async function poll(){try{let r=await fetch('/api/status');state=await r.json();document.getElementById('status').textContent=JSON.stringify(state,null,2);"
         "document.getElementById('mode').textContent='Inference: '+state.inference+' | Motors: '+state.motors+' | Verification: OPEN LOOP';"
-        "document.getElementById('scenario').disabled=state.inference!=='mock'}catch(e){}setTimeout(poll,1000)}poll()</script></html>";
+        "document.getElementById('scenario').disabled=state.inference!=='mock';"
+        "document.getElementById('inspect').disabled=state.state!=='unhomed'||state.armed||state.referenced||state.vision_busy||!state.healthy||!state.camera_ready"
+        "}catch(e){document.getElementById('inspect').disabled=true}setTimeout(poll,1000)}poll()</script></html>";
     char body[4096];
     int n = snprintf(body, sizeof(body), page, token);
     if (n < 0 || (size_t)n >= sizeof(body)) return ESP_FAIL;
@@ -78,7 +84,7 @@ static esp_err_t get_status(httpd_req_t *req)
         "{\"state\":\"%s\",\"fault\":\"%s\",\"armed\":%s,\"referenced\":%s,\"healthy\":%s,"
         "\"inference\":\"%s\",\"model_version\":\"%s\",\"motors\":\"%s\",\"camera\":\"%s\",\"camera_ready\":%s,"
         "\"cycle\":%lu,\"decision\":\"%s\",\"bin\":\"%s\",\"confidence\":%.3f,\"position_estimate\":[%ld,%ld],"
-        "\"vision_busy\":%s,\"command_count\":%lu,\"command_result\":\"%s\",\"capture_ms\":%lu,\"inference_ms\":%lu,"
+        "\"vision_busy\":%s,\"inference_only\":%s,\"result_ready\":%s,\"command_count\":%lu,\"command_result\":\"%s\",\"capture_ms\":%lu,\"inference_ms\":%lu,"
         "\"internal_free\":%u,\"internal_largest\":%u,\"psram_free\":%u,\"control_stack_free\":%lu,\"vision_stack_free\":%lu}",
         fsm_state_name(s.fsm.state), fsm_fault_name(s.fsm.fault), s.fsm.armed ? "true" : "false",
         s.fsm.referenced ? "true" : "false", s.healthy ? "true" : "false", inference_backend(), inference_model_version(),
@@ -94,7 +100,8 @@ static esp_err_t get_status(httpd_req_t *req)
 #endif
         camera_service_ready() ? "true" : "false", (unsigned long)s.cycle,
         decision_name(s.decision.reason), bin_name(s.decision.bin), (double)s.decision.confidence,
-        (long)s.position[0], (long)s.position[1], s.vision_busy ? "true" : "false", (unsigned long)s.command_count,
+        (long)s.position[0], (long)s.position[1], s.vision_busy ? "true" : "false",
+        s.inference_only ? "true" : "false", s.result_ready ? "true" : "false", (unsigned long)s.command_count,
         s.command_result, (unsigned long)s.capture_ms, (unsigned long)s.inference_ms,
         (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
         (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
@@ -125,13 +132,14 @@ static esp_err_t command(httpd_req_t *req)
     else if (!strcmp(body, "stop")) cmd.kind = CMD_STOP;
     else if (!strcmp(body, "recover")) cmd.kind = CMD_RECOVER;
     else if (!strcmp(body, "trigger")) cmd.kind = CMD_TRIGGER;
+    else if (!strcmp(body, "inspect")) cmd.kind = CMD_INSPECT;
 #if CONFIG_SORTER_INFERENCE_MOCK
-    else if (!strncmp(body, "trigger-", 8)) {
+    else if (!strncmp(body, "trigger-", 8) || !strncmp(body, "inspect-", 8)) {
         static const char *cases[] = {"recyclable", "organic", "hazardous", "empty", "low", "unknown", "multiple", "conflict", "error"};
         unsigned i;
         for (i = 0; i < MOCK_COUNT; ++i) if (!strcmp(body + 8, cases[i])) break;
         if (i == MOCK_COUNT) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Unknown scenario.");
-        cmd.kind = CMD_TRIGGER; cmd.scenario = (mock_case_t)i;
+        cmd.kind = body[0] == 'i' ? CMD_INSPECT : CMD_TRIGGER; cmd.scenario = (mock_case_t)i;
     }
 #endif
     else return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Unknown command.");

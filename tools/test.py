@@ -11,7 +11,14 @@ out.mkdir(parents=True, exist_ok=True)
 cc = os.environ.get("CC") or shutil.which("gcc") or shutil.which("clang")
 if not cc:
     raise SystemExit("Install a native C compiler or set CC (not the Xtensa compiler).")
+controller_sources = [
+    "tests/test_controller.c", "components/fsm/fsm.c", "components/fsm/motion.c",
+    "components/fsm/image.c", "components/fsm/decision.c", "components/fsm/waste_labels.c",
+    "components/vision/inference_mock.c", "components/vision/inference_decision.c",
+]
 groups = {
+    "controller": (controller_sources, []),
+    "controller_simulation": (controller_sources, ["-DCONFIG_SORTER_MOTOR_HARDWARE=0"]),
     "vision_guard": (["tests/test_vision_guard.c", "components/fsm/fsm.c"], []),
     "classification": (["tests/test_classification.c", "components/fsm/decision.c", "components/fsm/waste_labels.c", "components/vision/inference_decision.c"], []),
     "core": (["tests/test_core.c", "components/fsm/fsm.c", "components/fsm/decision.c", "components/fsm/motion.c", "components/fsm/image.c"], []),

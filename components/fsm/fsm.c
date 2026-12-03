@@ -26,12 +26,14 @@ unsigned fsm_event(sorter_fsm_t *f, sort_event_t e, uint32_t now)
     if (!f) return ACT_NONE;
     if (e == EV_STOP) return fault(f, FAULT_STOP, now);
     if (e == EV_ERROR && f->state != SORT_FAULT) {
-        sort_fault_t reason = f->state == SORT_CAPTURE ? FAULT_CAPTURE : f->state == SORT_INFERENCE ? FAULT_INFERENCE :
+        sort_fault_t reason = (f->state == SORT_CAPTURE || f->state == SORT_INSPECT_CAPTURE) ? FAULT_CAPTURE :
+            (f->state == SORT_INFERENCE || f->state == SORT_INSPECT_INFERENCE) ? FAULT_INFERENCE :
             (f->state == SORT_ACTUATE || f->state == SORT_RESET) ? FAULT_MOTION : FAULT_IO;
         return fault(f, reason, now);
     }
     switch (f->state) {
     case SORT_UNHOMED:
+        if (e == EV_INSPECT && !f->armed && !f->referenced) { enter(f, SORT_INSPECT_CAPTURE, now); return ACT_CAPTURE; }
         if (e == EV_ARM && !f->armed) { f->armed = true; return ACT_ARM; }
         if (e == EV_HOME && f->armed) { f->referenced = true; enter(f, SORT_IDLE, now); return ACT_REFERENCE; }
         break;
@@ -39,12 +41,17 @@ unsigned fsm_event(sorter_fsm_t *f, sort_event_t e, uint32_t now)
         if (e == EV_TRIGGER && f->armed && f->referenced) { enter(f, SORT_CAPTURE, now); return ACT_CAPTURE; }
         break;
     case SORT_CAPTURE:
-        if (e == EV_CAPTURED) enter(f, SORT_INFERENCE, now);
+    case SORT_INSPECT_CAPTURE:
+        if (e == EV_CAPTURED) enter(f, f->state == SORT_CAPTURE ? SORT_INFERENCE : SORT_INSPECT_INFERENCE, now);
         else if (e == EV_TICK && now - f->entered_ms >= f->config.capture_ms) return fault(f, FAULT_CAPTURE, now);
         break;
     case SORT_INFERENCE:
         if (e == EV_ACCEPT) { enter(f, SORT_ACTUATE, now); return ACT_SORT; }
         else if (e == EV_REJECT) enter(f, SORT_IDLE, now);
+        else if (e == EV_TICK && now - f->entered_ms >= f->config.inference_ms) return fault(f, FAULT_INFERENCE, now);
+        break;
+    case SORT_INSPECT_INFERENCE:
+        if (e == EV_ACCEPT || e == EV_REJECT) enter(f, SORT_UNHOMED, now);
         else if (e == EV_TICK && now - f->entered_ms >= f->config.inference_ms) return fault(f, FAULT_INFERENCE, now);
         break;
     case SORT_ACTUATE:
@@ -63,8 +70,9 @@ unsigned fsm_event(sorter_fsm_t *f, sort_event_t e, uint32_t now)
 }
 const char *fsm_state_name(sort_state_t state)
 {
-    static const char *names[] = {"unhomed", "idle", "capture", "inference", "actuate", "verify_open_loop", "reset", "fault"};
-    return (unsigned)state < 8 ? names[state] : "invalid";
+    static const char *names[] = {"unhomed", "idle", "capture", "inference", "actuate", "verify_open_loop", "reset", "fault",
+        "inspect_capture", "inspect_inference"};
+    return (unsigned)state < sizeof(names) / sizeof(names[0]) ? names[state] : "invalid";
 }
 const char *fsm_fault_name(sort_fault_t reason)
 {
