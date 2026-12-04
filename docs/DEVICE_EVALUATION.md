@@ -1,5 +1,30 @@
 # Disarmed on-device inference checks
 
+## Live telemetry result - 2026-12-04
+
+The requested paper scene completed on firmware `7a57e22`. The
+[saved report](reports/live_telemetry_20261204.json) records:
+
+| Measurement | Observed value |
+|---|---:|
+| Predicted label | multiple_items |
+| Confidence | 0.710938 (71.09%); no tied top score |
+| Decision / bin | unknown_label / none |
+| Model Invoke | 924 ms |
+| Adapter inference, including quantization and logging | 953 ms |
+| Capture/resize | 248 ms |
+| Capture + inference subtotal | 1,201 ms |
+| Arena used / reserved | 98,636 / 196,608 bytes |
+| Internal free / largest block / lifetime minimum free | 131,831 / 47,104 / 122,083 bytes |
+| PSRAM free / lifetime minimum free | 3,717,292 / 3,717,292 bytes |
+
+The controller returned to unhomed without a fault; arming remains prohibited
+and motors simulated. Real camera inference is demonstrated, but the model
+failed to recognize the operator-labelled paper scene. `multiple_items` is a
+reject class, so `unknown_label` correctly selected no bin. This single example
+does not estimate accuracy; no paired image was saved to independently audit the
+scene. The integration milestone is complete; no unchanged repeat is requested.
+
 ## Prediction and memory telemetry
 
 The current firmware reports raw predicted label, probability and tied-top flag

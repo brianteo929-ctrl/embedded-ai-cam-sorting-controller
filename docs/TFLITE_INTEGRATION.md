@@ -8,7 +8,10 @@ unvalidated and no physical motor actuation is enabled.
 The telemetry update records an actual on-device saved paper input as
 `multiple_items` at 0.410156 confidence, 992 ms Invoke, with 98,636 bytes of arena
 used. See [the new measured report](reports/tflite_telemetry_20261203.json).
-The model remains unchanged; a fresh camera telemetry run requires the operator.
+The model remains unchanged. The [2026-12-04 live camera check](reports/live_telemetry_20261204.json)
+also completed: operator-labelled paper predicted `multiple_items` at 0.710938,
+924 ms Invoke, no bin selected. Camera inference is verified; paper recognition
+failed and actuation remains prohibited.
 
 This backend runs the existing project 1168582 deployment-v1 classification model
 with an independently obtained runtime. It is an inference demonstration, not

@@ -1,5 +1,25 @@
 # Project status
 
+## Live prediction and memory recorded - 2026-12-04
+
+The single live paper check completed on unchanged firmware `7a57e22`. Prediction
+was **multiple_items**, confidence **0.710938**, with no tied top score. Firmware
+rejected it (`unknown_label`, bin `none`) and returned to unhomed without a fault.
+This verifies camera-to-model execution and guarded rejection; it failed the
+operator-labelled paper recognition check. There is no paired saved-image audit
+or accuracy claim. Arming remains prohibited and motors simulated.
+
+Measured Invoke: **924 ms**; adapter inference: **953 ms**; capture/resize:
+**248 ms**; pipeline subtotal: **1,201 ms**, excluding phone/network response.
+Arena used/reserved: **98,636 / 196,608 bytes**. After Invoke, free internal RAM:
+**131,831 bytes**, largest block **47,104**, lifetime minimum free **122,083**;
+free PSRAM **3,717,292 bytes**. These are snapshots, not isolated peak usage.
+
+[Live report](reports/live_telemetry_20261204.json) retains the observed values
+and provenance. The reduced integration proof of concept is complete; no new
+dataset, training, firmware change or repeat capture is needed for this milestone.
+Model recognition quality remains unresolved. Keep actuation disabled.
+
 ## Reduced proof-of-concept scope: device telemetry - 2026-12-03
 
 Resumed with the existing 12-image, four-class raw model and Apache-2.0

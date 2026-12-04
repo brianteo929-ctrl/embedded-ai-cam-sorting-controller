@@ -1,0 +1,71 @@
+{
+  "started_at_utc": "2026-12-04T05:23:55.153830+00:00",
+  "port": "COM3",
+  "status": "complete",
+  "observations": [
+    {
+      "cycle": 1,
+      "decision": "unknown_label",
+      "bin": "none",
+      "capture_ms": 248,
+      "inference_ms": 953,
+      "confidence": 0.710938,
+      "predicted_label": "multiple_items",
+      "source": "USB firmware log",
+      "completion_state": "unhomed",
+      "score_tied": false,
+      "invoke_ms": 924,
+      "memory": {
+        "arena_used": 98636,
+        "arena_reserved": 196608,
+        "internal_free": 131831,
+        "internal_largest": 47104,
+        "internal_min": 122083,
+        "psram_free": 3717292,
+        "psram_min": 3717292
+      },
+      "expected_scene": "paper",
+      "observed_at_utc": "2026-12-04T08:30:56.351855+00:00",
+      "decision_matches_scene_policy": false
+    }
+  ],
+  "accuracy_claim": null,
+  "limitation": "Known-input test and optional operator-labelled pilot scenes; no accuracy estimate. Memory is measured after Invoke; minimum free counters cover lifetime since boot, not an isolated inference peak.",
+  "boot": {
+    "camera_ready": true,
+    "self_test_ms": 992,
+    "known_vector": {
+      "predicted_label": "multiple_items",
+      "confidence": 0.410156,
+      "score_tied": false,
+      "invoke_ms": 992,
+      "memory": {
+        "arena_used": 98636,
+        "arena_reserved": 196608,
+        "internal_free": 217639,
+        "internal_largest": 122880,
+        "internal_min": 217639,
+        "psram_free": 3978720,
+        "psram_min": 3978720
+      }
+    },
+    "backend": "tflite_classification_pilot",
+    "model": "1168582/1/raw-tflite/45ae5ffcdab4",
+    "state": "unhomed",
+    "armed": false,
+    "referenced": false,
+    "motors": "simulated",
+    "after_startup_memory": {
+      "internal_free": 128007,
+      "psram_free": 3717292
+    }
+  },
+  "current_scene": null,
+  "recorded_local_date": "2026-12-04",
+  "source_report_sha256": "7767c430fe8144e14f4bd99272cc67345721c4cc355850fc46998f3fd08267fa",
+  "input_kind": "Fresh camera frame; scene labelled paper by the operator, without a paired saved-image audit",
+  "firmware_commit": "7a57e224475a87d8c09bc06a3bc12bc04a5fe237",
+  "model_sha256": "45ae5ffcdab4321eb740c917bd1256adf53bcdab55dce95c25b18e0517e051ed",
+  "live_telemetry_verified": true,
+  "pipeline_subtotal_ms": 1201
+}
