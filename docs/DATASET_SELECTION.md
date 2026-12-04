@@ -1,6 +1,63 @@
 # Dataset selection
 
-## Three-category request: bounded rescreen - 2026-12-04
+## New sources reviewed in requested order - 2026-12-04
+
+Continued from `dbb19c7`. This review supersedes the previous next-action request
+for a Roboflow license. None of the old rejected sources was downloaded again.
+Public ZIP byte ranges allowed inspection of archive listings and **48 images
+(11,081,818 extracted bytes)** without downloading the complete 284 MB / 1.22 GB
+archives. No images were accepted or uploaded to Edge Impulse.
+
+| Order / source | Actual evidence | Decision |
+|---|---|---|
+| 1. [Mayank14 WasteSnap](https://huggingface.co/datasets/Mayank14/Multi-Class-Waste-Image-Classification-Dataset), revision `15d819546ba7d849807eaea1c3b85ff7680b527f` | Declared CC BY 2.5. ZIP contains 770 images in nine folders; no provenance files. Reviewed four deterministic samples per class (36 total). Samples include Alamy/Shutterstock watermarks, third-party infographics, hazardous-warning graphics, barrels, landscapes and multi-item piles. Two organic samples visibly repeat a compost scene. | Not accepted. The card's license does not resolve the observed third-party image provenance. Folder labels also do not establish suitable single-item classification targets. |
+| 2. [Mendeley waste classification v1](https://data.mendeley.com/datasets/n3gtgm9jxj/1) | Declared CC BY 4.0; published 13,966 organic + 11,111 recyclable images. It restructures the techsash dataset, whose [original author](https://github.com/techSash/Waste-classification) describes web scraping. No image-specific source grants identified. | Not accepted; no image download. Independently lacks hazardous and explicit rejection classes. |
+| 3. [Mendeley MWCD v1](https://data.mendeley.com/datasets/x863v66fv3/1) | Declared CC BY 4.0. Inspected all 35,168 ZIP filenames and 12 battery samples. All 1,727 battery files originate from `garbage_12` (954) or `gd` (773) prefixes. No permission/object-group/split manifest is included. | Not accepted. Neither hazardous subset has sufficient upstream permission evidence under the requested provenance requirement. No subsets from this merged source were used. |
+
+For MWCD, the [Garbage Classification author](https://www.kaggle.com/datasets/mostafaabla/garbage-classification)
+distinguishes the database license from image copyright retained by original
+authors and describes web scraping. [GD declares MIT](https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2),
+but its [author paper](https://arxiv.org/html/2602.10500v1) describes a mixture of
+original/mobile, community and scraped images. Neither the merged archive nor
+inspected public metadata identifies which battery files are original or otherwise
+permission-cleared. An overall license declaration does not resolve that specific
+gap. These findings are not a claim of infringement.
+
+The 12 battery samples include individual cells, multi-battery arrangements,
+phone/laptop packs and automotive batteries; several are unsuitable for a small
+single-item plate without curation. ZIP size/CRC32 screening flags **2,463 candidate
+duplicate groups involving 4,955 files** in MWCD, including pairs across source
+prefixes. These are candidates, not SHA-confirmed duplicates, independent-object
+counts or proven cross-split leakage. The archive contains no supplied split;
+proper object groups would have to be established before splitting. No full image
+quality or near-duplicate audit was justified after the permission blocker.
+
+The [machine-readable review](reports/new_sources_20261204.json) records class and
+source-prefix counts, sample filenames/SHA-256/dimensions, source links and exact
+acceptance status. Sample decoding and ZIP CRC checks passed. Publisher archive
+hashes are recorded separately from locally verified sample hashes: whole-archive
+checksums were **not** verified because whole archives were not downloaded.
+Images and inspection sheets remain ignored under
+`build/new-source-screen-20261204/`; no dataset images are committed.
+
+**Stop before import/training:** accepted counts for recyclable, organic, hazardous
+and rejection coverage remain zero. The smallest next evidence is an upstream
+GD/MWCD curator manifest identifying original or explicitly permission-cleared
+battery images, their applicable license, source version and physical-object or
+session groups. A generic repeat of the merged CC BY declaration is insufficient.
+If that resolves hazardous coverage, curate and review eligible other-category
+and rejection examples before making independent train/validation/test splits.
+No manual photographs or individual uploads from the user are requested.
+
+The eventual output contract remains exactly `recyclable`, `organic`, `hazardous`
+plus rejection. No label mapping or confidence threshold was approved here.
+No training, model replacement, firmware change or flash occurred. The existing
+independent TFLite Micro path and actuation prohibition remain intact. Any future
+candidate must replace the old weights, preserve the **1,536,000-byte** application
+partition and pass size/arena checks; new accuracy, recall and device timing are
+unavailable until a qualified model exists and is evaluated.
+
+## Previous three-category bounded rescreen - 2026-12-04
 
 The new request permits public-data training again, but requires verified image
 rights and physical-object-independent splits. Existing rejected audits were

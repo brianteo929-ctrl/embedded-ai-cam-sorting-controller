@@ -1,6 +1,30 @@
 # Project status
 
-## Three-category training: data acceptance blocked - 2026-12-04
+## New dataset candidates: hazardous provenance unresolved - 2026-12-04
+
+Reviewed the three newly requested sources in order, starting from `dbb19c7`.
+Downloaded only ZIP metadata and 48 sample images through public byte ranges;
+no complete archive or previously rejected Roboflow dataset was downloaded.
+Mayank's 770-image archive contains stock-watermarked and mismatched scene/graphic
+samples with unresolved source grants. Mendeley's organic/recyclable v1 derives
+from web-scraped imagery and lacks hazardous coverage. MWCD's 1,727 battery files
+all come from `garbage_12` or `gd`; source declarations do not identify which
+images have the necessary upstream permission. Its size/CRC32 scan also flags
+2,463 possible duplicate groups, not verified object or leakage counts.
+
+See [ordered decisions and next evidence](DATASET_SELECTION.md) and
+[sample hashes/counts](reports/new_sources_20261204.json). No new training images
+accepted, Studio import, experiment, firmware edit, SDK change or flash. Motor
+actuation remains prohibited. The existing pilot and 1,536,000-byte application
+partition are unchanged; previous measurements below are not a new-model result.
+
+Next evidence: a curator manifest of original/permission-cleared battery filenames,
+license, exact source version and object/session groups; then audit eligible
+other-category and rejection coverage. No manual user photos requested. Review
+record validation and `git diff --check` are sufficient for this documentation-only
+milestone; no repeated ESP-IDF build or hardware test is needed.
+
+## Previous three-category screen: data acceptance blocked - 2026-12-04
 
 Reused both completed Roboflow audits and the Edge Impulse model evaluations.
 Checked the newly requested sources and official TACO annotation metadata;

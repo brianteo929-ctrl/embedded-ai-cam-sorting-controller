@@ -1,0 +1,755 @@
+{
+  "accepted_splits": {
+    "test": 0,
+    "training": 0,
+    "validation": 0
+  },
+  "accepted_training_images": {
+    "background": 0,
+    "hazardous": 0,
+    "multiple_items": 0,
+    "organic": 0,
+    "recyclable": 0,
+    "unknown": 0
+  },
+  "baseline_commit": "dbb19c7d6604d3bff6aa2413a351edd85e55fb16",
+  "firmware_unchanged": true,
+  "local_evidence": {
+    "decoded_image_bytes": 11081818,
+    "directory": "build/new-source-screen-20261204",
+    "downloaded_images": 48,
+    "git_ignored": true,
+    "sha256": {
+      "gd_kaggle_metadata.json": "f066791fcbbe5f0f53dbacfd34811db605d593835d25b7d3561d1cf77d4662b1",
+      "mayank_README.md": "090045ee0a74b2264e39d58c28e1e66fef5de8fd84e2795cf413edf49135fae7",
+      "mayank_entries.json": "68219c9a938ae81cce5ad5cf83f69d828505ab7b189c9d24f1e93e67b3c0da5f",
+      "mayank_repo.json": "42ccb22bd4243fffc76e3d85ed940f92f05691ac075b88186147cf1adfe0b034",
+      "mayank_sample_index.json": "91104aa4c28c5c27c910def780af6a8a45cef03f71d788d0b3c059786a507fe9",
+      "mwcd_entries.json": "99ad6859625ff0bc9b54dcd06f5cb6ba938d032c5f6c1282afd4ecdb209d9514",
+      "mwcd_sample_index.json": "3e8f8237cdee2cd71acce8b27a68ab04d802e30b809626f8149e6648b1980bd6"
+    }
+  },
+  "motor_actuation_disabled": true,
+  "new_accuracy": null,
+  "new_arena_measurement": null,
+  "new_device_latency": null,
+  "new_edge_impulse_imports": 0,
+  "new_firmware_size": null,
+  "new_model_deployed": false,
+  "new_per_class_recall": null,
+  "new_training_experiments": 0,
+  "next_required_evidence": "An upstream author/curator manifest identifying original or explicitly permission-cleared battery images, their applicable license, source version and physical-object/session groups. Then re-audit the eligible subset and other classes/reject coverage before training. No manual user photos requested.",
+  "partition_unchanged": true,
+  "sampling": {
+    "full_near_duplicate_audit_performed": false,
+    "mayank_images_per_class": 4,
+    "method": "Public HTTP byte ranges for ZIP central directories and selected entries; no full archive downloaded. Extracted sample lengths, CRC32, SHA-256 and image decoding checked.",
+    "mwcd_images_per_battery_source_prefix": 6,
+    "object_independent_splits_verified": false,
+    "seed": 1168582,
+    "whole_archive_sha256_locally_verified": false
+  },
+  "scope": "Ordered review of three new sources; ZIP metadata and stratified samples only, not a full dataset audit.",
+  "screened_on": "2026-12-04",
+  "sources": [
+    {
+      "archive": "WasteSnap_Dataset.zip",
+      "archive_bytes": 283926717,
+      "class_counts": {
+        "Electronic waste": 100,
+        "General waste": 52,
+        "Glass waste": 100,
+        "Hazardous waste": 80,
+        "Medicinal waste": 75,
+        "Metal waste": 96,
+        "Organic waste": 93,
+        "Paper and cardboard waste": 87,
+        "Plastic waste": 87
+      },
+      "decision": "not_accepted",
+      "declared_license": "CC-BY-2.5",
+      "duplicate_candidates": {
+        "candidate_groups": 1,
+        "candidate_images": 2,
+        "examples": [
+          [
+            "WasteSnap_Dataset/Hazardous waste/Image_79.png",
+            "WasteSnap_Dataset/Medicinal waste/Image_47.png"
+          ]
+        ],
+        "method": "ZIP uncompressed size plus CRC32; candidates only, not verified duplicate-object counts"
+      },
+      "images": 770,
+      "name": "Mayank14 Multi-Class Waste Image Classification Dataset",
+      "order": 1,
+      "provenance_files_in_archive": 0,
+      "publisher_archive_sha256": "4aa65294c28854aae027e2490fb4711dbbd729fa80f0632b8217b97d9c264f73",
+      "reasons": [
+        "No upstream image grants or authorship records supplied in the inspected card/archive.",
+        "Samples include Alamy/Shutterstock watermarks and third-party infographics. This is unresolved provenance, not a legal infringement finding.",
+        "Hazardous samples include warning signs and barrels; broad class folders do not establish single-item waste labels.",
+        "Landscapes, collages and multi-object piles are common in the sample; original-object groups and held-out splits are absent."
+      ],
+      "revision": "15d819546ba7d849807eaea1c3b85ff7680b527f",
+      "sample_count": 36,
+      "samples": [
+        {
+          "approved": false,
+          "dimensions": [
+            992,
+            661
+          ],
+          "name": "WasteSnap_Dataset/Electronic waste/Image_22.jpg",
+          "sha256": "522506ef8ae3db5fd135d955a81376a2a450748e07baff68cd60f1e2da0c8f60",
+          "size": 125733
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1755,
+            1241
+          ],
+          "name": "WasteSnap_Dataset/Electronic waste/Image_19.jpg",
+          "sha256": "cfc49cd453617add9b2e3ac633682ab4a28094b1bf9511c0280789483baf7e82",
+          "size": 279608
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1400,
+            933
+          ],
+          "name": "WasteSnap_Dataset/Electronic waste/Image_75.jpeg",
+          "sha256": "796d0a812a4ae34a560bfe4b26c52dc4b7d0c4e030744223c975afbb1d424039",
+          "size": 531864
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            720,
+            400
+          ],
+          "name": "WasteSnap_Dataset/Electronic waste/Image_36.jpg",
+          "sha256": "19d0fc809d3a5db3afd6dfc69a0c6772c53e1c849615df2608f7d813ba58b48b",
+          "size": 51669
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2048,
+            1536
+          ],
+          "name": "WasteSnap_Dataset/General waste/Image_20.jpg",
+          "sha256": "2dc511f10ae66a31eb939d2ab9f0bb84bff82990372557d842dae530e499cabb",
+          "size": 114302
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2000,
+            821
+          ],
+          "name": "WasteSnap_Dataset/General waste/Image_3.jpg",
+          "sha256": "b332a3429c73ff0f8006fcdd13a9c6ab4cb0f2b905a9d9c98478781f05b56ef8",
+          "size": 229632
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1000,
+            692
+          ],
+          "name": "WasteSnap_Dataset/General waste/Image_57.jpg",
+          "sha256": "feb4c2acbca1fa987155b3d961f2fb0fd0e6488ca361d6ca3f2b637cbf045781",
+          "size": 505686
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1992,
+            1082
+          ],
+          "name": "WasteSnap_Dataset/General waste/Image_77.jpg",
+          "sha256": "8e309b96f2822972964e845031000d9e8d40ca833a49e684eda5d82755c582be",
+          "size": 568025
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1300,
+            956
+          ],
+          "name": "WasteSnap_Dataset/Glass waste/Image_48.jpg",
+          "sha256": "f4d82cadb2df8c036557f9c14c4568677b17f4ee62ffdf6c14af7d25ad4118b4",
+          "size": 413759
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1300,
+            956
+          ],
+          "name": "WasteSnap_Dataset/Glass waste/Image_93.jpg",
+          "sha256": "60c9309f4a9ec1e0b65686b4184dd0cc48a922422ae161a9ff64dad4cd260d0b",
+          "size": 363131
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            512,
+            384
+          ],
+          "name": "WasteSnap_Dataset/Glass waste/Image_16.jpg",
+          "sha256": "084511aff76ddb2668538ed7a25fe803d53e625cd3734f5a5656e00a76fb7a92",
+          "size": 8296
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            838,
+            557
+          ],
+          "name": "WasteSnap_Dataset/Glass waste/Image_79.jpg",
+          "sha256": "2d8e0b993e96fd0f328c0fedc635ab30933e95042755b485aa4d58cf13fd6202",
+          "size": 125793
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            800,
+            579
+          ],
+          "name": "WasteSnap_Dataset/Hazardous waste/Image_6.png",
+          "sha256": "32163b2530c5a30fb496ebb74947f849e971b506ef52810c0f36b50d56077b67",
+          "size": 69076
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1024,
+            640
+          ],
+          "name": "WasteSnap_Dataset/Hazardous waste/Image_83.jpg",
+          "sha256": "52dbc825e22293a3304ec190f521625b4d402837b47f2f30f2e04c855f611e18",
+          "size": 165180
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            400,
+            400
+          ],
+          "name": "WasteSnap_Dataset/Hazardous waste/Image_4.png",
+          "sha256": "091fe00cf8b4802cd90c07ce54a57650c9a49bd3933b3fd41dc5412ca642ac7e",
+          "size": 20489
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2560,
+            1707
+          ],
+          "name": "WasteSnap_Dataset/Hazardous waste/Image_92.jpeg",
+          "sha256": "9f8ae4cceaf258a5606cd9c9628a9216e35d9b38ba1a3f1a3b7ee2d180491320",
+          "size": 442508
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1300,
+            957
+          ],
+          "name": "WasteSnap_Dataset/Medicinal waste/Image_42.jpg",
+          "sha256": "0f8af802263226b80133ad925e1cefbe6c999c03cf40d802cc5697a4a0142afd",
+          "size": 53332
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "name": "WasteSnap_Dataset/Medicinal waste/Image_64.jpg",
+          "sha256": "61568fbc9a73fbaef31d08f80f5db32c1191a3eec9bb80fee80ff3ec3893f556",
+          "size": 143387
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1120,
+            1120
+          ],
+          "name": "WasteSnap_Dataset/Medicinal waste/Image_2.jpg",
+          "sha256": "7a3a287a85225f5f65c42dc6f54fe46070b9a6f5b13fefea61e2272abc68211b",
+          "size": 141075
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1280,
+            670
+          ],
+          "name": "WasteSnap_Dataset/Medicinal waste/Image_47.png",
+          "sha256": "87ca558d17942b605f48067a071c8ea45dd54c6266aff1abe14b91d99dabfa75",
+          "size": 518380
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1536,
+            864
+          ],
+          "name": "WasteSnap_Dataset/Metal waste/Image_40.png",
+          "sha256": "7045cb849be16ac08a0d51410b5c741bcd7d80f4f92c000524d88728b7dd5606",
+          "size": 2067837
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1024,
+            640
+          ],
+          "name": "WasteSnap_Dataset/Metal waste/Image_84.jpg",
+          "sha256": "2e3f04b2063b3b016757725661eb31495195ca83e1860a8a8bad36445ea8625c",
+          "size": 198479
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            626,
+            417
+          ],
+          "name": "WasteSnap_Dataset/Metal waste/Image_2.jpg",
+          "sha256": "e9fe696e143b373ab58ff31aea36c5aa055eac925f017128e46ae4682b800497",
+          "size": 86124
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            626,
+            417
+          ],
+          "name": "WasteSnap_Dataset/Metal waste/Image_53.jpg",
+          "sha256": "f10f04493e6eff3f843561cf35d4000a6201bc7fe55b7cb6719cfcc4008c19ce",
+          "size": 140805
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            626,
+            417
+          ],
+          "name": "WasteSnap_Dataset/Organic waste/Image_47.jpg",
+          "sha256": "949f10997e01b1f9e27977010e63f32db2fb41b61e41b6a7754a722c379c566c",
+          "size": 121483
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            606,
+            900
+          ],
+          "name": "WasteSnap_Dataset/Organic waste/Image_18.jpg",
+          "sha256": "a947261571ec02a207100e8d52a144bce6b6d187090bf77fe4deb0b5d450e876",
+          "size": 113031
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            740,
+            493
+          ],
+          "name": "WasteSnap_Dataset/Organic waste/Image_45.jpg",
+          "sha256": "b6fee72acf15e248a2a61932bd2c9d351af77cca2009f0818a1a2223716fcb6a",
+          "size": 124214
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1300,
+            956
+          ],
+          "name": "WasteSnap_Dataset/Organic waste/Image_36.jpg",
+          "sha256": "abf2f37b6e03a13a517e6dea6bed753e6546affaa2f97d1b837214cab156db1f",
+          "size": 339135
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1300,
+            956
+          ],
+          "name": "WasteSnap_Dataset/Paper and cardboard waste/Image_97.jpg",
+          "sha256": "b3a0937bf384a705d0c0b29681baf4025ec82b58b30f8ac90ed851f0c3cc9287",
+          "size": 222329
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1500,
+            1101
+          ],
+          "name": "WasteSnap_Dataset/Paper and cardboard waste/Image_78.jpg",
+          "sha256": "28404ef2fcf8ef31b6edec0909c5497c3e38c30feeabbaed2ba26416bf9e6f48",
+          "size": 464045
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2000,
+            1000
+          ],
+          "name": "WasteSnap_Dataset/Paper and cardboard waste/Image_21.jpg",
+          "sha256": "1aa10927c9664f0caa9032923c91ce3464bc740f858df512c3b5a7ec9de1cd81",
+          "size": 174033
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            626,
+            417
+          ],
+          "name": "WasteSnap_Dataset/Paper and cardboard waste/Image_52.jpg",
+          "sha256": "d13a3c8432e5923d61efaa0ed4e35c317bd798927fa4ba9e99b734dd09f58b79",
+          "size": 95052
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            800,
+            450
+          ],
+          "name": "WasteSnap_Dataset/Plastic waste/Image_26.jpg",
+          "sha256": "8b7a14b797c83c6c8990fcbd11e020345e621269f68bda68081afbd662701a5c",
+          "size": 57246
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2000,
+            1121
+          ],
+          "name": "WasteSnap_Dataset/Plastic waste/Image_56.jpg",
+          "sha256": "9afde26cece6665eedf10b9bf03d53012e705f4a7e52c308ea76f398e5f16565",
+          "size": 617674
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            1200,
+            1200
+          ],
+          "name": "WasteSnap_Dataset/Plastic waste/Image_74.jpg",
+          "sha256": "7d35cd4e405621c1c29d719dd876fa7ebf86caec6298930c25ccfa47b739527c",
+          "size": 704632
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            2000,
+            1121
+          ],
+          "name": "WasteSnap_Dataset/Plastic waste/Image_43.jpg",
+          "sha256": "3fe072df5370930147d06a2f6f45e7fffbb78a07381f991c089e3e339ca1329d",
+          "size": 539627
+        }
+      ],
+      "url": "https://huggingface.co/datasets/Mayank14/Multi-Class-Waste-Image-Classification-Dataset",
+      "visual_evidence": [
+        {
+          "observation": "Visible Alamy stock watermark.",
+          "path": "WasteSnap_Dataset/Glass waste/Image_48.jpg"
+        },
+        {
+          "observation": "Visible Shutterstock stock watermark.",
+          "path": "WasteSnap_Dataset/Paper and cardboard waste/Image_78.jpg"
+        },
+        {
+          "observation": "Hazard warning graphic, not an image of a sortable item.",
+          "path": "WasteSnap_Dataset/Hazardous waste/Image_6.png"
+        },
+        {
+          "observation": "Visually repeated compost scene; near-duplicate review required before any split.",
+          "paths": [
+            "WasteSnap_Dataset/Organic waste/Image_47.jpg",
+            "WasteSnap_Dataset/Organic waste/Image_45.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "not_accepted",
+      "declared_license": "CC-BY-4.0",
+      "downloaded_images": 0,
+      "name": "Waste Classification Dataset",
+      "order": 2,
+      "published_class_counts": {
+        "organic": 13966,
+        "recyclable": 11111
+      },
+      "published_images": 25077,
+      "reasons": [
+        "Mendeley describes restructuring the techsash Kaggle dataset; its original author describes web-scraped imagery. Photographer-level source grants are not supplied in the inspected descriptions.",
+        "No hazardous class or explicit empty/unknown/multiple-item rejection coverage."
+      ],
+      "upstream_url": "https://github.com/techSash/Waste-classification",
+      "url": "https://data.mendeley.com/datasets/n3gtgm9jxj/1",
+      "version": 1
+    },
+    {
+      "archive": "Waste_classification_dataset.zip",
+      "archive_bytes": 1224132688,
+      "class_counts": {
+        "battery": 1727,
+        "cardboard": 3166,
+        "glass": 4678,
+        "metal": 2911,
+        "organic": 2547,
+        "paper": 3496,
+        "plastic": 3897,
+        "textile": 10964,
+        "trash": 1782
+      },
+      "decision": "not_accepted",
+      "declared_license": "CC-BY-4.0",
+      "duplicate_candidates": {
+        "candidate_groups": 2463,
+        "candidate_images": 4955,
+        "examples": [
+          [
+            "final_merged_dataset/cardboard/garbage_12_cardboard_cardboard36.jpg",
+            "final_merged_dataset/cardboard/trashnet_cardboard_cardboard215.jpg"
+          ],
+          [
+            "final_merged_dataset/cardboard/garbage_12_cardboard_cardboard293.jpg",
+            "final_merged_dataset/cardboard/trashnet_cardboard_cardboard61.jpg"
+          ],
+          [
+            "final_merged_dataset/cardboard/garbage_12_cardboard_cardboard273.jpg",
+            "final_merged_dataset/cardboard/trashnet_cardboard_cardboard45.jpg"
+          ],
+          [
+            "final_merged_dataset/plastic/garbage_12_plastic_plastic84.jpg",
+            "final_merged_dataset/plastic/trashnet_plastic_plastic277.jpg"
+          ],
+          [
+            "final_merged_dataset/plastic/garbage_12_plastic_plastic92.jpg",
+            "final_merged_dataset/plastic/trashnet_plastic_plastic282.jpg"
+          ]
+        ],
+        "method": "ZIP uncompressed size plus CRC32; candidates only, not verified duplicate-object counts"
+      },
+      "filename_source_prefix_counts": {
+        "battery": {
+          "garbage_12": 954,
+          "gd": 773
+        },
+        "cardboard": {
+          "garbage_12": 891,
+          "gd": 1411,
+          "realwaste": 461,
+          "trashnet": 403
+        },
+        "glass": {
+          "garbage_12": 2018,
+          "gd": 1736,
+          "realwaste": 420,
+          "trashnet": 504
+        },
+        "metal": {
+          "garbage_12": 769,
+          "gd": 930,
+          "realwaste": 802,
+          "trashnet": 410
+        },
+        "organic": {
+          "garbage_12": 985,
+          "gd": 699,
+          "realwaste": 863
+        },
+        "paper": {
+          "garbage_12": 1050,
+          "gd": 1352,
+          "realwaste": 500,
+          "trashnet": 594
+        },
+        "plastic": {
+          "garbage_12": 897,
+          "gd": 1597,
+          "realwaste": 921,
+          "trashnet": 482
+        },
+        "textile": {
+          "garbage_12": 7304,
+          "gd": 3342,
+          "realwaste": 318
+        },
+        "trash": {
+          "garbage_12": 697,
+          "gd": 453,
+          "realwaste": 495,
+          "trashnet": 137
+        }
+      },
+      "images": 35168,
+      "name": "MWCD",
+      "order": 3,
+      "provenance_files_in_archive": 0,
+      "public_download_url": "https://data.mendeley.com/public-files/datasets/x863v66fv3/files/3eed91ee-c935-44ca-96be-f576bd429f8c/file_downloaded",
+      "publisher_archive_sha256": "f47311ad20d7a0f6015ea6c404c1a72e48adfd1b2e6549c8ee9261f7a10eff1a",
+      "reasons": [
+        "Essential hazardous battery subset has unresolved upstream image rights. No subsets from this merged source accepted.",
+        "Source prefixes preserve asserted dataset origin but not photographer permissions or physical-object/session identity.",
+        "CRC32/size screening flags possible duplication across source prefixes. These are not confirmed duplicate-object or split-leakage counts.",
+        "No train/validation/test or physical-object split manifest accompanies the flat class folders."
+      ],
+      "sample_count": 12,
+      "samples": [
+        {
+          "approved": false,
+          "dimensions": [
+            222,
+            227
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery831.jpg",
+          "sha256": "9f104063906f4f2961c5dde1edd5cae98f3b20ef4a4161df570d2cdc73cfe58a",
+          "size": 7426
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            357,
+            141
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery896.jpg",
+          "sha256": "314eb1b01b40f236f382d66143d939871a26c892abc77e817468093a41b21cde",
+          "size": 17482
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            268,
+            188
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery524.jpg",
+          "sha256": "cfb3a495a4d16c152b31d7f23370970168ccab82cf66a45b585888b0ea43b6a1",
+          "size": 8820
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            259,
+            195
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery402.jpg",
+          "sha256": "29dcc3942e568883b4593d1c4aea66d8bf21dc2c4648b6be5fd7c22cb68a720d",
+          "size": 6634
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            225,
+            225
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery228.jpg",
+          "sha256": "50ea66453ee5c2116599ab5731b75a0362025224621389dbc6ce50b43889135a",
+          "size": 4922
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            259,
+            194
+          ],
+          "name": "final_merged_dataset/battery/garbage_12_battery_battery666.jpg",
+          "sha256": "5c768472fce241ce0b3bda1b2d83cd69a9b640a08c10d2485835070c0bf9d8ca",
+          "size": 4272
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_635.jpg",
+          "sha256": "07cd15806406bb604e47a4be8a891a07f382c9885485c42e58aec59073be8658",
+          "size": 16001
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_558.jpg",
+          "sha256": "d65571fba765fdef5815d9dce02cdf4967b970ee80f4677d90fd3280545aba23",
+          "size": 7499
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_388.jpg",
+          "sha256": "c29acd7335efa1f81dd4a40f6c1c6c2e9d980ead3d2c4ecc625057e6ac6f4040",
+          "size": 14696
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_230.jpg",
+          "sha256": "7b5ff2fcfe30b6270360a3d49598cbba77b98d8990bef21641841e0384ab5b9b",
+          "size": 17763
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_443.jpg",
+          "sha256": "d4a76e651df0b5578ff27596d2652673308e87a161eb22c6b1d9ac66e1bafa09",
+          "size": 21922
+        },
+        {
+          "approved": false,
+          "dimensions": [
+            256,
+            256
+          ],
+          "name": "final_merged_dataset/battery/gd_10_battery_battery_12.jpg",
+          "sha256": "4b89c8cd7c0871b07e6b4c1cfa6678b019c2831bd7f68bd5fc406238fe56ad03",
+          "size": 17710
+        }
+      ],
+      "upstream_sources": [
+        {
+          "battery_images_by_prefix": 954,
+          "declared_rights": "Database: Open Database, Contents: copyright Original Authors",
+          "evidence": "Author describes web scraping and reserves image rights to the original photographers; no usable per-image permission list identified.",
+          "name": "Garbage Classification (12 classes)",
+          "url": "https://www.kaggle.com/datasets/mostafaabla/garbage-classification"
+        },
+        {
+          "battery_images_by_prefix": 773,
+          "declared_license": "MIT",
+          "evidence": "Author paper describes original/mobile, community and web-scraped sources; neither the merged archive nor inspected public metadata identifies the original/permission-cleared battery filenames. The current upstream count (756) also differs from the merged 773; no exact upstream version manifest is supplied.",
+          "name": "Garbage Dataset (GD)",
+          "paper_url": "https://arxiv.org/html/2602.10500v1",
+          "url": "https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2"
+        }
+      ],
+      "url": "https://data.mendeley.com/datasets/x863v66fv3/1",
+      "version": 1,
+      "visual_evidence": [
+        "Twelve battery samples include automotive batteries, phone/laptop packs, individual cells and multi-battery arrangements. Several are outside the one-small-item-on-plate assumption.",
+        "No visible stock watermark was identified in these twelve samples; this does not establish the missing upstream permission."
+      ]
+    }
+  ],
+  "status": "blocked_before_dataset_acceptance"
+}
