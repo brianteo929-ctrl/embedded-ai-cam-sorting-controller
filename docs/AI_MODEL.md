@@ -1,5 +1,10 @@
 # AI model status and operating contract
 
+A new [private three-category baseline](PRIVATE_RESEARCH_MODEL.md) has trained
+in project 1168582, impulse 2, on a reviewed GD subset. It is separate from the
+installed camera pilot described below. Int8 validation accuracy is 59.18%; no
+new model is approved for sorting and physical actuation remains prohibited.
+
 **2026-12-03: raw pilot integration is available; no model is approved for sorting.**
 The [independent TFLite Micro path](TFLITE_INTEGRATION.md) uses the separately
 downloaded raw model under Developer Plan personal-prototype terms, preserves

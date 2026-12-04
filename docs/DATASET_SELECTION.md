@@ -1,5 +1,14 @@
 # Dataset selection
 
+## Current private-research decision - 2026-12-04
+
+The [proportionate reassessment](PRIVATE_RESEARCH_MODEL.md) supersedes the blanket
+permission-manifest stop conditions in the historical reviews below. A curated
+GD-only subset (MIT upstream, CC BY 4.0 MWCD curator) now supplies 60 images per
+waste category plus 63 rejection images. Concrete conflicting images/subsets stay
+excluded; ordinary domain, label and grouping limitations are tracked separately.
+The fixed selection is private and imported into project 1168582, impulse 2.
+
 ## New sources reviewed in requested order - 2026-12-04
 
 Continued from `dbb19c7`. This review supersedes the previous next-action request

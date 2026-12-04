@@ -1,5 +1,29 @@
 # Project status
 
+## Private three-category baseline trained - 2026-12-04
+
+The clarified personal/noncommercial scope supersedes the earlier requirement
+for individual permission manifests. The MIT-declared GD subset of MWCD v1
+(CC BY 4.0 curator attribution retained) supports a private baseline. See the
+[reassessment, fixed splits and experiment](PRIVATE_RESEARCH_MODEL.md).
+
+630 GD candidates reviewed; 243 images automatically imported into private
+project 1168582: 146 training, 49 validation, 48 test. There are 60 examples per
+waste class and 63 unknown/reject examples, including three existing training-only
+camera backgrounds. Related views/hash clusters stay together. Old 12 entries
+are disabled, preserved. Impulse 2 / job 57098066 trained one RGB MobileNetV1 0.25
+baseline. Int8 validation accuracy 59.18%, float32 67.35%; independent LiteRT
+validation results match Studio. Held-out int8 top-1 is 52.08% (48 images),
+battery recall 5/12. Frozen validation thresholds allow 13 wrong test bin
+assignments: deployment rejected. Motor actuation remains prohibited; no
+firmware, partition, installed-model change or flash.
+
+Six new focused tests, the existing `npm.cmd test` regression and full offline
+243-image preparation replay passed. The private raw int8 model is 300,992 bytes;
+Studio TFLite estimates 970 ms / 123.4K RAM / 350.5K flash at 240 MHz. These are
+not compiled sorter size or measured board resources. Next: improve category
+and reject coverage within the accepted source; do not tune on the observed test.
+
 ## New dataset candidates: hazardous provenance unresolved - 2026-12-04
 
 Reviewed the three newly requested sources in order, starting from `dbb19c7`.

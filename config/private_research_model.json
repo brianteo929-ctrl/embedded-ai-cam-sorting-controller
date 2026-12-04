@@ -1,0 +1,89 @@
+{
+  "project_id": 1168582,
+  "impulse_id": 2,
+  "learning_block_id": 6,
+  "training_job_id": 57098066,
+  "deployment_accepted": false,
+  "labels": [
+    "hazardous",
+    "organic",
+    "recyclable",
+    "unknown"
+  ],
+  "input_shape": [
+    1,
+    96,
+    96,
+    3
+  ],
+  "resize_mode": "fit-shortest-axis",
+  "input_quantization": [
+    0.003921568859368563,
+    -128
+  ],
+  "output_quantization": [
+    0.00390625,
+    -128
+  ],
+  "artifact_origin": "Studio Dashboard raw TFLite; no generated SDK",
+  "purpose": "private noncommercial research evaluation",
+  "files": {
+    "model.tflite": {
+      "bytes": 300992,
+      "sha256": "d6d5e9d80d25ede724189be0652a64853104c5cb4e834bb166d1fdae684f5ba1"
+    },
+    "model_float32.tflite": {
+      "bytes": 858812,
+      "sha256": "a82991319de74edda32afaee71fc0340d02ff2a977577ec64a25c8c43d85786b"
+    },
+    "profile_int8_log.txt": {
+      "bytes": 490,
+      "sha256": "db9d7709edf8c88a66ac92b5dba3efb38c1d384797b297e5e17d76b7b3e48ab8"
+    },
+    "source_metrics.json": {
+      "bytes": 175412,
+      "sha256": "a5ce050eda9abf26589ab85f00e0dbbf45767ff3bca9e2cafe4ace42c3cbd312"
+    },
+    "training_log.txt": {
+      "bytes": 20657,
+      "sha256": "49fb6599c438edbb333b5f06b7c3db74ae746232453b5fa3f06726fe22458a51"
+    },
+    "X_validation.npy": {
+      "bytes": 5419136,
+      "sha256": "654b764de85822ac8bcef03eb1af9b12f1f9b7107118dc36c9da1b205e65000d"
+    },
+    "y_validation.npy": {
+      "bytes": 1696,
+      "sha256": "a5e9ac89ccb6f1c2192c6017f544b448617205cf4c32e809d4b3364fe7123e62"
+    },
+    "X_testing.npy": {
+      "bytes": 5308544,
+      "sha256": "90da4a731561c6617eb3fe91919d19a99881686fac71dcb1c940d8113314bed3"
+    },
+    "y_testing.npy": {
+      "bytes": 1664,
+      "sha256": "13eb57f64c9fb70b784d24ef657e6112ad4e0e840a449f89baf1c419e6af2f38"
+    },
+    "test_metrics.json": {
+      "bytes": 264000,
+      "sha256": "6773f6e07767a7258eede3349ad2a7499c97e878c15f9d137f177ea1bca8a87d"
+    }
+  },
+  "frozen_validation_thresholds": {
+    "hazardous": 0.50390625,
+    "organic": 0.96875,
+    "recyclable": 0.62109375
+  },
+  "threshold_policy": "Diagnostic only: one int8 output quantum above the highest wrong top-score for each waste class; disable if no correct validation sample survives. Frozen before inspecting test predictions.",
+  "model_license_basis": "Private Developer Plan personal-prototype use; raw model only. GD declared MIT and MWCD curator CC-BY-4.0 attribution retained. No generated SDK compiled.",
+  "studio_estimates": {
+    "target": "ESP32 240 MHz",
+    "engine": "TensorFlow Lite",
+    "inference_ms": 970,
+    "peak_ram_display": "123.4K",
+    "flash_display": "350.5K",
+    "measured_on_user_board": false
+  },
+  "dataset_selection_sha256": "d4dd2afa2b8283644ef1fa9b002bb51da4bd219dc76945dfb659bec8881740b0",
+  "dataset_selection_hash_encoding": "UTF-8 with LF line endings"
+}

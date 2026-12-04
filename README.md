@@ -6,8 +6,11 @@ ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Nat
 
 ## Build on this Windows machine
 
-Current scope uses the existing 12-image model, with no further training or
-downloads. USB telemetry now reports raw prediction, confidence, Invoke time and
+A [private three-category research baseline](docs/PRIVATE_RESEARCH_MODEL.md) now
+uses a reviewed, licensed GD subset with grouped train/validation/test splits.
+It reached 52.1% held-out int8 accuracy; battery recall and rejection failed
+acceptance, so it has not replaced the board model. The installed pilot remains
+unchanged. USB telemetry reports raw prediction, confidence, Invoke time and
 memory. The [single-scene live check](docs/DEVICE_EVALUATION.md) is complete:
 the operator's paper scene predicted `multiple_items` at 71.09%, with 924 ms
 Invoke time and no bin selected. Real inference works; this model failed paper

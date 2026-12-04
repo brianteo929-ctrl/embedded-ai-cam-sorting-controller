@@ -1,5 +1,10 @@
 # Hardware bring-up and acceptance
 
+A new [three-category research baseline](PRIVATE_RESEARCH_MODEL.md) has completed
+host/Studio evaluation and failed the acceptance check. It has not replaced the
+installed pilot. No physical step is needed for this milestone; keep motors/VMOT disconnected. Historical
+measurements below must not be attributed to the new model.
+
 For guided live decisions and timing, use the [USB evaluation helper](DEVICE_EVALUATION.md).
 It keeps the laptop online, reads the current real pilot over COM3 and guides
 phone-triggered checks while arming remains prohibited.

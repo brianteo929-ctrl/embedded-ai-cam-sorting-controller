@@ -1,5 +1,14 @@
 # Dataset audit - 2026-11-19
 
+## Current private research audit - 2026-12-04
+
+A [GD-only private subset](PRIVATE_RESEARCH_MODEL.md) is now accepted for research,
+with 630 candidates reviewed and 243 examples in fixed grouped splits.
+[Exact audit/model report](reports/private_research_20261204.json). The source
+license assessment has been revised proportionately; historical rejected audits
+below are preserved. Training completed, but evaluation failed deployment
+acceptance. Images remain ignored and private.
+
 **Both selected candidates were acquired and audited; neither is approved for
 training or imported into Edge Impulse.** Browser access is resolved. Programmatic
 checks cover every image; visual findings are stratified samples, not a claim
