@@ -1,0 +1,103 @@
+{
+  "screened_on": "2026-12-04",
+  "status": "blocked_before_dataset_acceptance",
+  "accepted_training_images": {
+    "recyclable": 0,
+    "organic": 0,
+    "hazardous": 0,
+    "background": 0,
+    "unknown": 0,
+    "multiple_items": 0
+  },
+  "new_training_experiments": 0,
+  "new_model_deployed": false,
+  "continuous_recognition_implemented": false,
+  "firmware_unchanged": true,
+  "taco": {
+    "url": "https://raw.githubusercontent.com/pedropro/TACO/master/data/annotations.json",
+    "sha256": "812c2e3f0d336b437f276597715de2abb08bb8a641599c45f593d233ec66457b",
+    "bytes": 2988946,
+    "images": 1500,
+    "annotations": 4784,
+    "license_table": [],
+    "image_license_field_counts": {
+      "null": 715,
+      "CC": 319,
+      "ODBL (c) OpenLitterMap & Contributors": 466
+    },
+    "selected_labels": {
+      "Battery": {
+        "annotations": 2,
+        "images": 2,
+        "single_annotation_images": 1,
+        "image_license_fields": {
+          "null": 1,
+          "ODBL (c) OpenLitterMap & Contributors": 1
+        }
+      },
+      "Food waste": {
+        "annotations": 8,
+        "images": 7,
+        "single_annotation_images": 1,
+        "image_license_fields": {
+          "null": 7
+        }
+      },
+      "Aerosol": {
+        "annotations": 10,
+        "images": 10,
+        "single_annotation_images": 2,
+        "image_license_fields": {
+          "null": 10
+        }
+      },
+      "Drink can": {
+        "annotations": 229,
+        "images": 151,
+        "single_annotation_images": 36,
+        "image_license_fields": {
+          "null": 89,
+          "CC": 26,
+          "ODBL (c) OpenLitterMap & Contributors": 36
+        }
+      },
+      "Glass bottle": {
+        "annotations": 104,
+        "images": 74,
+        "single_annotation_images": 14,
+        "image_license_fields": {
+          "null": 32,
+          "CC": 28,
+          "ODBL (c) OpenLitterMap & Contributors": 14
+        }
+      },
+      "Normal paper": {
+        "annotations": 82,
+        "images": 68,
+        "single_annotation_images": 11,
+        "image_license_fields": {
+          "null": 38,
+          "CC": 14,
+          "ODBL (c) OpenLitterMap & Contributors": 16
+        }
+      },
+      "Corrugated carton": {
+        "annotations": 64,
+        "images": 41,
+        "single_annotation_images": 5,
+        "image_license_fields": {
+          "null": 16,
+          "CC": 22,
+          "ODBL (c) OpenLitterMap & Contributors": 3
+        }
+      }
+    },
+    "scope": "Metadata only; no image downloads or visual audit. Annotation count does not verify physical object count. License fields alone do not establish image rights."
+  },
+  "blockers": [
+    "No accepted, independently grouped dataset spanning all three categories and rejection examples.",
+    "Eight-class Roboflow source has no verifiable license in the inspected overview, version or signed-in export controls.",
+    "Existing two Roboflow audit failures and Edge Impulse image-provenance/split limitations remain unresolved."
+  ],
+  "next_input": "Dataset-owner license/permission covering images in waste-classification-bweuv/waste-classification-4j3md, or an alternative documented source; acceptance still requires image and object-group review."
+}

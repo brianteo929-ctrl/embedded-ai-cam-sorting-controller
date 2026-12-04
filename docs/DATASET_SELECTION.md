@@ -1,4 +1,53 @@
-# Dataset selection — 2026-11-19
+# Dataset selection
+
+## Three-category request: bounded rescreen - 2026-12-04
+
+The new request permits public-data training again, but requires verified image
+rights and physical-object-independent splits. Existing rejected audits were
+reused, not rerun. **No new training dataset is accepted.** Counts accepted for
+recyclable, organic and hazardous are each **0**, as are the reject classes.
+These are acceptance counts, not claims that source images do not exist.
+
+| Requested source | Evidence and current decision |
+|---|---|
+| [TrashNet](https://github.com/garythung/trashnet), [author's dataset card](https://huggingface.co/datasets/garythung/trashnet) | Author-collected, declared MIT. 2,527 originals: paper 594, cardboard 403, glass 501, metal 410, plastic 482, trash 137. Promising recyclable subset, but no labelled organic or special waste. The hosted viewer lists 5.05k rows; do not count original/resized representations as independent samples without auditing. No image archive downloaded. |
+| [TACO](https://github.com/pedropro/TACO) | Downloaded only official annotation JSON (2,988,946 bytes): 1,500 images / 4,784 annotations. Food waste: 8 annotations in 7 images; battery: 2 in 2; aerosol: 10 in 10. Only 1, 1 and 2 respective images have a single annotation, which does not prove one physical object. Sparse organic/special coverage cannot substantiate the requested model. |
+| [Roboflow waste-classification-e2jvj v1](https://universe.roboflow.com/waste-segregation-cxcrv/waste-classification-e2jvj/dataset/1) | CC BY 4.0; 6,152 originals / 14,810 generated, 52 multi-label classes. E-waste and reject labels exist; no explicit food/organic class. Whole-image single-label conversion and physical-object split independence remain unverified. Public headline accuracy is not our measured performance. |
+| [Roboflow eight-class v3](https://universe.roboflow.com/waste-classification-bweuv/waste-classification-4j3md/dataset/3) | Relevant food_waste, ewaste and recyclable labels. 15,046 originals / 25,556 generated; split 21,043 / 3,009 / 1,504, 416x416 stretch. Overview, version and authenticated export controls expose no verifiable license. ZIP export is available, but availability is not permission. No download or training. |
+| Garbage Classification 3 v2 | Reuse existing audit: stock-image provenance unresolved, component-level labels and split leakage. Removing visible watermarks would not establish rights. Not accepted. |
+| Waste-battery-only v12 | Reuse existing audit: chemistry-text boxes, repeated batteries across splits, no test set. A whole-image relabel/object-group review may recover a subset, but the raw export is not accepted. |
+| Edge Impulse 676696 / 1181541 | Reuse [completed benchmark](PRETRAINED_CLASSIFIER.md), including the one RGB follow-up. Declared BSD-3-Clause project; upstream image grants and object-independent splits remain unverified. No battery/electronics/light-bulb/reject labels. The existing 56.41% RGB source-test result is not a three-category result. Do not resplit an already-inspected test set and call it untouched. |
+
+TACO's annotation file has an empty license table; image license fields are
+715 null, 319 `CC` without a variant, and 466 `ODBL (c) OpenLitterMap & Contributors`.
+The repository's MIT code license alone does not resolve these image grants.
+No image-rights conclusion is inferred solely from a null field. Sparse class
+coverage is already an independent reason not to train this application on TACO.
+The [machine-readable screen](reports/three_category_screen_20261204.json) pins
+the metadata SHA-256 and exact counts; it is not a full image audit.
+
+A limited author-source cross-check did not resolve all requirements:
+[RealWaste](https://github.com/sam-single/realwaste) supplies 411 food-organic
+images but landfill material labels, no special-waste class and no established
+object grouping here; its author declares CC BY-NC-SA 4.0, while UCI lists CC BY
+4.0. [UC Food Waste](https://github.com/CollaborativeRoboticsLab/UC-Food-Waste)
+describes 542 multimodal images but supplies no license in its repository.
+[TU Wien's domestic-waste dataset](https://researchdata.tuwien.at/records/27k90-dvw73)
+contains 119 organic, 324 contaminated and 7 background scenes in a 5.1 GiB archive;
+it does not establish a single-item three-category dataset. No extra archive was
+downloaded and no additional source was approved.
+
+**Stop before import/training**, following the user's explicit data-quality stop
+condition. The most direct input is a dataset-owner image license/permission for
+the eight-class Roboflow source, together with provenance/grouping sufficient for
+curation; permission alone would not pass its quality audit. A different documented
+source can also resolve this. No photographs from the user are requested.
+No new experiment, deployment, threshold change or continuous-recognition mode
+was performed. The working disarmed pilot remains installed. Future UI outputs
+would be exactly three waste destinations plus a separate rejection state;
+unfamiliar/empty/multiple scenes must never be forced into a waste destination.
+
+## Previous five-candidate investigation - 2026-11-19
 
 No dataset is approved for final training. Five candidates were screened and
 the best two were downloaded through authenticated Roboflow access. Both received

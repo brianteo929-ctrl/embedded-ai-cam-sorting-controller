@@ -1,5 +1,22 @@
 # Project status
 
+## Three-category training: data acceptance blocked - 2026-12-04
+
+Reused both completed Roboflow audits and the Edge Impulse model evaluations.
+Checked the newly requested sources and official TACO annotation metadata;
+no image archive or previous audit was downloaded/repeated. TrashNet lacks
+organic/special classes; TACO has only 8 food, 2 battery and 10 aerosol annotations;
+the relevant eight-class Roboflow source still has no verifiable image license in
+its inspected pages/export flow. Independent object splits remain unresolved.
+See [bounded source decisions](DATASET_SELECTION.md) and
+[metadata counts](reports/three_category_screen_20261204.json).
+
+Accepted training images: **0 in each requested category**. Per the user's stop
+condition, no new training, deployment, firmware changes or continuous mode.
+The existing measured pilot remains disarmed. Next input: documented image rights
+and provenance for the eight-class source, or an alternative source that can pass
+the existing review/split checks. No further hardware test is needed at this point.
+
 ## Live prediction and memory recorded - 2026-12-04
 
 The single live paper check completed on unchanged firmware `7a57e22`. Prediction
