@@ -21,6 +21,12 @@ def result(reason="low_confidence", bin_name="none"):
     return f"I (9) SORTER: backend={evaluation.BACKEND} reason={reason} bin={bin_name} capture_ms=308 inference_ms=1002"
 
 
+def telemetry(sample="camera"):
+    return (f"I (9) TFLITE_OBS: sample={sample} label=multiple_items confidence=0.410156 tied=0 "
+            "invoke_ms=991 arena_used=98636 arena_reserved=196608 internal_free=128000 "
+            "internal_largest=47000 internal_min=120000 psram_free=3700000 psram_min=3600000")
+
+
 class DeviceEvaluationTest(unittest.TestCase):
     def booted(self):
         observer = evaluation.Observer()
@@ -124,6 +130,53 @@ class DeviceEvaluationTest(unittest.TestCase):
         times = iter([0, 1, 2, 3])
         with self.assertRaisesRegex(evaluation.EvaluationError, "Timed out"):
             evaluation.wait_for(Reader(), self.booted(), lambda _: False, 2, lambda: next(times))
+
+    def test_strict_boot_and_camera_telemetry_are_separate(self):
+        observer=evaluation.Observer(require_telemetry=True)
+        for line in [*BOOT[:3],telemetry("known_vector"),BOOT[3]]:
+            observer.feed(line)
+        self.assertEqual(observer.boot["known_vector"]["predicted_label"],"multiple_items")
+        self.assertEqual(observer.boot["after_startup_memory"]["psram_free"],3717292)
+        self.inference(observer)
+        observer.feed(telemetry())
+        observer.feed(result())
+        recorded=observer.feed(state(1,"unhomed"))
+        self.assertEqual(recorded["confidence"],0.410156)
+        self.assertEqual(recorded["invoke_ms"],991)
+        self.assertEqual(recorded["memory"]["arena_used"],98636)
+        self.inference(observer,1)
+        with self.assertRaisesRegex(evaluation.EvaluationError,"Missing prediction"):
+            observer.feed(result())
+
+    def test_strict_mode_refuses_old_firmware(self):
+        observer=evaluation.Observer(require_telemetry=True)
+        with self.assertRaisesRegex(evaluation.EvaluationError,"telemetry firmware"):
+            for line in BOOT: observer.feed(line)
+
+    def test_invalid_numeric_and_duplicate_telemetry_stop(self):
+        for old,new in (("confidence=0.410156","confidence=nan"),
+                        ("confidence=0.410156","confidence=1.1"),
+                        ("invoke_ms=991","invoke_ms=-1"),
+                        ("arena_used=98636","arena_used=999999"),
+                        ("internal_min=120000","internal_min=999999"),
+                        ("label=multiple_items","label=other"),
+                        ("tied=0","tied=2"),
+                        ("tied=0","tied=0 tied=1")):
+            with self.subTest(new=new),self.assertRaises(evaluation.EvaluationError):
+                evaluation.observation(telemetry().replace(old,new))
+        observer=self.booted()
+        with self.assertRaises(evaluation.EvaluationError): observer.feed(telemetry())
+        self.inference(observer)
+        observer.feed(telemetry())
+        with self.assertRaises(evaluation.EvaluationError): observer.feed(telemetry())
+
+    def test_tied_scores_are_reported_without_acceptance(self):
+        observer=self.booted();self.inference(observer)
+        observer.feed(telemetry().replace("tied=0","tied=1"))
+        observer.feed(result("ambiguous_scores"))
+        recorded=observer.feed(state(1,"unhomed"))
+        self.assertTrue(recorded["score_tied"])
+        self.assertEqual(recorded["bin"],"none")
 
 
 if __name__ == "__main__":

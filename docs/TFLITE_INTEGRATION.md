@@ -5,6 +5,11 @@ inference and user-confirmed live-camera inspection completion. See the
 [device report](reports/tflite_device_20261203.json). Prediction accuracy remains
 unvalidated and no physical motor actuation is enabled.
 
+The telemetry update records an actual on-device saved paper input as
+`multiple_items` at 0.410156 confidence, 992 ms Invoke, with 98,636 bytes of arena
+used. See [the new measured report](reports/tflite_telemetry_20261203.json).
+The model remains unchanged; a fresh camera telemetry run requires the operator.
+
 This backend runs the existing project 1168582 deployment-v1 classification model
 with an independently obtained runtime. It is an inference demonstration, not
 an approved sorter model. `can_arm()` always rejects this backend, including in
@@ -146,8 +151,9 @@ hazardous recall. All actuation remains prohibited in this backend.
 
 ## Linked and measured resources
 
-Firmware: **1,310,800 bytes**, versus the **893,312-byte** mock baseline; **225,200
-bytes (14.66%)** remain in the unchanged 1,536,000-byte application partition.
+Firmware with prediction telemetry: **1,311,392 bytes**, versus the **893,312-byte**
+mock baseline; **224,608 bytes (14.62%)** remain in the unchanged 1,536,000-byte
+application partition. Telemetry adds 592 bytes to the prior raw-pilot binary.
 IRAM **93,651**, static DRAM **51,443** bytes. Raw weights are **300,848** bytes;
 the linked model component, including a known input vector and labels, is
 **310,088** bytes. TFLM contributes **57,025** flash bytes and ESP-NN **17,758**.

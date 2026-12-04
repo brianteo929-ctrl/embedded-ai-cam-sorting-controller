@@ -1,5 +1,31 @@
 # Project status
 
+## Reduced proof-of-concept scope: device telemetry - 2026-12-03
+
+Resumed with the existing 12-image, four-class raw model and Apache-2.0
+Espressif TFLite Micro runtime. No dataset download, training, model replacement,
+threshold or motor change. Added USB prediction/confidence and memory telemetry;
+the logger associates live values with the existing guarded inference cycle.
+
+Flashed COM3 with verified write hashes. Automatic on-device known-input test:
+saved **paper** tensor predicted **multiple_items**, confidence **0.410156**,
+Invoke **992 ms** at 160 MHz. Arena used/reserved: **98,636 / 196,608 bytes**.
+After application startup, free internal RAM was **128,007 bytes** and free
+PSRAM **3,717,292 bytes**. These are measured snapshots, not isolated peak memory
+or an accuracy estimate. Startup confirmed camera ready, unhomed, disarmed,
+unreferenced and simulated motors. No motor command was issued.
+
+Firmware is **1,311,392 bytes** (+592), leaving **224,608 bytes** of the unchanged
+partition. Original sdkconfig and model checksum are unchanged. Targeted
+controller/arming, classification and pixel tests passed; 12 USB-observer tests
+and the incremental real-model build passed. No broad regression/retraining loop
+was run under the user's reduced scope.
+
+[Measured report](reports/tflite_telemetry_20261203.json) distinguishes the saved
+input from a fresh camera result. Next physical step is one paper scene through
+`tools\evaluate-device.cmd --scene paper`; it records actual camera prediction,
+confidence, Invoke time, pipeline time and memory while disarmed.
+
 ## RGB classifier training and camera-photo diagnostic complete - 2026-12-03
 
 The single bounded follow-up in public evaluation project **1181541**, impulse

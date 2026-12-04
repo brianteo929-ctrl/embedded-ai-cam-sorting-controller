@@ -28,6 +28,27 @@ static TfLiteTensor *input, *output;
 static bool attempted;
 static esp_err_t initialization = ESP_FAIL;
 
+static void report_prediction(const char *sample, uint32_t invoke_ms)
+{
+    size_t best = 0;
+    bool tied = false;
+    for (size_t i = 1; i < SORTER_MODEL_LABEL_COUNT; ++i) {
+        if (output->data.int8[i] > output->data.int8[best]) { best = i; tied = false; }
+        else if (output->data.int8[i] == output->data.int8[best]) tied = true;
+    }
+    const float confidence = (int(output->data.int8[best]) - output->params.zero_point) * output->params.scale;
+    ESP_LOGI("TFLITE_OBS", "sample=%s label=%s confidence=%.6f tied=%u invoke_ms=%u "
+             "arena_used=%u arena_reserved=%u internal_free=%u internal_largest=%u "
+             "internal_min=%u psram_free=%u psram_min=%u",
+             sample, sorter_model_labels[best], double(confidence), unsigned(tied), unsigned(invoke_ms),
+             unsigned(interpreter->arena_used_bytes()), unsigned(SORTER_MODEL_ARENA_BYTES),
+             unsigned(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+             unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+             unsigned(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+             unsigned(heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT)),
+             unsigned(heap_caps_get_minimum_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT)));
+}
+
 static bool labels_valid()
 {
     bool background = false, unknown = false, multiple = false;
@@ -83,6 +104,7 @@ extern "C" esp_err_t inference_validate(void)
     std::memcpy(input->data.int8, sorter_model_test_input, input->bytes);
     const int64_t started = esp_timer_get_time();
     if (interpreter->Invoke() != kTfLiteOk) return initialization;
+    const uint32_t invoke_ms = (esp_timer_get_time() - started) / 1000;
     for (size_t i = 0; i < SORTER_MODEL_LABEL_COUNT; ++i) {
         const int expected = static_cast<int8_t>(sorter_model_test_output[i]);
         if (std::abs(int(output->data.int8[i]) - expected) > 1) {
@@ -91,7 +113,8 @@ extern "C" esp_err_t inference_validate(void)
         }
     }
     ESP_LOGI("tflite", "Known-vector self-test PASS (1 int8 step tolerance), inference_ms=%u",
-             unsigned((esp_timer_get_time() - started) / 1000));
+             unsigned(invoke_ms));
+    report_prediction("known_vector", invoke_ms);
     return initialization = ESP_OK;
 }
 extern "C" void inference_dimensions(unsigned *width, unsigned *height)
@@ -111,12 +134,15 @@ extern "C" esp_err_t inference_run(const uint8_t *rgb, unsigned width, unsigned 
     if (inference_validate() != ESP_OK) return initialization;
     if (!tflite_quantize_rgb(rgb, width * height, input->data.int8, input->bytes,
                             input->params.scale, input->params.zero_point)) return ESP_ERR_INVALID_ARG;
+    const int64_t started = esp_timer_get_time();
     if (interpreter->Invoke() != kTfLiteOk) return ESP_FAIL;
+    const uint32_t invoke_ms = (esp_timer_get_time() - started) / 1000;
     for (size_t i = 0; i < SORTER_MODEL_LABEL_COUNT; ++i) {
         float value = (int(output->data.int8[i]) - output->params.zero_point) * output->params.scale;
         if (!std::isfinite(value) || value < 0 || value > 1) return ESP_FAIL;
         out->items[i] = {sorter_model_labels[i], value};
     }
     out->count = SORTER_MODEL_LABEL_COUNT;
+    report_prediction("camera", invoke_ms);
     return ESP_OK;
 }

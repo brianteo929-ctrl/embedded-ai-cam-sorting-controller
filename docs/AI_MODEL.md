@@ -154,7 +154,7 @@ validation. No root sdkconfig or partition change was made for this infrastructu
 ## Resource accounting
 
 Original baseline binary: 890,992 bytes. The installed raw pilot now occupies
-**1,310,800 bytes**, leaving **225,200 bytes** in the 1,536,000-byte partition.
+**1,311,392 bytes** with telemetry, leaving **224,608 bytes** in the 1,536,000-byte partition.
 Raw weights are **300,848 bytes**; its model component including known vector and
 labels is 310,088 bytes. See [linked and measured resources](TFLITE_INTEGRATION.md#linked-and-measured-resources)
 for static RAM, runtime components, reserved arena and measured pilot timing.

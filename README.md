@@ -6,13 +6,12 @@ ESP32-CAM controller for a manually triggered, two-axis waste-sorting plate. Nat
 
 ## Build on this Windows machine
 
-The [four-scene USB evaluation](docs/DEVICE_EVALUATION.md) is complete; all four
-scenes rejected, including paper. Current work is the
-[public pretrained classifier benchmark](docs/PRETRAINED_CLASSIFIER.md), using
-2,092 source test tensors and one completed RGB transfer-learning experiment.
-The RGB model improved local source-test accuracy to 56.41% but still missed the
-three saved paper views. No replacement is approved or flashed. Keep motors and
-VMOT disconnected.
+Current scope uses the existing 12-image model, with no further training or
+downloads. USB telemetry now reports raw prediction, confidence, Invoke time and
+memory. Run `tools\evaluate-device.cmd --scene paper` for the next
+[single-scene live check](docs/DEVICE_EVALUATION.md). The automatic known-input
+test already ran on the board; recognition accuracy remains unvalidated.
+Keep motors and VMOT disconnected.
 
 From Command Prompt in this repository:
 

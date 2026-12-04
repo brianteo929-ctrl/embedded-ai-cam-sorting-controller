@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import re
 import time
@@ -20,6 +21,33 @@ STATE = re.compile(r"SORTER: cycle=(\d+) state=(\w+) fault=(\w+)$")
 RESULT = re.compile(r"SORTER: backend=(\w+) reason=(\w+) bin=(\w+) capture_ms=(\d+) inference_ms=(\d+)$")
 REASONS = {"accept", "empty", "low_confidence", "unknown_label", "multiple_objects",
            "conflicting_categories", "invalid_result", "model_error", "ambiguous_scores"}
+MEMORY_FIELDS = ("arena_used", "arena_reserved", "internal_free", "internal_largest",
+                 "internal_min", "psram_free", "psram_min")
+
+
+def observation(line):
+    try:
+        parts = line.split("TFLITE_OBS: ", 1)[1].split()
+        fields = dict(part.split("=", 1) for part in parts)
+        if len(fields) != len(parts):
+            raise ValueError()
+        if set(fields) != {"sample", "label", "confidence", "tied", "invoke_ms", *MEMORY_FIELDS}:
+            raise ValueError()
+        confidence, ms = float(fields["confidence"]), int(fields["invoke_ms"])
+        memory = {name: int(fields[name]) for name in MEMORY_FIELDS}
+        if (fields["sample"] not in {"known_vector", "camera"} or fields["label"] not in
+                {"background", "multiple_items", "paper", "unknown"} or fields["tied"] not in {"0", "1"}
+                or not math.isfinite(confidence) or not 0 <= confidence <= 1 or not 0 <= ms <= 120000
+                or not all(0 <= value <= 16*1024*1024 for value in memory.values())
+                or not 0 < memory["arena_used"] <= memory["arena_reserved"] <= 512*1024
+                or memory["internal_largest"] > memory["internal_free"]
+                or memory["internal_min"] > memory["internal_free"]
+                or memory["psram_min"] > memory["psram_free"]):
+            raise ValueError()
+        return fields["sample"], dict(predicted_label=fields["label"], confidence=confidence,
+                                     score_tied=fields["tied"] == "1", invoke_ms=ms, memory=memory)
+    except (IndexError, KeyError, ValueError) as error:
+        raise EvaluationError("Invalid prediction/memory telemetry; observation stopped.") from error
 
 
 class EvaluationError(Exception):
@@ -34,13 +62,15 @@ def clean(line):
 
 
 class Observer:
-    def __init__(self):
+    def __init__(self, require_telemetry=False):
         self.boot = {}
         self.ready = False
         self.phase = "idle"
         self.cycle = None
         self.pending = None
         self.last_cycle = None
+        self.require_telemetry = require_telemetry
+        self.telemetry = None
 
     def feed(self, raw):
         line = clean(raw)
@@ -50,6 +80,14 @@ class Observer:
             raise EvaluationError("Board boot/runtime failure; observation stopped.")
         if self.ready and ("rst:" in line or "MAIN: camera=" in line or "boot: ESP-IDF" in line):
             raise EvaluationError("Board restarted; scene association is no longer valid.")
+        if "TFLITE_OBS:" in line:
+            sample, values = observation(line)
+            if sample == "known_vector" and not self.ready and "known_vector" not in self.boot:
+                self.boot["known_vector"] = values
+            elif sample == "camera" and self.phase == "inference" and self.telemetry is None:
+                self.telemetry = values
+            else:
+                raise EvaluationError("Unmatched or duplicate prediction telemetry.")
         if "MAIN: camera=" in line:
             if f"camera=ESP_OK inference={BACKEND} position=unknown" not in line:
                 raise EvaluationError("Camera or inference backend does not match the real pilot.")
@@ -67,8 +105,13 @@ class Observer:
             if "state=unhomed armed=0 referenced=0 motors=simulated " not in line:
                 raise EvaluationError("Board did not start disarmed with simulated motors.")
             self.boot.update(state="unhomed", armed=False, referenced=False, motors="simulated")
+            heap = re.search(r"internal_free=(\d+) psram_free=(\d+)$", line)
+            if heap:
+                self.boot["after_startup_memory"] = dict(internal_free=int(heap[1]), psram_free=int(heap[2]))
             if not {"camera_ready", "self_test_ms", "model"} <= self.boot.keys():
                 raise EvaluationError("Incomplete boot evidence; no scene can be recorded.")
+            if self.require_telemetry and "known_vector" not in self.boot:
+                raise EvaluationError("Prediction telemetry firmware is required; no scene recorded.")
             self.ready = True
         state = STATE.search(line)
         if state:
@@ -100,10 +143,15 @@ class Observer:
                 raise EvaluationError("Unsupported bin in inference result.")
             if (reason == "accept") != (bin_name != "none"):
                 raise EvaluationError("Inconsistent decision and bin.")
+            if self.require_telemetry and self.telemetry is None:
+                raise EvaluationError("Missing prediction telemetry for this inference cycle.")
             self.pending = dict(cycle=self.cycle, decision=reason, bin=bin_name,
                                 capture_ms=int(capture_ms), inference_ms=int(inference_ms),
                                 confidence=None, predicted_label=None,
                                 source="USB firmware log", completion_state="unhomed")
+            if self.telemetry is not None:
+                self.pending.update(self.telemetry)
+                self.telemetry = None
             self.phase = "result"
         return None
 
@@ -144,7 +192,7 @@ def wait_for(reader, observer, predicate, seconds, clock=time.monotonic):
     raise EvaluationError("Timed out waiting for board evidence; no automatic retry.")
 
 
-def run(port_name):
+def run(port_name, boot_only=False, scene=None):
     import serial
     from esptool.reset import HardReset
 
@@ -154,11 +202,12 @@ def run(port_name):
     path = directory / "report.json"
     report = dict(started_at_utc=datetime.now(timezone.utc).isoformat(), port=port_name,
                   status="starting", observations=[], accuracy_claim=None,
-                  limitation="Four operator-labelled pilot scenes; no independent accuracy estimate. "
-                             "Firmware serial logs do not expose confidence or predicted label.")
-    observer = Observer()
+                  limitation="Known-input test and optional operator-labelled pilot scenes; no accuracy estimate. "
+                             "Memory is measured after Invoke; minimum free counters cover lifetime since boot, not an isolated inference peak.")
+    observer = Observer(require_telemetry=True)
     save(path, report)
-    print("LIVE AI CHECKS: USB records results; your phone requests classification.", flush=True)
+    print("ON-DEVICE KNOWN-INPUT CHECK" if boot_only else
+          "LIVE AI CHECKS: USB records results; your phone requests classification.", flush=True)
     print("Keep motors/VMOT disconnected. Laptop stays on normal internet Wi-Fi.")
     print("The board will restart once. No serial commands or motion commands are sent.")
     print(f"Results: {path}", flush=True)
@@ -175,10 +224,15 @@ def run(port_name):
             report.update(boot=observer.boot, status="waiting_for_scene")
             save(path, report)
             print(f"READY: real pilot, self-test {observer.boot['self_test_ms']} ms, disarmed, simulated motors.")
+            print("ON-DEVICE KNOWN INPUT: " + json.dumps(observer.boot["known_vector"]))
+            if boot_only:
+                report.update(status="known_vector_complete")
+                return 0
             print("On PHONE: join ESP32-CAM-MB and reopen http://192.168.4.1/ after this restart.")
             print("Close camera preview. Do not press Arm or Capture and sort.")
             print("Follow each scene below; pen is not needed. Ctrl+C stops without retry.")
-            for label, instruction in SCENES:
+            scenes = SCENES if scene is None else tuple(item for item in SCENES if item[0] == scene)
+            for label, instruction in scenes:
                 print(f"\n{label.upper()}: {instruction}")
                 answer = input("When placed, press Enter HERE (q to stop). Do not tap phone yet: ").strip()
                 if answer:
@@ -201,9 +255,11 @@ def run(port_name):
                 report.update(status="waiting_for_scene")
                 save(path, report)
                 print(f"SAVED: decision={result['decision']}, bin={result['bin']}, "
-                      f"capture={result['capture_ms']} ms, inference={result['inference_ms']} ms.")
+                      f"label={result['predicted_label']}, confidence={result['confidence']:.6f}, "
+                      f"capture={result['capture_ms']} ms, inference={result['inference_ms']} ms, "
+                      f"invoke={result['invoke_ms']} ms; memory={result['memory']}.")
             report.update(status="complete", current_scene=None)
-            print("Four observations saved. Tell Codex 'done'; no photos or values need copying.")
+            print(f"{len(scenes)} observations saved. Tell Codex 'done'; no photos or values need copying.")
     except (KeyboardInterrupt, EOFError):
         report.update(status="cancelled", error="Operator ended evaluation; completed observations retained.")
         print(report["error"])
@@ -219,9 +275,11 @@ def run(port_name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", default="COM3")
+    parser.add_argument("--boot-only", action="store_true", help="Record the automatic known-input test and exit")
+    parser.add_argument("--scene", choices=[item[0] for item in SCENES], help="Record just one live scene")
     args = parser.parse_args()
     try:
-        return run(args.port)
+        return run(args.port, args.boot_only, args.scene)
     except ImportError:
         print("Use tools\\evaluate-device.cmd with the existing ESP-IDF Python environment.")
         return 1

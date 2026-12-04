@@ -1,4 +1,22 @@
-# Four-scene live inference check
+# Disarmed on-device inference checks
+
+## Prediction and memory telemetry
+
+The current firmware reports raw predicted label, probability and tied-top flag
+separately from the safe bin decision. USB also records Invoke-only milliseconds,
+arena used/reserved bytes, internal free/largest/minimum-free and PSRAM
+free/minimum-free counters. Counters are read after Invoke; minima cover the
+application lifetime, not an isolated inference peak. Pipeline `inference_ms`
+also includes quantization and telemetry logging.
+
+The [2026-12-03 device report](reports/tflite_telemetry_20261203.json) measured a
+saved paper input: `multiple_items`, probability 0.410156, 992 ms Invoke, arena
+98,636 bytes used / 196,608 reserved. The board remained disarmed. This is an
+on-device known-input test, not a fresh camera result or an accuracy claim.
+
+Use `tools\evaluate-device.cmd --boot-only` to record only the automatic saved
+input test. Use `tools\evaluate-device.cmd --scene paper` for one live paper
+scene; omit `--scene` for all four scenes. No new photos or training are required.
 
 ## Recorded run
 
@@ -24,8 +42,8 @@ not phone response times or worst-case guarantees. The 938-945 ms inference valu
 include adapter processing and are distinct from the startup known-vector invoke.
 See [observations and provenance](reports/live_inference_20261203.json).
 The integration check is complete; keep arming blocked and improve the data/model.
-The procedure below is retained for later evaluated model updates, not an
-instruction to repeat the unchanged pilot.
+The newer single-scene check adds previously unavailable raw prediction and
+memory measurements; it does not repeat dataset collection or validate accuracy.
 
 ## Procedure
 
@@ -66,12 +84,13 @@ still completes its disarmed path or enforces its own timeout.
 
 Results are atomically saved in ignored
 `build/device-evaluation/<UTC timestamp>/report.json`, including startup evidence,
-operator-provided scene, cycle, decision, bin and capture/inference milliseconds.
+operator-provided scene, cycle, decision, bin, label, probability, tied-top flag,
+capture/pipeline/Invoke milliseconds and memory counters.
 Only allowlisted parsed fields are stored; raw serial logs, Wi-Fi passwords and
-HTTP tokens are not retained. Confidence and predicted label are **null** because
-the current firmware does not log them over USB. No claim is inferred from them.
+HTTP tokens are not retained. The logger refuses live recording if the new
+telemetry is missing. Old archived reports retain their null prediction fields.
 
-`status=complete` means all four observations were recorded, not that the model
+`status=complete` means the requested observations were recorded, not that the model
 passed. `decision_matches_scene_policy` checks paper accepting to recyclable and
 the three other scenes rejecting to no bin. It is a supervised observation, not
 an independent accuracy estimate or evidence of general unknown rejection. A
